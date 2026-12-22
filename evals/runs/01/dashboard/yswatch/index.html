@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Stock desk, Tidewell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+
+  --color-ground: oklch(0.945 0.03 148);
+  --color-surface: oklch(0.985 0.012 148);
+  --color-ink: oklch(0.24 0.03 160);
+  --color-ink-quiet: oklch(0.43 0.035 158);
+  --color-line: oklch(0.82 0.04 150);
+  --color-edge: oklch(0.55 0.04 155);
+  --color-action: oklch(0.43 0.16 262);
+  --color-action-press: oklch(0.35 0.15 262);
+  --color-on-action: oklch(0.985 0.012 148);
+  --color-focus: oklch(0.43 0.16 262);
+  --color-under: oklch(0.49 0.19 27);
+  --color-stock: oklch(0.42 0.045 160);
+  --color-soon: oklch(0.6 0.12 75);
+  --color-shade: oklch(0.2 0.02 160 / 0.5);
+
+  --font-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --font-figure: "Sofia Sans Extra Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --text-lead: clamp(3.75rem, 2.9rem + 2.4vw, 5rem);
+  --text-figure: 2rem;
+  --text-heading: 1.375rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+
+  --size-target: 44px;
+  --size-bar: 14px;
+  --radius-control: 3px;
+
+  --time-quick: 140ms;
+  --time-move: 260ms;
+  --ease-arrive: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: oklch(0.2 0.018 160);
+    --color-surface: oklch(0.255 0.022 160);
+    --color-ink: oklch(0.94 0.015 150);
+    --color-ink-quiet: oklch(0.76 0.025 152);
+    --color-line: oklch(0.36 0.025 158);
+    --color-edge: oklch(0.6 0.03 155);
+    --color-action: oklch(0.8 0.09 262);
+    --color-action-press: oklch(0.88 0.06 262);
+    --color-on-action: oklch(0.2 0.018 160);
+    --color-focus: oklch(0.8 0.09 262);
+    --color-under: oklch(0.76 0.14 27);
+    --color-stock: oklch(0.68 0.04 155);
+    --color-soon: oklch(0.78 0.12 80);
+    --color-shade: oklch(0.1 0.01 160 / 0.7);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ol, ul, fieldset, legend, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font: 400 var(--text-body)/1.45 var(--font-text);
+  -webkit-text-size-adjust: 100%;
+}
+button, input, select { font: inherit; color: inherit; }
+b, strong { font-weight: 700; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.small { font-size: var(--text-small); }
+.quiet { color: var(--color-ink-quiet); }
+.under { color: var(--color-under); font-weight: 600; }
+
+.page { max-width: 1440px; margin: 0 auto; padding: 0 var(--space-4) var(--space-6); }
+
+/* Header */
+.top {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: var(--space-1) var(--space-4); padding: var(--space-3) 0;
+  border-bottom: 2px solid var(--color-ink);
+}
+.brand { font-weight: 700; }
+.top time { font-variant-numeric: tabular-nums; }
+.brief-line { padding: var(--space-3) 0 0; }
+.brief-line a { color: var(--color-ink); display: block; padding: var(--space-1) 0; min-height: var(--size-target); text-underline-offset: 3px; text-decoration-color: var(--color-edge); }
+
+.notice {
+  display: grid; gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-4);
+  border: 2px solid var(--color-under); background: var(--color-surface);
+}
+.notice h2 { font-size: var(--text-heading); line-height: 1.2; }
+
+/* Group label: Rh negative printed in reverse, so it is never misread as positive */
+.rh {
+  display: inline-grid; place-items: center; min-width: 2.7em; padding: 0 0.25em;
+  font: 700 1rem/1.6 var(--font-text); letter-spacing: 0.02em; white-space: nowrap;
+  border: 2px solid var(--color-ink); border-radius: var(--radius-control);
+}
+.rh.neg { background: var(--color-ink); color: var(--color-ground); }
+.rh.pos { background: var(--color-surface); color: var(--color-ink); }
+
+/* Register */
+.section-head { min-height: calc(var(--size-target) + var(--space-4) + var(--space-2)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-4) 0 var(--space-2); }
+h1, .section-head h2 { font-size: var(--text-heading); line-height: 1.2; font-weight: 700; }
+.columns { display: none; }
+
+@media (max-width: 359px) { :root { --text-lead: 2.875rem; } }
+.calm { font-size: var(--text-heading); line-height: 1.3; text-wrap: balance; padding-bottom: var(--space-2); }
+.calm + p { padding-bottom: var(--space-4); }
+.done-line {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-2) 0; border-top: 1px solid var(--color-line);
+}
+.move { border-top: 1px solid var(--color-line); }
+.moves { border-bottom: 1px solid var(--color-line); }
+.line {
+  display: grid; width: calc(100% + 2 * var(--space-2)); margin: 0 calc(-1 * var(--space-2)); text-align: left; background: none; border: 0;
+  grid-template-columns: 5.5rem 5.75rem minmax(0, 1fr) 1.25rem;
+  grid-template-areas: "when what bal chev" "who who who who";
+  gap: var(--space-1) var(--space-3); align-items: start; padding: var(--space-3) var(--space-2);
+}
+.when { grid-area: when; } .what { grid-area: what; } .who { grid-area: who; } .bal { grid-area: bal; } .chev { grid-area: chev; }
+.line > span { display: block; }
+.line .sub { display: block; font-size: var(--text-small); line-height: 1.35; }
+.line .sub:not(.under) { color: var(--color-ink-quiet); }
+.line .sub b { color: var(--color-ink); }
+.fig { display: block; font: 700 var(--text-figure)/1 var(--font-figure); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.what .fig { display: flex; align-items: center; gap: var(--space-2); }
+.n { min-width: 1.35em; text-align: right; }
+.open .n { min-width: 0; }
+.name { display: block; line-height: 1.3; text-wrap: balance; }
+.bal { text-align: right; }
+button.line { cursor: pointer; }
+button.line:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+button.line:active { background: var(--color-line); }
+.chev::before {
+  content: ""; display: block; width: 8px; height: 8px; margin: var(--space-2) var(--space-1) 0 auto;
+  border: solid var(--color-edge); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.incoming .fig { font-weight: 600; color: var(--color-ink-quiet); }
+
+.move.open { background: var(--color-surface); border-top: 2px solid var(--color-ink); border-bottom: 2px solid var(--color-ink); margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4) var(--space-4); }
+.open .line { grid-template-columns: auto minmax(0, 1fr) 1.25rem; grid-template-areas: "when what chev" "who who who"; column-gap: var(--space-5); }
+.open .bal { display: none; }
+.open .when .fig, .open .what .fig { font-size: var(--text-lead); line-height: 0.9; letter-spacing: -0.01em; }
+.open .what .fig { gap: var(--space-3); }
+.open .what .rh { font-size: 0.56em; line-height: 1.4; min-width: 2.2em; border-width: 3px; }
+.open .name { font-size: var(--text-heading); font-weight: 700; line-height: 1.2; }
+.open .chev::before { transform: rotate(225deg); margin-top: var(--space-3); }
+
+/* Forms */
+.form { align-items: start; display: grid; gap: var(--space-4); }
+.effect { line-height: 1.4; text-wrap: pretty; }
+.field { align-content: start; display: grid; gap: var(--space-1); justify-items: start; }
+.field label, .field legend { font-weight: 600; }
+.control {
+  width: 100%; min-height: var(--size-target); padding: 0 var(--space-3);
+  background: var(--color-surface); border: 1px solid var(--color-edge); border-radius: var(--radius-control);
+}
+.control:hover { border-color: var(--color-ink); }
+.control[aria-invalid=true] { border: 2px solid var(--color-under); }
+.error { color: var(--color-under); font-weight: 600; font-size: var(--text-small); }
+.stepper { display: grid; grid-template-columns: var(--size-target) 4.5rem var(--size-target); }
+.stepper .control { text-align: center; padding: 0; font-variant-numeric: tabular-nums; border-radius: 0; appearance: textfield; -moz-appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.stepper button { min-height: var(--size-target); background: none; border: 1px solid var(--color-edge); font-size: var(--text-heading); line-height: 1; cursor: pointer; }
+.stepper button:first-child { border-right: 0; } .stepper button:last-child { border-left: 0; }
+.stepper button:hover { background: var(--color-line); }
+.stepper button:active { background: var(--color-edge); }
+.units-row { display: flex; align-items: center; gap: var(--space-3); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.btn {
+  min-height: var(--size-target); padding: var(--space-2) var(--space-4); cursor: pointer; font-weight: 600; line-height: 1.25;
+  background: none; color: var(--color-action); border: 1px solid var(--color-edge); border-radius: var(--radius-control);
+  transition: background-color var(--time-quick);
+}
+.btn:hover { border-color: var(--color-action); background: var(--color-surface); }
+.btn:active { background: var(--color-line); }
+.btn.primary { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
+.btn.primary:hover, .btn.primary:active { background: var(--color-action-press); }
+.btn[aria-disabled=true] { cursor: progress; background: none; color: var(--color-ink-quiet); border: 1px dashed var(--color-edge); }
+.actions .primary { flex: 1 0 100%; }
+.link { min-height: var(--size-target); min-width: var(--size-target); padding: 0 var(--space-1); background: none; border: 0; color: var(--color-action); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+.link:hover { text-decoration-thickness: 2px; } .link:active { color: var(--color-action-press); }
+
+.options { display: grid; width: 100%; border-top: 1px solid var(--color-line); }
+.option { display: grid; grid-template-columns: 1.5rem 3.25rem 1fr; align-items: center; gap: var(--space-2); min-height: 48px; border-bottom: 1px solid var(--color-line); cursor: pointer; font-weight: 400 !important; }
+.option:hover { background: var(--color-ground); }
+input[type=radio], input[type=checkbox] { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--color-action); }
+.check { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--space-2); align-items: center; min-height: var(--size-target); cursor: pointer; }
+
+/* Decided */
+.decided li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--color-line); padding: var(--space-1) 0; }
+
+/* Stock against floor. --floor-at is where every floor sits across the bar */
+.stock { width: 100%; --floor-at: 37%; }
+.stock, .stock thead, .stock tbody { display: block; }
+.stock tr { display: grid; grid-template-columns: 3.25rem repeat(4, minmax(0, 1fr)); column-gap: var(--space-2); align-items: baseline; }
+.stock tbody tr { border-top: 1px solid var(--color-line); padding: var(--space-2) 0; }
+.stock tbody tr:last-child { border-bottom: 1px solid var(--color-line); }
+.stock th, .stock td { padding: 0; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; }
+.stock thead { padding-bottom: var(--space-2); }
+.stock thead th { font-size: var(--text-small); line-height: 1.25; color: var(--color-ink-quiet); align-self: end; }
+.stock th:first-child { text-align: left; }
+.stock .have { font: 700 1.625rem/1 var(--font-figure); }
+.stock .level { grid-column: 1 / -1; grid-row: 2; text-align: left; padding-top: var(--space-2); }
+.stock thead .level { display: none; }
+.stock tr.active .rh { outline: 2px solid var(--color-action); outline-offset: 2px; }
+.bar { position: relative; height: var(--size-bar); }
+.bar::after { content: ""; position: absolute; left: var(--floor-at); top: -5px; bottom: -5px; width: 2px; background: var(--color-ink); }
+.seg { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--to) * 1%) 0 calc(var(--from) * 1%)); transition: clip-path var(--time-move) var(--ease-arrive); }
+.seg.soon { background: var(--color-soon); }
+.seg.keep { background: var(--color-stock); }
+.seg.asked { background: repeating-linear-gradient(115deg, var(--color-stock) 0 2px, transparent 2px 5px); }
+.seg.gap { background: linear-gradient(var(--color-under), var(--color-under)) center / 100% 3px no-repeat; }
+.stale .seg.keep { background: var(--color-edge); }
+.note { display: block; margin-top: var(--space-2); font-size: var(--text-small); line-height: 1.35; }
+.key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); padding-top: var(--space-3); font-size: var(--text-small); color: var(--color-ink-quiet); }
+.key li { display: flex; align-items: center; gap: var(--space-2); }
+.key i { position: relative; width: 18px; height: 12px; }
+.key .seg { clip-path: none; }
+.key .floor { width: 2px; height: 18px; background: var(--color-ink); }
+
+/* Loading holds the layout */
+.hold { display: block; background: var(--color-line); border-radius: var(--radius-control); }
+
+dialog { width: min(26rem, calc(100vw - 2rem)); padding: var(--space-5); background: var(--color-surface); color: var(--color-ink); border: 2px solid var(--color-ink); border-radius: var(--radius-control); }
+dialog::backdrop { background: var(--color-shade); }
+dialog h2 { font-size: var(--text-heading); line-height: 1.2; }
+
+@media (min-width: 700px) {
+  .page { padding-inline: var(--space-5); }
+  .notice { grid-template-columns: 1fr auto; align-items: center; }
+  .columns, .line {
+    display: grid; grid-template-columns: 6.5rem 7rem minmax(0, 1fr) 6.5rem 1.25rem;
+    grid-template-areas: "when what who bal chev"; column-gap: var(--space-4);
+  }
+  .columns { font-size: var(--text-small); color: var(--color-ink-quiet); padding-bottom: var(--space-2); align-items: end; line-height: 1.25; min-height: calc(2.5em + var(--space-2)); }
+  .columns :nth-child(4) { text-align: right; }
+  .move.open { margin-inline: calc(-1 * var(--space-4)); }
+  .line { padding-block: var(--space-2); }
+  .open .line { grid-template-columns: 11rem auto minmax(0, 1fr) 1.25rem; grid-template-areas: "when what who chev"; padding-top: var(--space-4); }
+  .open .who { padding-left: var(--space-2); }
+  .open .form:has(#units) { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-5); }
+  .form:has(#units) > :not(.field), .form:has(#units) > .field:has(#counted) { grid-column: 1 / -1; }
+  .units-row { flex-direction: column; align-items: start; gap: var(--space-1); }
+  .open .form { padding-top: var(--space-1); padding-left: calc(11rem + var(--space-4)); }
+  .open .line { column-gap: var(--space-4); }
+  .actions .primary { flex: 0 1 auto; }
+}
+@media (min-width: 1320px) {
+  .page { padding-inline: var(--space-6); }
+  .brief-line { display: none; }
+  .desk { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: calc(var(--space-6) + var(--space-5)); align-items: start; }
+  .stock tr { grid-template-columns: 3.25rem minmax(0, 1fr) 3rem 2.75rem 3.75rem 3.25rem; column-gap: var(--space-3); }
+  .stock .level { grid-column: 2; grid-row: 1; padding: 0; align-self: center; }
+  .stock thead .level { display: block; padding-left: calc(var(--floor-at) * 0.62); align-self: end; }
+  .stock tbody tr { padding: var(--space-3) 0; }
+}
+@media (prefers-reduced-motion: reduce) { .seg, .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <span class="brand">Tidewell stock desk</span>
+    <time datetime="14:12">Tuesday 14:12</time>
+  </header>
+  <div id="notice"></div>
+  <p class="brief-line" id="summary"></p>
+  <main class="desk">
+    <section aria-labelledby="todo" id="register"></section>
+    <section aria-labelledby="stock-title" id="stock" tabindex="-1"></section>
+  </main>
+</div>
+<div class="vh" role="status" id="say"></div>
+<dialog id="ask" aria-labelledby="ask-title"></dialog>
+
+<script>
+const NOW = 14 * 60 + 12;
+const FEED_LOST = 13 * 60 + 58;
+const STATE = new URLSearchParams(location.search).get("state") || "default";
+const FULL_BAR = 2.7; // the bar's right end, as a multiple of the floor
+
+const stock = {
+  "O−": { have: 31, floor: 40, soon: 6, use: 14 },
+  "O+": { have: 212, floor: 120, soon: 18, use: 41 },
+  "A−": { have: 44, floor: 30, soon: 3, use: 8 },
+  "A+": { have: 187, floor: 110, soon: 22, use: 36 },
+  "B−": { have: 12, floor: 12, soon: 0, use: 3 },
+  "B+": { have: 58, floor: 35, soon: 9, use: 10 },
+  "AB−": { have: 7, floor: 5, soon: 2, use: 1 },
+  "AB+": { have: 26, floor: 10, soon: 11, use: 2 },
+};
+const GROUPS = Object.keys(stock);
+// Red cells each patient group can receive besides its own.
+const MATCHES = {
+  "O−": [], "O+": ["O−"], "A−": ["O−"], "A+": ["A−", "O+", "O−"], "B−": ["O−"], "B+": ["B−", "O+", "O−"],
+  "AB−": ["A−", "B−", "O−"], "AB+": ["AB−", "A+", "A−", "B+", "B−", "O+", "O−"],
+};
+let requests = [
+  { id: 1, asked: "14:05", who: "St Brannoc's Hospital", units: 8, group: "O−", urgent: true, place: "theatre 3", due: 900 },
+  { id: 2, asked: "13:40", who: "Marlow Vale General", units: 12, group: "A+", due: 1080 },
+  { id: 3, asked: "13:12", who: "Queen Adelaide Children's and Maternity Hospital", units: 4, group: "O−", urgent: true, due: 930 },
+  { id: 4, asked: "12:55", who: "Fenwick Cottage Hospital", units: 2, group: "B−", due: 1920 },
+  { id: 5, asked: "11:30", who: "Pell Harbour Infirmary", units: 20, group: "O+", due: 1200 },
+];
+const deliveries = [
+  { units: 24, group: "O−", from: "National bank", due: 990 },
+  { units: 60, group: null, from: "Thornbury donor session", due: 1155 },
+];
+if (STATE === "empty") requests = [];
+if (STATE === "full") requests = [0, 1, 2].flatMap((n) => requests.map((r) => ({ ...r, id: r.id + n * 10, due: r.due + n * 25 })));
+
+const asks = [];
+const log = [];
+const stale = STATE === "error";
+let openId = null;
+let mode = "allocate";
+let last = null; // the latest decision, confirmed above the register
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const clock = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const until = (m) => {
+  if (m >= 1440) return "tomorrow";
+  const left = m - NOW, h = Math.floor(left / 60), min = left % 60;
+  return "in " + [h && `${h} h`, min && `${min} min`].filter(Boolean).join(" ");
+};
+const spoken = (g) => g.replace("−", " negative").replace("+", " positive");
+const chip = (g) => `<span class="rh ${g.endsWith("−") ? "neg" : "pos"}"><span aria-hidden="true">${g}</span><span class="vh">${spoken(g)}</span></span>`;
+const versus = (n, g) => {
+  if (n < 0) return `${-n} short`;
+  const d = n - stock[g].floor;
+  return d < 0 ? `${-d} under floor` : d === 0 ? "at its floor" : `${d} over floor`;
+};
+const byDue = (a, b) => a.due - b.due;
+const askedOf = (g) => requests.filter((r) => r.group === g).reduce((n, r) => n + r.units, 0);
+const wasted = (g) => Math.max(0, stock[g].soon - 3 * stock[g].use);
+const say = (text) => { $("#say").textContent = ""; setTimeout(() => ($("#say").textContent = text), 50); };
+
+// Balance after each line, if every earlier line is met.
+function timeline() {
+  const level = Object.fromEntries(GROUPS.map((g) => [g, stock[g].have]));
+  return [...requests.map((r) => ({ ...r, out: true })), ...deliveries].sort(byDue).map((m) => {
+    if (m.group) level[m.group] += m.out ? -m.units : m.units;
+    return { ...m, after: m.group ? level[m.group] : null };
+  });
+}
+const settled = (g) => timeline().filter((m) => m.group === g).at(-1)?.after ?? stock[g].have;
+
+function renderNotice() {
+  $("#notice").innerHTML = !stale ? "" : `
+    <section class="notice" aria-labelledby="lost">
+      <div>
+        <h2 id="lost">Stock feed lost at 13:58</h2>
+        <p>Stock figures are ${NOW - FEED_LOST} minutes old. Requests still arrive. Count the shelf before you allocate.</p>
+        <p class="small quiet" id="tried"></p>
+      </div>
+      <button class="btn" id="retry">Try the feed again</button>
+    </section>`;
+}
+
+function renderSummary() {
+  const parts = GROUPS.flatMap((g) => {
+    const d = stock[g].have - stock[g].floor, out = [];
+    if (d < 0) out.push(`${g} is ${-d} under its floor.`);
+    if (d === 0) out.push(`${g} is at its floor.`);
+    if (wasted(g)) out.push(`About ${wasted(g)} ${g} will expire unused.`);
+    return out;
+  });
+  $("#summary").innerHTML = parts.length ? `<a href="#stock">${parts.join(" ")}</a>` : "";
+}
+
+function requestLine(m) {
+  const open = m.id === openId;
+  return `<li class="move ${open ? "open" : ""}" data-id="${m.id}">
+    <h3 style="font:inherit"><button class="line" aria-expanded="${open}">
+      <span class="when"><span class="fig">${clock(m.due)}</span><span class="sub">${until(m.due)}</span></span>
+      <span class="what"><span class="fig"><span class="n">${m.units}</span> ${chip(m.group)}</span></span>
+      <span class="who"><span class="name">${m.who}</span><span class="sub">${m.urgent ? "<b>Urgent</b>" : "Routine"}${m.place ? `, ${m.place}` : ""}. Asked ${m.asked}</span></span>
+      <span class="bal"><span class="vh">Leaves </span><span class="fig">${Math.max(0, m.after)}</span><span class="sub ${m.after < stock[m.group].floor ? "under" : ""}">${versus(m.after, m.group)}</span></span>
+      <span class="chev"></span>
+    </button></h3>
+    ${open ? `<form class="form" novalidate>${formBody(m)}</form>` : ""}
+  </li>`;
+}
+function deliveryLine(m) {
+  return `<li class="move incoming"><div class="line">
+    <span class="when"><span class="fig">${clock(m.due)}</span><span class="sub">${until(m.due)}</span></span>
+    <span class="what"><span class="fig"><span class="n">+${m.units}</span> ${m.group ? chip(m.group) : ""}</span></span>
+    <span class="who"><span class="name">${m.from}</span><span class="sub">Delivery in${m.group ? "" : ". Mixed groups, split not listed"}</span></span>
+    <span class="bal">${m.group ? `<span class="vh">Brings stock to </span><span class="fig">${Math.max(0, m.after)}</span><span class="sub ${m.after < stock[m.group].floor ? "under" : ""}">${versus(m.after, m.group)}</span>` : ""}</span>
+  </div></li>`;
+}
+
+const REASONS = {
+  under: ["Urgent, cannot wait for the next delivery", "A delivery already due restores the floor", "Agreed with the duty haematologist"],
+  substitute: ["Protects the floor of the group asked for", "Uses units that expire sooner", "Hospital asked for the substitute"],
+  emergency: ["Requesting clinician has agreed to O+"],
+  decline: ["No units to spare above the floor", "Can wait for a later delivery", "Duplicate request", "Hospital withdrew it"],
+};
+const reasonField = (id, label, list, chosen = "") => `
+  <div class="field" id="${id}-field"><label for="${id}">${label}</label>
+    <select class="control" id="${id}"><option value="">Choose a reason</option>${list.map((r) => `<option ${r === chosen ? "selected" : ""}>${r}</option>`).join("")}</select>
+    <p class="error" id="${id}-error" hidden></p></div>`;
+const shelfCheck = (g) => !stale ? "" : `
+  <div class="field"><label class="check"><input type="checkbox" id="counted"><span>I have counted ${g} on the shelf</span></label>
+  <p class="error" id="counted-error" hidden></p></div>`;
+
+function formBody(r) {
+  if (mode === "decline") return `
+    ${reasonField("reason", `Why is ${r.who} not getting these?`, REASONS.decline)}
+    <div class="actions"><button class="btn primary">Decline ${r.units} ${r.group}</button><button type="button" class="btn" data-mode="allocate">Back</button></div>`;
+  if (mode === "substitute") {
+    const emergency = r.group === "O−";
+    const options = (emergency ? ["O+"] : MATCHES[r.group]).slice().sort((a, b) => stock[b].have / stock[b].floor - stock[a].have / stock[a].floor);
+    return `
+    ${emergency ? `<p class="effect"><b>Nothing else matches an O− patient.</b> O+ is for emergencies, and only when the requesting clinician agrees.</p>` : ""}
+    <fieldset class="field"><legend>Send ${r.units} of which group instead of ${r.group}?</legend>
+      <div class="options">${options.map((g, i) => {
+        const after = stock[g].have - r.units;
+        return `<label class="option"><input type="radio" name="sub" value="${g}" ${i ? "" : "checked"} ${after < 0 ? "disabled" : ""}>${chip(g)}<span>leaves ${after}, <span class="${after < stock[g].floor ? "under" : ""}">${versus(after, g)}</span></span></label>`;
+      }).join("")}</div></fieldset>
+    ${reasonField("reason", "Reason for the substitute", emergency ? REASONS.emergency : REASONS.substitute)}
+    ${shelfCheck("the substitute")}
+    <div class="actions"><button class="btn primary" id="go"></button><button type="button" class="btn" data-mode="allocate">Back</button></div>`;
+  }
+  return `
+    <p class="effect" id="effect"></p>
+    <div class="field"><label for="units">Units to send</label>
+      <div class="units-row"><div class="stepper">
+        <button type="button" data-step="-1" aria-label="One fewer">−</button>
+        <input class="control" id="units" type="number" inputmode="numeric" min="1" max="${r.units}" value="${r.units}">
+        <button type="button" data-step="1" aria-label="One more">+</button>
+      </div><span class="small quiet" id="rest">of ${r.units} asked for</span></div>
+      <p class="error" id="units-error" hidden></p></div>
+    ${reasonField("reason", "Reason for going under the floor", REASONS.under, r.urgent ? REASONS.under[0] : "")}
+    ${shelfCheck(r.group)}
+    <div class="actions"><button class="btn primary" id="go"></button>
+      <button type="button" class="btn" data-mode="substitute">Substitute</button>
+      <button type="button" class="btn" data-mode="decline">Decline</button></div>`;
+}
+
+function effectText(r, units) {
+  const s = stock[r.group], after = s.have - units, running = timeline().find((m) => m.id === r.id).after - (units - r.units);
+  const next = deliveries.find((d) => d.group === r.group);
+  const mixed = deliveries.find((d) => !d.group);
+  let text = `${stale ? `${r.group} was ${s.have} at 13:58. This leaves` : `${r.group} goes from ${s.have} to`} <b>${after}</b>, <span class="${after < s.floor ? "under" : ""}">${versus(after, r.group)}</span>.`;
+  if (running !== after) text += ` It drops to ${running} once the earlier requests are met.`;
+  if (after < s.floor) text += next
+    ? ` ${next.units} more arrive at ${clock(next.due)}.`
+    : ` No ${r.group} delivery is due. ${mixed.units} mixed units arrive at ${clock(mixed.due)}, split not listed.`;
+  return text;
+}
+
+function updateForm() {
+  const r = requests.find((x) => x.id === openId);
+  if (!r || !$("#go")) return;
+  if (mode === "substitute") {
+    const g = $("input[name=sub]:checked")?.value;
+    $("#go").textContent = g ? `Send ${r.units} ${g} instead` : "Send substitute";
+    return;
+  }
+  const units = Number($("#units").value), ok = Number.isInteger(units) && units >= 1 && units <= r.units;
+  $("#go").textContent = ok ? `Allocate ${units} ${r.group}` : "Allocate";
+  if (!ok) return;
+  $("#units-error").hidden = true;
+  $("#units").removeAttribute("aria-invalid");
+  $("#effect").innerHTML = effectText(r, units);
+  $("#rest").textContent = units < r.units ? `of ${r.units}. ${r.units - units} stay open` : `of ${r.units} asked for`;
+  $("#reason-field").hidden = stock[r.group].have - units >= stock[r.group].floor;
+}
+
+function renderRegister() {
+  const urgent = requests.filter((r) => r.urgent).length;
+  const title = requests.length
+    ? `${requests.length} request${requests.length > 1 ? "s" : ""} to decide${urgent ? `, ${urgent} urgent` : ""}`
+    : "No open requests";
+  const low = GROUPS.filter((g) => stock[g].have < stock[g].floor);
+  const quietDay = low.length
+    ? low.map((g) => {
+        const d = deliveries.find((x) => x.group === g);
+        return `${g} is still ${stock[g].floor - stock[g].have} under its floor${d ? ` until ${d.units} arrive at ${clock(d.due)}` : ", with no delivery due"}.`;
+      }).join(" ")
+    : "Every group is at or above its floor.";
+  $("#register").innerHTML = `
+    <div class="section-head"><h1 id="todo" tabindex="-1">${title}</h1></div>
+    ${last ? `<div class="done-line"><span>${last.text}.</span><button class="link" data-undo="${last.id}">Undo</button></div>` : ""}
+    ${requests.length ? "" : `<p class="calm">${quietDay}</p><p class="quiet">New requests appear here in the order they are needed.</p>`}
+    <div class="columns" aria-hidden="true"><span>Needed by</span><span>Units</span><span>For</span><span>Leaves</span></div>
+    <ol class="moves">${timeline().map((m) => (m.out ? requestLine(m) : deliveryLine(m))).join("")}</ol>
+    <p class="small quiet" style="padding-top:var(--space-2)">The figure on the right of each line is what the central bank has left, if every line above it happens as listed.</p>
+    ${log.length ? `<div class="section-head"><h2>Decided</h2></div><ul class="decided">${log.map((e) => `<li><span>${e.text}${e.reason ? `<span class="small quiet"><br>${e.reason}</span>` : ""}</span><button class="link" data-undo="${e.id}" aria-label="Undo: ${e.text}">Undo</button></li>`).join("")}</ul>` : ""}`;
+  updateForm();
+}
+
+const STOCK_HEAD = `<thead role="rowgroup"><tr role="row"><th role="columnheader">Group</th><th class="level" role="columnheader">Against floor</th><th role="columnheader">In stock</th><th role="columnheader">Floor</th><th role="columnheader">Expire in 72 h</th><th role="columnheader">Used a day</th></tr></thead>`;
+function renderStock() {
+  $("#stock").innerHTML = `
+    <div class="section-head"><h2 id="stock-title">Red cells, central bank${stale ? ", as of 13:58" : ""}</h2><button class="btn" id="ask-open">Ask the national bank</button></div>
+    <table class="stock" role="table" aria-labelledby="stock-title">
+      ${STOCK_HEAD}
+      <tbody role="rowgroup">${GROUPS.map((g) => `<tr role="row" data-group="${g}">
+        <th scope="row" role="rowheader">${chip(g)}</th>
+        <td class="level" role="cell"><div class="bar" aria-hidden="true"><span class="seg soon"></span><span class="seg keep"></span><span class="seg asked"></span><span class="seg gap"></span></div><span class="note"></span></td>
+        <td class="have" role="cell"></td><td role="cell">${stock[g].floor}</td><td class="exp" role="cell"></td><td class="quiet" role="cell">${stock[g].use}</td></tr>`).join("")}</tbody>
+    </table>
+    <ul class="key" aria-label="Bar key"><li><i><span class="seg soon"></span></i>Expires in 72 h</li><li><i><span class="seg keep"></span></i>In stock</li><li><i><span class="seg asked"></span></i>Asked for</li><li><i class="floor"></i>Floor</li></ul>`;
+  $("#stock").classList.toggle("stale", stale);
+  updateStock();
+}
+
+function updateStock() {
+  const active = requests.find((r) => r.id === openId)?.group;
+  for (const g of GROUPS) {
+    const row = $(`tr[data-group="${g}"]`), s = stock[g];
+    const at = (n) => Math.min(100, Math.max(0, (n / s.floor / FULL_BAR) * 100));
+    const free = Math.max(0, s.have - askedOf(g)), soon = Math.min(s.soon, free);
+    const set = (name, from, to) => {
+      const el = $(`.seg.${name}`, row);
+      el.style.setProperty("--from", at(from));
+      el.style.setProperty("--to", Math.max(at(from), at(to)));
+    };
+    set("soon", 0, soon); set("keep", soon, free); set("asked", free, s.have); set("gap", s.have, Math.max(s.have, s.floor));
+    $(".have", row).textContent = s.have;
+    $(".have", row).classList.toggle("under", s.have < s.floor);
+    $(".exp", row).textContent = s.soon;
+    row.classList.toggle("active", g === active);
+    const notes = [];
+    if (s.have < s.floor) notes.push(`<span class="under">${s.floor - s.have} under floor</span>`);
+    if (s.have === s.floor) notes.push("<b>At its floor</b>");
+    if (wasted(g)) notes.push(`<b>About ${wasted(g)} will expire unused</b> at ${s.use} a day${!requests.length ? "" : requests.some((r) => r.group === g || MATCHES[r.group].includes(g)) ? `. An open request can take ${g}` : `. No open request can take ${g}`}`);
+    for (const a of asks.filter((x) => x.group === g)) notes.push(`${a.units} requested from the national bank at 14:12, no delivery time yet`);
+    $(".note", row).innerHTML = notes.join(". ");
+    $(".note", row).hidden = !notes.length;
+  }
+}
+
+function refresh() { renderSummary(); renderRegister(); updateStock(); }
+const nextUp = () => (openId = [...requests].sort(byDue)[0]?.id ?? null);
+
+function fail(id, message) {
+  const field = $(`#${id}`), error = $(`#${id}-error`);
+  error.textContent = message; error.hidden = false;
+  field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", `${id}-error`);
+  field.focus();
+}
+
+function decide(form) {
+  const r = requests.find((x) => x.id === openId), go = $(".primary", form);
+  if (go.getAttribute("aria-disabled") === "true") return;
+  const entry = { id: log.length + Date.now(), kind: mode, request: { ...r }, units: r.units, group: r.group, reason: "" };
+  if (mode === "allocate") {
+    entry.units = Number($("#units").value);
+    if (!Number.isInteger(entry.units) || entry.units < 1 || entry.units > r.units) return fail("units", `Enter a number from 1 to ${r.units}.`);
+    if (entry.units > stock[r.group].have) return fail("units", `Only ${stock[r.group].have} ${r.group} in stock.`);
+  }
+  if (mode === "substitute") entry.group = $("input[name=sub]:checked").value;
+  if (!$("#reason-field").hidden) {
+    entry.reason = $("#reason").value;
+    if (!entry.reason) return fail("reason", "Choose a reason. It is kept with the decision.");
+  }
+  if ($("#counted") && !$("#counted").checked) return fail("counted", "The feed is down, so count the shelf first.");
+
+  go.style.width = `${go.offsetWidth}px`;
+  go.setAttribute("aria-disabled", "true");
+  go.textContent = mode === "decline" ? "Declining" : "Allocating";
+  setTimeout(() => {
+    if (mode !== "decline") {
+      const s = stock[entry.group];
+      entry.soon = Math.min(s.soon, entry.units); // oldest units leave first
+      s.have -= entry.units; s.soon -= entry.soon;
+    }
+    const rest = r.units - entry.units;
+    if (rest) r.units = rest; else requests = requests.filter((x) => x !== r);
+    entry.text = mode === "decline" ? `Declined ${r.who}, ${entry.units} ${entry.group}`
+      : mode === "substitute" ? `${entry.units} ${entry.group} to ${r.who}, in place of ${r.group}`
+      : `${entry.units} ${entry.group} to ${r.who}${rest ? `, ${rest} still open` : ""}`;
+    log.unshift(entry); last = entry; mode = "allocate";
+    if (!rest) nextUp();
+    refresh();
+    ($(".open .line") ?? $("#todo")).focus();
+    say(`${entry.text}. ${requests.length} requests left.`);
+  }, 500);
+}
+
+function undo(id) {
+  const entry = log.find((e) => String(e.id) === id);
+  if (entry.kind !== "decline") { stock[entry.group].have += entry.units; stock[entry.group].soon += entry.soon; }
+  const open = requests.find((r) => r.id === entry.request.id);
+  if (open) open.units += entry.units; else requests.push({ ...entry.request, units: entry.units });
+  log.splice(log.indexOf(entry), 1);
+  last = null; mode = "allocate"; openId = entry.request.id;
+  refresh();
+  $(".open .line").focus();
+  say(`Undone. ${entry.request.who} is open again.`);
+}
+
+function openAsk() {
+  const short = (g) => stock[g].floor - settled(g);
+  const pick = [...GROUPS].sort((a, b) => short(b) / stock[b].floor - short(a) / stock[a].floor)[0];
+  const dialog = $("#ask");
+  dialog.innerHTML = `<form class="form" novalidate>
+    <h2 id="ask-title">Ask the national bank</h2>
+    <div class="field"><label for="ask-group">Group</label><select class="control" id="ask-group">${GROUPS.map((g) => `<option ${g === pick ? "selected" : ""}>${g}</option>`).join("")}</select></div>
+    <div class="field"><label for="ask-units">Units</label><input class="control" id="ask-units" type="number" inputmode="numeric" min="1" max="500"><p class="error" id="ask-units-error" hidden></p></div>
+    <p class="effect small" id="ask-help"></p>
+    <div class="actions"><button class="btn primary" id="ask-go"></button><button type="button" class="btn" id="ask-close">Cancel</button></div></form>`;
+  const label = () => ($("#ask-go").textContent = `Ask for ${$("#ask-units").value || "…"} ${$("#ask-group").value}`);
+  const suggest = () => {
+    const g = $("#ask-group").value, gap = short(g), end = settled(g);
+    $("#ask-units").value = gap > 0 ? gap : stock[g].use;
+    $("#ask-help").textContent = `After every request and listed delivery, ${g} ends at ${end}, ${versus(end, g)}. ` +
+      (gap > 0 ? `${gap} brings it back to the floor.` : `${stock[g].use} is one day's use.`);
+    label();
+  };
+  $("#ask-group").onchange = suggest;
+  $("#ask-units").oninput = label;
+  $("#ask-close").onclick = () => dialog.close();
+  $("form", dialog).onsubmit = (event) => {
+    event.preventDefault();
+    const units = Number($("#ask-units").value), group = $("#ask-group").value;
+    if (!Number.isInteger(units) || units < 1 || units > 500) return fail("ask-units", "Enter a number from 1 to 500.");
+    asks.push({ units, group });
+    dialog.close();
+    updateStock();
+    say(`Asked the national bank for ${units} ${group}.`);
+  };
+  suggest();
+  dialog.showModal();
+}
+
+function renderLoading() {
+  const hold = (w, h) => `<span class="hold" style="width:${w};height:${h}"></span>`;
+  $("#register").innerHTML = `<div class="section-head"><h1 id="todo">Loading requests</h1></div>
+    <div class="columns"></div><ol class="moves" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<li class="move ${n === 1 ? "open" : ""}"><div class="line"><span class="when">${hold("90%", n === 1 ? "68px" : "32px")}</span><span class="what">${hold("70%", n === 1 ? "68px" : "32px")}</span><span class="who">${hold("80%", "20px")}<span class="sub">&nbsp;</span></span></div>${n === 1 ? `<div class="form">${hold("100%", "200px")}</div>` : ""}</li>`).join("")}</ol>`;
+  $("#stock").innerHTML = `<div class="section-head"><h2 id="stock-title">Loading stock</h2></div>
+    <table class="stock" aria-hidden="true">${STOCK_HEAD}<tbody>${GROUPS.map((g) => `<tr><th>${chip(g)}</th><td class="level">${hold("100%", "14px")}</td><td>${hold("100%", "24px")}</td></tr>`).join("")}</tbody></table>`;
+  $(".desk").setAttribute("aria-busy", "true");
+}
+
+document.addEventListener("click", (event) => {
+  const el = event.target.closest("button");
+  if (!el) return;
+  if (el.matches("button.line")) {
+    const id = Number(el.closest(".move").dataset.id);
+    openId = openId === id ? null : id; mode = "allocate";
+    renderRegister(); updateStock();
+    $(`[data-id="${id}"] .line`).focus();
+  } else if (el.dataset.mode) {
+    const from = mode;
+    mode = el.dataset.mode;
+    renderRegister();
+    (mode === "allocate" ? $(`[data-mode="${from}"]`) : $(".open .form input:checked, .open .form select")).focus();
+  } else if (el.dataset.step) {
+    const input = $("#units");
+    input.value = Math.min(Number(input.max), Math.max(1, Number(input.value) + Number(el.dataset.step)));
+    updateForm();
+  } else if (el.dataset.undo) undo(el.dataset.undo);
+  else if (el.id === "ask-open") openAsk();
+  else if (el.id === "retry" && el.getAttribute("aria-disabled") !== "true") {
+    el.setAttribute("aria-disabled", "true"); el.style.width = `${el.offsetWidth}px`; el.textContent = "Trying";
+    setTimeout(() => {
+      el.removeAttribute("aria-disabled"); el.textContent = "Try the feed again";
+      $("#tried").textContent = "Tried at 14:12. Still no feed.";
+      say("Still no feed.");
+    }, 900);
+  }
+});
+document.addEventListener("input", (event) => {
+  if (event.target.matches("#units, input[name=sub]")) updateForm();
+  if (event.target.matches("#reason, #counted")) { $(`#${event.target.id}-error`).hidden = true; event.target.removeAttribute("aria-invalid"); }
+});
+document.addEventListener("submit", (event) => {
+  if (!event.target.closest(".open")) return;
+  event.preventDefault();
+  decide(event.target);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mode !== "allocate" && !$("#ask").open) $('.open [data-mode="allocate"]').click();
+});
+
+if (STATE === "loading") renderLoading();
+else { nextUp(); renderNotice(); renderSummary(); renderRegister(); renderStock(); }
+</script>
+</body>
+</html>

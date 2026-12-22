@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Refund request</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --color-ground: #f7f4ec;
+        --color-ink: #1c1a16;
+        --color-action: #1f4d3a;
+        --color-on-action: #ffffff;
+        --space-s: 8px;
+        --space-m: 16px;
+        --size-target: 44px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --color-ground: oklch(0.22 0.01 90);
+          --color-ink: oklch(0.94 0.01 90);
+          --color-action: #9bd3b4;
+          --color-on-action: #10251b;
+        }
+      }
+      body {
+        margin: 0;
+        padding: var(--space-m);
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font: 16px/1.5 system-ui;
+      }
+      form { display: grid; gap: var(--space-m); max-width: 400px; }
+      label { display: grid; gap: var(--space-s); }
+      input, button { min-height: var(--size-target); font: inherit; padding: 0 var(--space-m); }
+      button { position: relative; border: 0; background: var(--color-action); color: var(--color-on-action); }
+      :focus-visible { outline: 3px solid var(--color-action); outline-offset: 3px; }
+      .sum { font-size: 64px; line-height: 0.9; margin: 0; }
+      .radio { appearance: none; width: 24px; height: 24px; min-height: 0; color: var(--color-ground); border: 2px solid var(--color-ink); }
+      .tabs { position: relative; display: inline-block; }
+      .tabs i { position: absolute; inset: 0; background: var(--color-action); }
+      .tabs span { position: relative; color: var(--color-on-action); }
+    </style>
+  </head>
+  <body>
+    <h1>Refund Halvorsen Marine</h1>
+    <p>Read the <a href="#policy">refund policy</a> before you send this.</p>
+    <p class="tabs"><i></i><span>Text above a sibling's background</span></p>
+    <p class="sum">£420</p>
+    <p>Set tight under a large figure.</p>
+    <form>
+      <label>Refund by card <input class="radio" type="radio" name="way" value="card" /></label>
+      <label>Amount <input name="amount" value="420.00" /></label>
+      <button type="button">Send refund</button>
+    </form>
+  </body>
+</html>

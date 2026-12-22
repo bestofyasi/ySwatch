@@ -1,0 +1,53 @@
+[
+  {
+    "packet": "/var/folders/9x/h816n_qs46sfhs4842prr16r0000gn/T/design-review-OokBo3",
+    "labels": {
+      "dashboard": {
+        "A": "baseline",
+        "B": "yswatch"
+      },
+      "checkout": {
+        "A": "yswatch",
+        "B": "baseline"
+      },
+      "marketing": {
+        "A": "yswatch",
+        "B": "baseline"
+      }
+    }
+  },
+  {
+    "packet": "/var/folders/9x/h816n_qs46sfhs4842prr16r0000gn/T/design-review-Sf0B2m",
+    "labels": {
+      "dashboard": {
+        "A": "yswatch",
+        "B": "baseline"
+      },
+      "checkout": {
+        "A": "yswatch",
+        "B": "baseline"
+      },
+      "marketing": {
+        "A": "yswatch",
+        "B": "baseline"
+      }
+    }
+  },
+  {
+    "packet": "/var/folders/9x/h816n_qs46sfhs4842prr16r0000gn/T/design-review-JRukx6",
+    "labels": {
+      "dashboard": {
+        "A": "yswatch",
+        "B": "baseline"
+      },
+      "checkout": {
+        "A": "baseline",
+        "B": "yswatch"
+      },
+      "marketing": {
+        "A": "yswatch",
+        "B": "baseline"
+      }
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "yswatch-repo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test plugin/scripts/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

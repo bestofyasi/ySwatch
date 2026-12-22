@@ -1,0 +1,62 @@
+{
+  "dashboard": {
+    "winner": "B",
+    "reason": "B turns the screen into the decision itself: 'Send 8 units of O− to St Brannoc's Hospital?', with a stepped chart showing stock fall to 19 and recover to 43 at 16:30, and the action directly beneath. At 1440 px all five requests, all eight groups, the B− and AB+ warnings and both deliveries fit on the first screen (B-index-1440-light-fold.png), which matters for something opened thirty times a shift. A reasons just as carefully, but its open form pushes three of the five requests below the fold.",
+    "A": {
+      "job": 7,
+      "hierarchy": 7,
+      "craft": 8,
+      "identity": 7,
+      "states": 7,
+      "flaw": "The expanded allocation form takes over the first screen, so the A+, O+ and B− requests are out of sight while the lower part of the dark stock panel sits empty (A-index-1440-light-fold.png). On the phone the Allocate button also falls below the fold (A-index-390-light-fold.png)."
+    },
+    "B": {
+      "job": 9,
+      "hierarchy": 9,
+      "craft": 8,
+      "identity": 8,
+      "states": 9,
+      "flaw": "Allocating O− further below its floor asks for no reason on the visible screen, and four similar buttons sit in one row beside the main action (B-index-1440-light-fold.png). On the phone the stock table drops its 'Against floor' column, leaving the coordinator to work out the margin (B-index-390-light-part-2.png)."
+    }
+  },
+  "checkout": {
+    "winner": "A",
+    "reason": "On the phone, A fits the deadline, the mobile number, all three payment methods, the refund terms and a pay button carrying the price on one screen (A-index-390-light-fold.png). Its declined state is much stronger: it says no money was taken, makes the 13:52 hold the leading time, and offers another way to pay without scrolling (A-index-state-error-390-light-fold.png). B is clean and legible, but its pinned bar hides the payment choice in the default state and cuts through it in the error state.",
+    "A": {
+      "job": 9,
+      "hierarchy": 8,
+      "craft": 8,
+      "identity": 9,
+      "states": 9,
+      "flaw": "The vertical tide-gauge timeline puts four times and two yellow messages in the header, so it takes a moment to read, and the payment options are plain text without the familiar wallet marks (A-index-390-light-fold.png)."
+    },
+    "B": {
+      "job": 7,
+      "hierarchy": 8,
+      "craft": 7,
+      "identity": 7,
+      "states": 7,
+      "flaw": "The pinned pay bar slices through the Apple Pay, Google Pay and Card labels just when a declined customer needs to switch, and the card fields are below it (B-index-state-error-390-light-fold.png). In the default state nothing on the first screen shows that Google Pay or card is possible (B-index-390-light-fold.png)."
+    }
+  },
+  "marketing": {
+    "winner": "A",
+    "reason": "A makes the boot the price list: the exploded sole shows what stays and what is replaced, with £38, £84 and +£29 attached to the parts. At 1440 px the prices, the condition question, the answer area and the order button share the first screen (A-index-1440-light-fold.png), and on the phone the prices are there without scrolling (A-index-390-light-fold.png). B explains faults more kindly and argues repair against a new pair better, but it takes longer to reach the answer the visitor came for.",
+    "A": {
+      "job": 8,
+      "hierarchy": 8,
+      "craft": 8,
+      "identity": 9,
+      "states": 6,
+      "flaw": "The faults are listed with no explanation, so someone unsure what a crumbling midsole or a moulded sole looks like gets no help, and a large gap separates the question from 'Can yours be saved?' (A-index-1440-light-fold.png)."
+    },
+    "B": {
+      "job": 7,
+      "hierarchy": 7,
+      "craft": 7,
+      "identity": 8,
+      "states": 6,
+      "flaw": "The answer box sits well below the fold after two stacked question lists, with a large empty area beside it under the boot (B-index-1440-light.png), and the first phone screen shows no price at all (B-index-390-light-fold.png)."
+    }
+  }
+}

@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell stock desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
+<style>
+:root {
+  color-scheme: light;
+
+  --color-ground: oklch(0.995 0.003 230);
+  --color-land: oklch(0.95 0.045 92);          /* the bank's own stock */
+  --color-ink: oklch(0.24 0.03 250);
+  --color-ink-quiet: oklch(0.45 0.03 250);
+  --color-line: oklch(0.24 0.03 250 / 0.16);
+  --color-edge: oklch(0.56 0.03 250);
+  --color-action: oklch(0.38 0.11 255);        /* things you can press */
+  --color-action-press: oklch(0.3 0.1 255);
+  --color-on-action: oklch(0.995 0.003 230);
+  --color-focus: oklch(0.55 0.2 255);
+  --color-danger: oklch(0.5 0.21 355);         /* below the floor, or not to be trusted */
+  --color-data-stock: oklch(0.83 0.07 225);
+  --color-data-stock-edge: oklch(0.45 0.09 235);
+  --color-data-under: oklch(0.5 0.21 355);
+  --color-shade: oklch(0.24 0.03 250 / 0.4);
+
+  --font-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --text-lead: clamp(1.75rem, 1.35rem + 1.6vw, 2.625rem);
+  --text-heading: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+
+  --radius-control: 3px;
+  --control: 44px;
+  --floor-at: 38%;                             /* every group's floor sits here */
+
+  --time-quick: 140ms;
+  --time-move: 320ms;
+  --ease-arrive: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font: 400 var(--text-body)/1.45 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h2 { font-size: var(--text-heading); line-height: 1.25; font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quiet { color: var(--color-ink-quiet); }
+.under { color: var(--color-danger); font-weight: 700; }
+.keep { white-space: nowrap; }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+h1:focus-visible, h2:focus-visible, .panel:focus-visible { outline: none; }
+
+/* Group mark: negative groups are reversed, so O− and O+ never look alike */
+.mark {
+  display: inline-block;
+  min-width: 2.6em;
+  padding: 0 0.3em;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+.mark.neg { background: var(--color-ink); color: var(--color-ground); }
+h1 .mark { min-width: 0; padding: 0 0.2em; line-height: 1.05; }
+
+/* Controls */
+button, input, select { font: inherit; color: inherit; }
+.button {
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid var(--color-action);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-action);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--time-quick), color var(--time-quick);
+}
+.button:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+.button.main { background: var(--color-action); color: var(--color-on-action); font-weight: 700; }
+.button.main:hover, .button:active { background: var(--color-action-press); color: var(--color-on-action); }
+.button.plain { border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.button[aria-busy="true"] { cursor: progress; }
+.name {
+  display: inline;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-action);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.name:hover { text-decoration-thickness: 2px; }
+.field {
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  background: var(--color-ground);
+}
+.field[aria-invalid="true"] { border-color: var(--color-danger); }
+.label { display: block; margin-bottom: var(--space-1); font-weight: 600; }
+.wrong { margin-top: var(--space-2); color: var(--color-danger); font-weight: 600; }
+.wrong:empty { display: none; }
+
+/* Frame */
+.desk { display: grid; grid-template-columns: minmax(0, 1fr); }
+.work { padding: 0 var(--space-4) var(--space-6); }
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+.brand { font-weight: 800; }
+
+/* The decision */
+.when { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.when strong { font-weight: 700; }
+h1 {
+  margin-top: var(--space-2);
+  max-width: 24em;
+  font-size: var(--text-lead);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.effect { margin-top: var(--space-3); max-width: 44em; text-wrap: pretty; }
+.actions { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
+.others { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-2); }
+.others .button { padding-inline: var(--space-2); }
+.four .others { grid-template-columns: 1fr 1fr; }
+.stepper { display: flex; }
+.stepper .button { width: var(--control); padding: 0; font-size: var(--text-heading); }
+.stepper .button:first-of-type { border-radius: var(--radius-control) 0 0 var(--radius-control); }
+.stepper .button:last-of-type { border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+.stepper input {
+  width: 48px;
+  min-height: var(--control);
+  border: 1.5px solid var(--color-action);
+  border-inline: 0;
+  border-radius: 0;
+  background: var(--color-ground);
+  font-weight: 700;
+  text-align: center;
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+
+/* Level over the next hours */
+.level { margin-top: var(--space-4); }
+.plot { position: relative; height: 112px; border-bottom: 1.5px solid var(--color-ink); }
+.step, .gap { position: absolute; }
+.step {
+  bottom: 0;
+  background: var(--color-data-stock);
+  border-top: 3px solid var(--color-data-stock-edge);
+}
+.step b { position: absolute; left: var(--space-2); top: 0; font-size: var(--text-heading); line-height: 1.3; font-weight: 700; }
+.step.over b { top: auto; bottom: 100%; margin-bottom: 3px; line-height: 1.1; }
+.gap, .bar .short {
+  background-image: repeating-linear-gradient(135deg, var(--color-data-under) 0 2px, transparent 2px 6px);
+}
+.floor {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 2px solid var(--color-ink);
+}
+.floor span { position: absolute; bottom: 2px; left: var(--space-2); font-size: var(--text-small); font-weight: 700; line-height: 1.2; }
+.floor.end span { left: auto; right: var(--space-2); }
+.axis { position: relative; height: 40px; font-size: var(--text-small); line-height: 1.3; }
+.axis li { container-type: inline-size; height: 100%; position: absolute; top: 0; padding: var(--space-1) 0 0 var(--space-1); border-left: 1.5px solid var(--color-ink); white-space: nowrap; }
+.axis b { display: block; }
+@container (max-width: 119px) { .axis .who { display: none; } }
+.axis .me { font-weight: 700; }
+.old .step { background: transparent; border: 2px dashed var(--color-edge); border-bottom: 0; }
+.old .gap { opacity: 0.45; }
+
+/* Feed lost */
+.lost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--space-3);
+  margin: 0 calc(var(--space-4) * -1) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-danger);
+  color: var(--color-ground);
+}
+.lost .button { border-color: var(--color-ground); color: var(--color-ground); padding-inline: var(--space-3); }
+.lost .button:hover { background: var(--color-ground); color: var(--color-danger); }
+.lost :focus-visible { outline-color: var(--color-ground); }
+.count { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 var(--space-2); margin-top: var(--space-4); }
+.count .label, .count .wrong { grid-column: 1 / -1; }
+.count + .actions { margin-top: var(--space-2); }
+
+/* Panel that replaces the actions */
+.panel { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1.5px solid var(--color-ink); }
+.panel fieldset + fieldset { margin-top: var(--space-4); }
+.panel legend { margin-bottom: var(--space-1); font-weight: 700; }
+.choice { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 var(--space-2); align-items: start; padding: var(--space-2) 0; min-height: var(--control); cursor: pointer; }
+.choice input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--color-action); }
+.choice.no { cursor: default; color: var(--color-ink-quiet); }
+.foot { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+
+/* Rows: the queue and stock to act on */
+.block { margin-top: var(--space-6); }
+.rows { margin-top: var(--space-2); }
+.row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas: "time what do" "text text text";
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+}
+.row .time { grid-area: time; line-height: 1.2; }
+.row .time b { display: block; font-size: var(--text-heading); font-weight: 400; }
+.row.urgent .time b { font-weight: 800; }
+.row .time span { font-size: var(--text-small); }
+.row .what { grid-area: what; display: flex; align-items: center; gap: var(--space-2); font-weight: 700; }
+.row .text { grid-area: text; }
+.row .mark, tbody .mark { min-width: 3.1em; }
+.row .do { grid-area: do; justify-self: end; }
+.row.act { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "what text do"; }
+
+/* The bank */
+.bank { padding: var(--space-5) var(--space-4) var(--space-7); background: var(--color-land); }
+.bank .block { margin-top: var(--space-5); }
+table { width: 100%; margin-top: var(--space-3); border-collapse: collapse; }
+th, td { padding: 0 var(--space-2) 0 0; text-align: right; font-weight: 400; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { padding-bottom: var(--space-1); vertical-align: bottom; font-size: var(--text-small); line-height: 1.2; color: var(--color-ink-quiet); }
+tbody tr { height: 40px; }
+tbody th { width: 1%; text-align: left; }
+.have { font-size: var(--text-heading); font-weight: 700; }
+.against { display: none; white-space: nowrap; }
+.track { width: 36%; }
+.track, thead .track { position: relative; text-align: left; }
+tbody .track::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--floor-at); border-left: 2px solid var(--color-ink); }
+.bar { position: relative; height: 18px; overflow: hidden; }
+.bar i { position: absolute; inset: 0; }
+.bar .short { right: auto; width: var(--floor-at); }
+.bar .fill, .bar .soon { transform: translateX(calc(var(--to) - 100%)); transition: transform var(--time-move) var(--ease-arrive); }
+.bar .fill { background: var(--color-data-stock); border-right: 3px solid var(--color-data-stock-edge); }
+.bar .soon { background-image: repeating-linear-gradient(90deg, var(--color-data-stock-edge) 0 1.5px, transparent 1.5px 5px); }
+tr.old .fill { background: var(--color-land); border: 2px dashed var(--color-edge); }
+tr.old .soon { display: none; }
+tr.old .have { font-weight: 400; }
+.key { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-small); color: var(--color-ink-quiet); }
+.key[hidden] { display: none; }
+.key i { width: 24px; height: 14px; background-color: var(--color-data-stock); background-image: repeating-linear-gradient(90deg, var(--color-data-stock-edge) 0 1.5px, transparent 1.5px 5px); }
+.coming li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2) 0; border-top: 1px solid var(--color-line); }
+.coming b { font-weight: 700; }
+
+/* What just happened */
+.toast {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--color-ink);
+  color: var(--color-ground);
+}
+.toast[hidden] { display: none; }
+.toast span { flex: 1; }
+.toast .button { border-color: transparent; color: var(--color-ground); text-decoration: underline; text-underline-offset: 0.2em; }
+.toast .button:hover { background: var(--color-ground); color: var(--color-ink); }
+.toast .button:focus-visible { outline-color: var(--color-ground); outline-offset: -4px; }
+.log li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) 0; border-top: 1px solid var(--color-line); }
+.log span { flex: 1; }
+
+dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: var(--space-5);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+dialog::backdrop { background: var(--color-shade); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-4); }
+.pair .field { width: 100%; }
+dialog .effect { margin-top: var(--space-3); }
+
+@media (max-width: 639px) {
+  .row .name { padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); }
+}
+@media (min-width: 640px) {
+  .work { padding-inline: var(--space-6); }
+  .bank { padding-inline: var(--space-6); }
+  .top { min-height: 64px; }
+  .lost { margin-inline: 0; }
+  .plot { height: 184px; }
+  .actions { display: flex; flex-wrap: wrap; }
+  .actions .main { min-width: 184px; }
+  .others { display: flex; }
+  .others .button { padding-inline: var(--space-4); }
+  .count { grid-template-columns: 112px auto; justify-content: start; }
+  .row { grid-template-columns: 96px 128px minmax(0, 1fr) auto; grid-template-areas: "time what text do"; }
+  .against { display: table-cell; }
+  .track { width: 28%; }
+}
+@media (min-width: 1280px) {
+  .desk { grid-template-columns: minmax(0, 1fr) 560px; min-height: 100vh; }
+  .work { max-width: 960px; }
+  .block { margin-top: var(--space-5); }
+  .row { padding: var(--space-2) 0; }
+  .toast { inset: var(--space-1) auto auto 136px; padding-block: var(--space-1); width: min(576px, calc(100vw - 864px)); line-height: 1.25; border-radius: var(--radius-control); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="desk">
+  <main class="work">
+    <div class="top"><p class="brand">Tidewell</p><p>Tuesday <b>14:12</b></p></div>
+    <div id="lost"></div>
+    <section id="lead" aria-labelledby="ask"></section>
+    <section id="queue" class="block" aria-labelledby="queue-title"></section>
+    <section id="log" class="block log" aria-labelledby="log-title" hidden></section>
+  </main>
+  <aside class="bank" aria-labelledby="bank-title">
+    <h2 id="bank-title"></h2>
+    <table>
+      <thead><tr>
+        <th scope="col" style="text-align:left">Group</th>
+        <th scope="col">Stock</th>
+        <th scope="col">Floor</th>
+        <td class="track"></td>
+        <th scope="col" class="against">Against floor</th>
+        <th scope="col">Expire in 72 h</th>
+        <th scope="col">Used a day</th>
+      </tr></thead>
+      <tbody id="stock"></tbody>
+    </table>
+    <p class="key" id="key"><i></i>Expires within 72 h</p>
+    <section id="act" class="block" aria-labelledby="act-title"></section>
+    <section class="block" aria-labelledby="coming-title">
+      <h2 id="coming-title">Coming in</h2>
+      <ul class="coming rows" id="coming"></ul>
+    </section>
+  </aside>
+</div>
+
+<div class="toast" id="toast" hidden><span role="status" id="said"></span><button class="button" id="undo">Undo</button><button class="button" id="dismiss">Close</button></div>
+<dialog id="bankask" aria-labelledby="bankask-title"></dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const at = (h, m, day = 0) => day * 1440 + h * 60 + m;
+const NOW = at(14, 12);
+const LOST = at(13, 58);
+const mode = new URLSearchParams(location.search).get("state");
+const feedLost = mode === "error";
+
+const stock = Object.fromEntries([
+  ["O−", 31, 40, 6, 14], ["O+", 212, 120, 18, 41], ["A−", 44, 30, 3, 8], ["A+", 187, 110, 22, 36],
+  ["B−", 12, 12, 0, 3], ["B+", 58, 35, 9, 10], ["AB−", 7, 5, 2, 1], ["AB+", 26, 10, 11, 2],
+].map(([key, n, floor, soon, day]) => [key, { key, n, floor, soon, day, trusted: !feedLost }]));
+
+let requests = mode === "empty" ? [] : [
+  { id: 1, key: "O−", units: 8, name: "St Brannoc's Hospital", short: "St Brannoc's", owner: "St Brannoc's", asked: at(14, 5), by: at(15, 0), urgent: true, where: "theatre 3" },
+  { id: 2, key: "A+", units: 12, name: "Marlow Vale General", short: "Marlow Vale", owner: "Marlow Vale's", asked: at(13, 40), by: at(18, 0) },
+  { id: 3, key: "O−", units: 4, name: "Queen Adelaide Children's and Maternity Hospital", short: "Queen Adelaide", owner: "Queen Adelaide's", asked: at(13, 12), by: at(15, 30), urgent: true },
+  { id: 4, key: "B−", units: 2, name: "Fenwick Cottage Hospital", short: "Fenwick", owner: "Fenwick's", asked: at(12, 55), by: at(8, 0, 1) },
+  { id: 5, key: "O+", units: 20, name: "Pell Harbour Infirmary", short: "Pell Harbour", owner: "Pell Harbour's", asked: at(11, 30), by: at(20, 0) },
+];
+const due = [
+  { key: "O−", units: 24, at: at(16, 30), from: "National bank" },
+  { units: 60, at: at(19, 15), from: "Thornbury donor session" },
+];
+const asks = [];
+let offered = 0;
+const log = [];
+
+// Red cell compatibility. true marks D positive units for a D negative or unknown patient.
+const COVER = { "O−": [["O+", true]], "O+": [["O−"]], "A+": [["O+"], ["A−"], ["O−"]], "B−": [["O−"], ["B+", true], ["O+", true]] };
+const SWAP_REASONS = ["Protects the floor of the group they asked for", "Uses units that expire soon", "Another reason"];
+const NO_REASONS = ["Not enough above the floor", "Hospital can use its own stock", "Duplicate request", "Another reason"];
+
+let picked = null;   // request the coordinator chose, or null for the most pressing
+let sending = null;  // units in the stepper
+let panel = null;    // "confirm" | "swap" | "decline"
+
+const clock = (t) => `${String(Math.floor((t % 1440) / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+const when = (t) => (t >= 1440 ? `tomorrow ${clock(t)}` : clock(t));
+const wait = (t) => {
+  const m = t - NOW, h = Math.floor(m / 60);
+  return h ? `in ${h} h${m % 60 ? ` ${m % 60} min` : ""}` : `in ${m} min`;
+};
+const units = (n) => `${n} unit${n === 1 ? "" : "s"}`;
+const say = (key) => key.replace("−", " negative").replace("+", " positive");
+const mark = (key) => `<span class="mark ${key.includes("−") ? "neg" : ""}"><span aria-hidden="true">${key}</span><span class="vh">${say(key)}</span></span>`;
+const byTime = () => [...requests].sort((a, b) => a.by - b.by);
+const current = () => requests.find((r) => r.id === picked) ?? byTime()[0];
+const against = (n, floor) => (n < floor ? `${floor - n} below` : n === floor ? "level with" : `${n - floor} above`);
+const wasted = (g) => Math.max(0, g.soon - g.day * 3 - (g.key === "AB+" ? offered : 0));
+const lasts = (n, day) => { const hours = Math.round((n / day) * 24); return hours < 24 ? `about ${hours} hours of use` : hours < 36 ? "about one day of use" : `about ${Math.round(hours / 24)} days of use`; };
+const margin = (n, g) => (n > g.floor ? `${n - g.floor} above the floor, ${lasts(n - g.floor, g.day)}` : `${against(n, g.floor)} the floor`);
+const worst = () => Object.values(stock).sort((a, b) => a.n / a.floor - b.n / b.floor)[0];
+
+// Everything that will change one group's level, in time order.
+function changes(key, lead, qty) {
+  return [
+    ...requests.filter((r) => r.key === key).map((r) => ({ t: r.by, d: -(r === lead ? qty : r.units), who: r.short, owner: r.owner, me: r === lead })),
+    ...due.filter((d) => d.key === key).map((d) => ({ t: d.at, d: d.units, who: d.from })),
+  ].filter((c) => c.d).sort((a, b) => a.t - b.t);
+}
+
+function level(key, lead, qty) {
+  const g = stock[key];
+  const list = changes(key, lead, qty);
+  const last = list.at(-1)?.t ?? NOW + 180;
+  const end = last + Math.max(45, (last - NOW) * 0.3);
+  const x = (t) => ((t - NOW) / (end - NOW)) * 100;
+  let n = g.n;
+  const steps = [{ t: NOW, n }];
+  for (const c of list) steps.push({ t: c.t, n: (n = Math.max(0, n + c.d)) });
+  const top = Math.max(g.floor, ...steps.map((s) => s.n)) * 1.24;
+  const y = (v) => (v / top) * 100;
+  const parts = steps.map((s, i) => {
+    const box = `left:${x(s.t)}%;width:${x(steps[i + 1]?.t ?? end) - x(s.t)}%`;
+    const short = s.n < g.floor ? `<div class="gap" style="${box};bottom:${y(s.n)}%;height:${y(g.floor - s.n)}%"></div>` : "";
+    return `${short}<div class="step ${s.n >= g.floor ? "over" : ""}" style="${box};height:${y(s.n)}%"><b>${s.n}</b></div>`;
+  }).join("");
+  const words = steps.map((s, i) => `${i ? when(s.t) : "now"} ${s.n}`).join(", ");
+  return `<div class="level ${g.trusted ? "" : "old"}" role="img" aria-label="${say(key)} level against a floor of ${g.floor}: ${words}">
+    <div class="plot">${parts}<div class="floor ${g.n < g.floor ? "" : "end"}" style="bottom:${y(g.floor)}%"><span>Floor ${g.floor}</span></div></div>
+    <ul class="axis"><li style="left:0;width:${list.length ? x(list[0].t) : 100}%"><b>${g.trusted ? "Now" : clock(LOST)}</b></li>${list.map((c, i) => `<li class="${c.me ? "me" : ""}" style="left:${x(c.t)}%;width:${x(list[i + 1]?.t ?? end) - x(c.t)}%"><b>${clock(c.t)}</b>${c.d < 0 ? "−" : "+"}${Math.abs(c.d)} <span class="who">${c.who}</span></li>`).join("")}</ul>
+  </div>`;
+}
+
+function effect(r, qty) {
+  const g = stock[r.key], after = g.n - qty, out = [];
+  if (qty && after >= g.floor) {
+    out.push(`Leaves ${after} in stock, ${after === g.floor ? "exactly on" : `${after - g.floor} above`} the floor of ${g.floor}.`);
+    if (g.soon) out.push(qty <= g.soon ? `${qty === 1 ? "It" : `All ${qty}`} can come from the ${g.soon} that expire within 72 h.` : `Send the ${g.soon} that expire within 72 h first.`);
+    return out.join(" ");
+  }
+  if (!qty) out.push(`Without these ${r.units}, ${r.key} stays at ${g.n}, ${g.n < g.floor ? `<span class="under">${g.floor - g.n} below</span>` : against(g.n, g.floor)} the floor of ${g.floor}${g.trusted ? "" : `, by the ${clock(LOST)} figure`}.`);
+  else if (g.n < g.floor) out.push(`${r.key} is already ${g.floor - g.n} below its floor.`);
+  else if (g.n === g.floor) out.push(`${r.key} is exactly on its floor of ${g.floor}.`);
+  let n = g.n, earlier = false;
+  for (const c of changes(r.key, r, qty)) {
+    n += c.d;
+    const left = n < g.floor ? `<span class="under">${n}</span>` : n;
+    if (c.me) out.push(earlier ? `These ${qty} would then leave ${left}.` : `Sending ${qty} leaves ${left}.`);
+    else if (c.d < 0) out.push(`${c.owner} ${-c.d} by ${when(c.t)} would leave ${left}.`);
+    else out.push(`${c.d} arrive at ${when(c.t)} and make ${n}, ${margin(n, g)}.`);
+    earlier = true;
+  }
+  if (!qty) return out.join(" ");
+  const asked = asks.filter((a) => a.key === r.key).reduce((sum, a) => sum + a.units, 0);
+  if (asked) out.push(`You have asked the national bank for ${asked}, with no arrival time yet.`);
+  else if (askFirst(r, qty)) out.push(`None is confirmed as due in. The hospital needs it ${when(r.by)}, so ask the national bank first.`);
+  return out.join(" ");
+}
+const askFirst = (r, qty) => !r.urgent && stock[r.key].n - qty < stock[r.key].floor && !due.some((d) => d.key === r.key) && !asks.some((a) => a.key === r.key);
+
+function drawLead() {
+  const r = current();
+  if (!r) return drawQuietLead();
+  const g = stock[r.key];
+  const most = Math.min(r.units, g.n);
+  sending = Math.min(Math.max(1, sending ?? most), Math.max(1, most));
+  const count = !g.trusted;
+  const low = g.n - sending < g.floor;
+  const first = askFirst(r, sending);
+  const head = `<p class="when"><strong>By ${when(r.by)}, ${wait(r.by)}</strong><span>${r.urgent ? "<b>Urgent</b>" : "Routine"}${r.where ? `, ${r.where}` : ""}. Asked at ${clock(r.asked)}</span></p>`;
+  const others = `<div class="others"><button class="button" data-do="swap">Substitute</button><button class="button" data-do="decline">Decline</button>`;
+
+  if (panel === "swap" || panel === "decline") {
+    $("lead").innerHTML = `${head}
+      <h1 id="ask" tabindex="-1">${panel === "swap" ? `Send ${r.name} another group instead of ${mark(r.key)}?` : `Decline ${units(r.units)} of ${mark(r.key)} for ${r.name}?`}</h1>
+      <p class="effect">${effect(r, 0)}</p>
+      ${drawPanel(r)}
+      ${level(r.key, r, 0)}`;
+    return;
+  }
+  if (count) {
+    $("lead").innerHTML = `${head}
+      <h1 id="ask" tabindex="-1">Count ${mark(r.key)} before you send ${units(r.units)} to ${r.name}</h1>
+      <p class="effect">The last figure is ${g.n} at ${clock(LOST)}, ${g.n < g.floor ? `<span class="under">${g.floor - g.n} below</span>` : g.n === g.floor ? "exactly on" : `${g.n - g.floor} above`} the floor of ${g.floor}.</p>
+      ${panel ? drawPanel(r) : `<form class="count" id="count" novalidate>
+        <label class="label" for="counted">${r.key} on the shelf now</label>
+        <input class="field" id="counted" type="number" inputmode="numeric" min="0" aria-describedby="counted-wrong">
+        <button class="button main">Use this count</button>
+        <p class="wrong" id="counted-wrong" role="alert"></p>
+      </form>
+      <div class="actions four">${others}<button class="button" data-ask="${r.key}">Ask for more</button><button class="button" data-do="confirm">Send uncounted</button></div></div>`}
+      ${level(r.key, r, r.units)}`;
+    return;
+  }
+  $("lead").innerHTML = `${head}
+    <h1 id="ask" tabindex="-1">Send <span id="h-units">${units(sending)}</span> of ${mark(r.key)} to ${r.name}?</h1>
+    <p class="effect" id="effect" aria-live="polite">${effect(r, sending)}</p>
+    <div id="level">${level(r.key, r, sending)}</div>
+    ${panel ? drawPanel(r) : `<div class="actions">
+      <div class="stepper" role="group" aria-label="Units to send">
+        <button class="button" data-step="-1" aria-label="One unit fewer">−</button>
+        <input id="units" type="number" inputmode="numeric" min="1" max="${most}" value="${sending}" aria-label="Units to send, up to ${most}">
+        <button class="button" data-step="1" aria-label="One unit more">+</button>
+      </div>
+      <button class="button ${first ? "" : "main"}" data-do="${low ? "confirm" : "send"}" id="send">Allocate ${units(sending)}</button>
+      ${others}<button class="button ${first ? "main" : ""}" data-ask="${r.key}">Ask for more</button></div>
+    </div>`}`;
+}
+
+// Nothing is waiting, so the stock itself leads.
+function drawQuietLead() {
+  const g = worst();
+  const next = due.find((d) => d.key === g.key);
+  const then = next && g.n + next.units;
+  const title = g.n < g.floor
+    ? `${mark(g.key)} is ${g.floor - g.n} below its floor${next && then >= g.floor ? ` until ${when(next.at)}` : ""}`
+    : "Every group is on or above its floor";
+  $("lead").innerHTML = `<p class="when"><strong>No requests waiting</strong></p>
+    <h1 id="ask" tabindex="-1">${title}</h1>
+    <p class="effect">${g.n} in stock against a floor of ${g.floor}. ${next ? `${next.units} arrive at ${when(next.at)} and make ${then}, ${margin(then, g)}.` : `No ${g.key} is confirmed as due in.`}</p>
+    ${level(g.key)}
+    <div class="actions"><button class="button main" data-ask="${g.key}">Ask national bank for ${g.key}</button></div>`;
+}
+
+function drawPanel(r) {
+  const g = stock[r.key], qty = g.trusted ? sending : r.units, after = g.n - qty;
+  const back = `<button type="button" class="button" data-do="back">Go back</button>`;
+  if (panel === "confirm") {
+    return `<div class="panel" id="panel" tabindex="-1">
+      <p>${g.trusted ? "" : `Nobody has counted ${r.key} since ${clock(LOST)}. `}${after < g.floor ? `This ${g.trusted ? "takes" : "would take"} ${r.key} from ${g.n} to <span class="under">${after}, ${g.floor - after} below its floor</span>.` : `The last figure would leave ${after}.`} The log will say so.</p>
+      <div class="foot"><button class="button main" data-do="send">${after < g.floor ? `Send ${qty} below the floor` : `Send ${qty} uncounted`}</button>${back}</div></div>`;
+  }
+  const swap = panel === "swap";
+  const options = swap ? (COVER[r.key] ?? []).map(([key, risky]) => {
+    const s = stock[key], left = s.n - qty, ok = left >= s.floor;
+    return { key, risky, ok, left, html: `<label class="choice ${ok ? "" : "no"}"><input type="radio" name="group" value="${key}" ${risky ? "data-risky" : ""} ${ok ? "" : "disabled"}><span><b>${key}</b> ${ok ? `leaves ${left}, ${against(left, s.floor)} its floor` : s.n < s.floor ? `is already ${s.floor - s.n} below its floor` : `would drop ${s.floor - left} below its floor`}${s.trusted ? "" : `, on the ${clock(LOST)} figure`}.${risky && ok ? " D positive, so the hospital has to agree first." : ""}</span></label>` };
+  }).sort((a, b) => b.ok - a.ok || !!a.risky - !!b.risky || b.left - a.left) : [];
+  return `<form class="panel" id="panel" tabindex="-1" novalidate aria-label="${swap ? "Substitute" : "Decline"}">
+    ${swap ? `<fieldset aria-describedby="group-wrong"><legend>Send ${units(qty)} of which group instead?</legend>${options.map((o) => o.html).join("")}<p class="wrong" id="group-wrong" role="alert"></p></fieldset>
+    <fieldset id="agree" hidden><legend>Before D positive units leave</legend><label class="choice"><input type="checkbox" name="agreed" aria-describedby="agreed-wrong"><span>${r.short} has agreed, and the patient is not a girl or a woman who could become pregnant</span></label><p class="wrong" id="agreed-wrong" role="alert"></p></fieldset>` : ""}
+    <fieldset aria-describedby="reason-wrong"><legend>${swap ? "Why" : `Why are you declining ${r.short}?`}</legend>
+      ${(swap ? SWAP_REASONS : NO_REASONS).map((text) => `<label class="choice"><input type="radio" name="reason" value="${text}"><span>${text}</span></label>`).join("")}
+      <div id="other" hidden><label class="label" for="other-text">Reason the hospital will see</label><input class="field" id="other-text" name="other" style="width:100%"></div>
+      <p class="wrong" id="reason-wrong" role="alert"></p></fieldset>
+    <div class="foot"><button class="button main">${swap ? "Send substitute" : "Decline request"}</button>${back}</div></form>`;
+}
+
+function drawQueue() {
+  const lead = current();
+  const box = $("queue");
+  if (!lead) {
+    const list = toAct();
+    box.hidden = !list.length;
+    box.innerHTML = `<h2 id="queue-title" tabindex="-1">While it is quiet</h2><ul class="rows">${list.join("")}</ul>`;
+    return;
+  }
+  const rest = byTime().filter((r) => r !== lead);
+  box.hidden = !rest.length;
+  box.innerHTML = `<h2 id="queue-title" tabindex="-1">${rest.length} more request${rest.length === 1 ? "" : "s"}${rest.some((r) => r.urgent) ? `, ${rest.filter((r) => r.urgent).length} urgent` : ""}</h2><ul class="rows">${rest.map((r) => {
+    const g = stock[r.key];
+    const before = byTime().filter((x) => x.key === r.key && x.by < r.by);
+    const after = before.reduce((n, x) => n - (x === lead && g.trusted ? sending : x.units), g.n - r.units), low = after < g.floor;
+    const button = !g.trusted ? `<button class="button" data-pick="${r.id}">Count ${r.key}</button>`
+      : low ? `<button class="button" data-pick="${r.id}">Review</button>`
+      : `<button class="button" data-quick="${r.id}" aria-label="Allocate ${units(r.units)} of ${say(r.key)} to ${r.name}">Allocate ${r.units}</button>`;
+    const result = `Leaves ${low ? `<span class="under">${after}, ${g.floor - after} below floor</span>` : `${after}, ${against(after, g.floor)} floor`}${before.length ? `, after ${before.map((x) => x.short).join(" and ")}` : ""}${g.trusted ? "" : `, by ${clock(LOST)} figure`}`;
+    return `<li class="row ${r.urgent ? "urgent" : ""}">
+      <div class="time"><b>${clock(r.by)}</b><span class="quiet">${r.by >= 1440 ? "tomorrow" : wait(r.by)}</span></div>
+      <div class="what">${r.units} ${mark(r.key)}</div>
+      <div class="text"><button class="name" data-pick="${r.id}">${r.name}</button><br>${r.urgent ? "<b>Urgent.</b> " : ""}${result}</div>
+      <div class="do">${button}</div></li>`;
+  }).join("")}</ul>`;
+}
+
+// Stock that needs a decision although nobody has asked for it.
+function toAct() {
+  const lead = current();
+  const leading = lead ? lead.key : worst().key;
+  const list = [];
+  for (const g of Object.values(stock)) {
+    if (g.key === leading) continue;
+    if (g.n <= g.floor && !asks.some((a) => a.key === g.key)) {
+      list.push(`<li class="row act"><div class="what">${mark(g.key)}</div><div class="text">${g.n < g.floor ? `<span class="under">${g.floor - g.n} below its floor</span>` : "On its floor"}${due.some((d) => d.key === g.key) ? `, ${due.find((d) => d.key === g.key).units} due ${when(due.find((d) => d.key === g.key).at)}` : ", none confirmed as due in"}.</div><div class="do"><button class="button" data-ask="${g.key}">Ask for more</button></div></li>`);
+    }
+    const spare = wasted(g);
+    if (spare) {
+      list.push(`<li class="row act"><div class="what">${mark(g.key)}</div><div class="text">About ${spare} of the ${g.soon} expiring by Friday 14:12 will go unused. ${g.trusted ? "Offer them to all seven hospitals?" : "Offer them once the feed is back."}</div><div class="do">${g.trusted ? `<button class="button" data-offer="${spare}">Offer ${spare}</button>` : ""}</div></li>`);
+    }
+  }
+  return list;
+}
+
+function drawBank() {
+  $("bank-title").textContent = feedLost ? `Red cells at ${clock(LOST)}, not current` : `Red cells at ${clock(NOW)}`;
+  $("key").hidden = !Object.values(stock).some((g) => g.trusted);
+  for (const g of Object.values(stock)) {
+    const row = document.querySelector(`[data-group="${g.key}"]`);
+    row.classList.toggle("old", !g.trusted);
+    row.querySelector(".have").textContent = g.n;
+    row.querySelector(".against").innerHTML = g.n < g.floor ? `<span class="under">${against(g.n, g.floor)}</span>` : g.n === g.floor ? "<b>level</b>" : against(g.n, g.floor);
+    row.querySelector(".exp").textContent = g.soon;
+    const to = (v) => `${Math.min(100, (v / g.floor) * 38)}%`;
+    row.querySelector(".fill").style.setProperty("--to", to(g.n));
+    row.querySelector(".soon").style.setProperty("--to", to(g.soon));
+  }
+  const list = current() ? toAct() : [];
+  $("act").hidden = !list.length;
+  $("act").innerHTML = `<h2 id="act-title">Stock to act on${feedLost ? `, by ${clock(LOST)} figures` : ""}</h2><ul class="rows">${list.join("")}</ul>`;
+  $("coming").innerHTML = [
+    ...due.map((d) => `<li><b>${clock(d.at)}</b><span>${d.key ? `${d.units} ${d.key}` : `${d.units} mixed units, groups not listed`}<br><span class="quiet">${d.from}</span></span></li>`),
+    ...asks.map((a) => `<li><b>Asked</b><span>${a.units} ${a.key}<br><span class="quiet">National bank, no time confirmed</span></span></li>`),
+  ].join("");
+}
+
+function drawLog() {
+  $("log").hidden = !log.length;
+  $("log").innerHTML = `<h2 id="log-title">Done at ${clock(NOW)}</h2><ul class="rows">${log.map((e, i) => `<li><span>${e.text}</span><button class="button plain" data-undo="${i}" aria-label="Undo: ${e.text}">Undo</button></li>`).reverse().join("")}</ul>`;
+}
+
+function draw(focus) {
+  drawLead(); drawQueue(); drawBank(); drawLog();
+  if (!focus) return;
+  $(focus)?.focus({ preventScroll: true });
+  if (focus === "ask") scrollTo({ top: 0 });
+  else $(focus)?.scrollIntoView({ block: "nearest" });
+}
+
+function done(text, undo, brief = text) {
+  log.push({ text, undo, brief });
+  $("said").textContent = brief;
+  $("undo").hidden = false;
+  $("toast").hidden = false;
+}
+function undo(index) {
+  const [entry] = log.splice(index, 1);
+  entry.undo();
+  sending = panel = null;
+  $("said").textContent = `Undone: ${entry.brief}`;
+  $("undo").hidden = true;
+  $("toast").hidden = false;
+  draw("ask");
+}
+
+function allocate(r, qty, key = r.key, note = "") {
+  const g = stock[key], soon = Math.min(g.soon, qty), low = g.n - qty < g.floor, all = qty === r.units;
+  g.n -= qty; g.soon -= soon; r.units -= qty;
+  if (all) requests = requests.filter((x) => x !== r);
+  const notes = [low && "below floor", !g.trusted && "uncounted", note].filter(Boolean).join(", ");
+  done(`${qty} ${key} allocated to ${r.short}${notes ? `, ${notes}` : ""}${all ? "" : `. ${r.units} still to send`}`, () => {
+    g.n += qty; g.soon += soon; r.units += qty;
+    if (all) requests.push(r);
+  }, `${qty} ${key} allocated to ${r.short}${low ? ", below floor" : ""}${all ? "" : `. ${r.units} still to send`}`);
+}
+
+function openAsk(key) {
+  const g = stock[key];
+  const list = changes(key, null, 0);
+  const suggest = (k) => { const s = stock[k]; return Math.max(s.day, s.floor - (s.n + changes(k).reduce((sum, c) => sum + c.d, 0))); };
+  const facts = (k, n) => { const s = stock[k], d = due.find((x) => x.key === k), open = requests.filter((x) => x.key === k).reduce((sum, x) => sum + x.units, 0), end = s.n - open + (d?.units ?? 0) + n; return `${s.n} in stock${s.trusted ? "" : ` at ${clock(LOST)}`}, floor ${s.floor}. About ${s.day} used a day. ${open ? `${open} requested. ` : ""}${d ? `${d.units} already due at ${when(d.at)}.` : "None confirmed as due in."}${n > 0 ? ` With ${n} more, that makes ${end}, ${against(end, s.floor)} the floor.` : ""}`; };
+  const box = $("bankask");
+  box.innerHTML = `<form method="dialog" novalidate><h2 id="bankask-title">Ask the national bank</h2>
+    <div class="pair"><div><label class="label" for="ask-group">Group</label><select class="field" id="ask-group">${Object.keys(stock).map((k) => `<option ${k === key ? "selected" : ""}>${k}</option>`).join("")}</select></div>
+    <div><label class="label" for="ask-units">Units</label><input class="field" id="ask-units" type="number" inputmode="numeric" min="1" value="${suggest(key)}" aria-describedby="ask-wrong"></div></div>
+    <p class="wrong" id="ask-wrong" role="alert"></p>
+    <p class="effect" id="ask-facts">${facts(key, suggest(key))}</p>
+    <div class="foot"><button class="button main" value="send">Send request</button><button class="button" type="button" id="ask-close">Cancel</button></div></form>`;
+  $("ask-group").onchange = (e) => { $("ask-units").value = suggest(e.target.value); $("ask-facts").textContent = facts(e.target.value, suggest(e.target.value)); };
+  $("ask-units").oninput = (e) => { $("ask-facts").textContent = facts($("ask-group").value, Number(e.target.value)); };
+  $("ask-close").onclick = () => box.close();
+  box.querySelector("form").onsubmit = (e) => {
+    e.preventDefault();
+    const n = Number($("ask-units").value), k = $("ask-group").value;
+    if (!Number.isInteger(n) || n < 1) {
+      $("ask-wrong").textContent = "Enter how many units you need, 1 or more.";
+      $("ask-units").setAttribute("aria-invalid", "true");
+      return $("ask-units").focus();
+    }
+    const entry = { key: k, units: n };
+    asks.push(entry);
+    box.close();
+    done(`Asked the national bank for ${n} ${k}`, () => asks.splice(asks.indexOf(entry), 1));
+    draw("ask");
+  };
+  box.showModal();
+  $("ask-units").select();
+}
+
+function setUnits(value) {
+  const r = current(), most = Math.min(r.units, stock[r.key].n);
+  sending = Math.min(most, Math.max(1, Math.round(value) || 1));
+  const low = stock[r.key].n - sending < stock[r.key].floor;
+  $("units").value = sending;
+  $("h-units").textContent = units(sending);
+  $("effect").innerHTML = effect(r, sending);
+  $("level").innerHTML = level(r.key, r, sending);
+  $("send").textContent = `Allocate ${units(sending)}`;
+  $("send").dataset.do = low ? "confirm" : "send";
+  drawQueue();
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const { do: action, step, pick, quick, ask, offer, undo: index } = b.dataset;
+  if (step) setUnits(sending + Number(step));
+  else if (pick) { picked = Number(pick); sending = panel = null; draw("ask"); }
+  else if (quick) { allocate(requests.find((r) => r.id === Number(quick)), requests.find((r) => r.id === Number(quick)).units); draw("queue-title"); }
+  else if (ask) openAsk(ask);
+  else if (offer) { offered += Number(offer); done(`Offered ${offer} AB+ to all seven hospitals`, () => { offered -= Number(offer); }); draw("ask"); }
+  else if (index) undo(Number(index));
+  else if (action === "send") {
+    const r = current();
+    allocate(r, stock[r.key].trusted ? sending : r.units);
+    picked = r.units ? r.id : null; sending = panel = null; draw("ask");
+  } else if (action === "back") closePanel();
+  else if (action) { panel = action; drawLead(); $("panel").focus({ preventScroll: true }); $("panel").scrollIntoView({ block: "nearest" }); }
+});
+function closePanel() {
+  const was = panel;
+  panel = null;
+  drawLead();
+  document.querySelector(`#lead [data-do="${was}"]`)?.focus();
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panel && !$("bankask").open) closePanel(); });
+document.addEventListener("change", (e) => {
+  if (e.target.id === "units") setUnits(Number(e.target.value));
+  if (e.target.name === "group") $("agree").hidden = !("risky" in e.target.dataset);
+  if (e.target.name === "reason") $("other").hidden = e.target.value !== "Another reason";
+});
+document.addEventListener("submit", (e) => {
+  if (e.target.id === "count") {
+    e.preventDefault();
+    const raw = $("counted").value, n = Number(raw), g = stock[current().key];
+    if (raw === "" || !Number.isInteger(n) || n < 0) {
+      $("counted-wrong").textContent = `Enter the number of ${g.key} units you counted.`;
+      $("counted").setAttribute("aria-invalid", "true");
+      return $("counted").focus();
+    }
+    const before = { ...g };
+    Object.assign(g, { n, soon: Math.min(g.soon, n), trusted: true });
+    sending = null;
+    done(`${g.key} counted: ${n}`, () => Object.assign(g, { n: g.n - n + before.n, soon: before.soon, trusted: false }));
+    draw("ask");
+  }
+  if (e.target.id === "panel") {
+    e.preventDefault();
+    const f = new FormData(e.target), r = current(), qty = stock[r.key].trusted ? sending : r.units;
+    const swap = panel === "swap";
+    let reason = f.get("reason");
+    const wrong = (id, text, field) => { $(id).textContent = text; (field ?? e.target.querySelector(`[name="${id.split("-")[0]}"]:not(:disabled)`))?.focus(); };
+    for (const p of e.target.querySelectorAll(".wrong")) p.textContent = "";
+    if (swap && !f.get("group")) return wrong("group-wrong", "Choose the group to send.");
+    if (swap && !$("agree").hidden && !f.get("agreed")) return wrong("agreed-wrong", `Check this with ${r.short} before you send.`);
+    if (!reason) return wrong("reason-wrong", `Choose a reason. ${r.short} will see it.`);
+    if (reason === "Another reason") {
+      reason = f.get("other").trim();
+      if (!reason) return wrong("reason-wrong", "Write the reason, so the hospital knows what to do next.", $("other-text"));
+    }
+    const note = reason[0].toLowerCase() + reason.slice(1) + (swap && !$("agree").hidden ? ", hospital agreed to D positive" : "");
+    if (swap) { allocate(r, qty, f.get("group"), `instead of ${r.key}: ${note}`); picked = r.units ? r.id : null; }
+    else {
+      requests = requests.filter((x) => x !== r);
+      done(`Declined ${r.owner} ${r.units} ${r.key}: ${note}`, () => requests.push(r), `Declined ${r.owner} ${r.units} ${r.key}`);
+      picked = null;
+    }
+    sending = panel = null;
+    draw("ask");
+  }
+});
+$("undo").onclick = () => undo(log.length - 1);
+$("dismiss").onclick = () => { $("toast").hidden = true; $("ask").focus({ preventScroll: true }); };
+
+// Order is set once, so a group never moves while someone is reading it.
+$("stock").innerHTML = Object.values(stock).sort((a, b) => a.n / a.floor - b.n / b.floor).map((g) => `<tr data-group="${g.key}">
+  <th scope="row">${mark(g.key)}</th><td class="have"></td><td>${g.floor}</td>
+  <td class="track" aria-hidden="true"><div class="bar">${g.n < g.floor ? '<i class="short"></i>' : ""}<i class="fill"></i><i class="soon"></i></div></td>
+  <td class="against"></td><td class="exp"></td><td>${g.day}</td></tr>`).join("");
+if (feedLost) {
+  $("lost").innerHTML = `<div class="lost" role="alert"><p><b>Stock feed lost at ${clock(LOST)}.</b> <span id="tried">Figures are ${NOW - LOST} min old. Requests still arrive.</span></p><button class="button" id="retry">Try again</button></div>`;
+  $("retry").onclick = (e) => {
+    const b = e.currentTarget;
+    if (b.getAttribute("aria-busy")) return;
+    b.style.minWidth = `${b.offsetWidth}px`;
+    b.setAttribute("aria-busy", "true");
+    b.textContent = "Trying";
+    setTimeout(() => { b.removeAttribute("aria-busy"); b.textContent = "Try again"; $("tried").textContent = `Tried again at ${clock(NOW)}, still no feed. Requests still arrive.`; }, 900);
+  };
+}
+draw();
+</script>
+</body>
+</html>

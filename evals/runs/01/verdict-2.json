@@ -1,0 +1,20 @@
+{
+  "dashboard": {
+    "winner": "A",
+    "reason": "For a screen opened about thirty times a shift, A is the faster read. In A-index-1440-light.png the needed-by time, units and blood group of the next decision are huge, and all five requests, both deliveries and all eight stock levels fit in roughly one monitor height. Each row shows the running balance after everything above it, so the effect on the floor is visible without opening anything. B explains more (days to floor, a worked O− ledger, one-click routine allocation), but its open request and tall rows push the later requests off the first screen.",
+    "A": { "job": 8, "hierarchy": 9, "craft": 8, "identity": 8, "states": 7, "flaw": "In A-index-state-error-1440-light.png the stale stock bars are only slightly greyer than the live ones, so below the banner the old figures still look current. There is also no days-to-floor figure in any state, so the coordinator has to work out which group runs short next." },
+    "B": { "job": 8, "hierarchy": 7, "craft": 7, "identity": 7, "states": 9, "flaw": "B-index-1440-light.png is 1416 px tall. The expanded request takes over a third of the first screen and pushes the 20:00 and tomorrow 08:00 requests below it, while the lower half of the dark stock panel sits empty. On the phone (B-index-390-light.png) the stock starts only after a very long scroll." }
+  },
+  "checkout": {
+    "winner": "A",
+    "reason": "A is safer for someone one-handed in a queue. In A-index-390-light.png the total and pay button are pinned within thumb reach, and the timeline shows how much time is left before boarding closes. When the card fails, A-index-state-error-390-light.png shrinks the sailing header and puts the decline, the fact that they are not booked, the 10 minutes left on the hold and the other ways to pay on the first screen. B is bolder, reads better in glare and is stronger at 1440 px, but its error state is much weaker on the phone, where it matters most.",
+    "A": { "job": 9, "hierarchy": 8, "craft": 7, "identity": 7, "states": 9, "flaw": "In A-index-1440-light.png and A-index-state-error-1440-light.png the blue panel stops at 900 px and leaves a blank white block under it while the form runs on, so the wide layout looks unfinished. On the phone the pinned bar also cuts through the line saying the 14:20 cannot be changed." },
+    "B": { "job": 7, "hierarchy": 7, "craft": 8, "identity": 9, "states": 6, "flaw": "In B-index-state-error-390-light.png the full-size 14:20 header and the price list stay in place, so the decline message starts at the very bottom of the first screen, and the payment options, card fields and pay button are all below it. Someone in a hurry could miss that they have not paid." }
+  },
+  "marketing": {
+    "winner": "B",
+    "reason": "B answers the visitor's question straight away. In B-index-1440-light.png the headline asks whether the boots can be saved, and the choices, the boot with its new sole, 'Yes. £84.' and the order button all sit on one screen. The chosen repair and price then carry into the order form, and the guarantee gets a full headline for people who doubt posting boots to strangers. A is warm and more careful with uncertain visitors, but its answer is an empty box well below the first screen.",
+    "A": { "job": 7, "hierarchy": 6, "craft": 7, "identity": 8, "states": 6, "flaw": "In A-index-1440-light.png the result is a placeholder, 'Your answer appears here', about 1200 px down below two long question lists, with a large empty blue area beside it under the boot. The 12-month guarantee is also buried in a paragraph in the brown section." },
+    "B": { "job": 9, "hierarchy": 9, "craft": 8, "identity": 9, "states": 7, "flaw": "B-index-1440-light.png and B-index-390-light.png preselect a full resole and say 'Yes. £84.' before the visitor has answered anything, with the conditions in smaller text below. There is no 'not sure' choice for someone who cannot tell what is worn or how the boot is made." }
+  }
+}

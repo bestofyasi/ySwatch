@@ -1,0 +1,20 @@
+{
+  "dashboard": {
+    "winner": "B",
+    "reason": "B supports the decision better. Its headline names the real problem: two urgent O− requests fall due before the 16:30 delivery. The open request shows a running ledger (31, 23, 19, 43 against a floor of 40). Safe routine requests can be allocated in one press, while floor-crossing ones ask for a review. Days to floor and a pre-filled national bank request look ahead. A is more compact and quicker to scan, but it leaves more of the reasoning and more clicks to the coordinator.",
+    "A": { "job": 8, "hierarchy": 8, "craft": 8, "identity": 8, "states": 7, "flaw": "In A-index-1440-light.png the collapsed requests offer only a faint chevron, so even a safe routine request such as 12 A+ must be opened before it can be allocated. Asking the national bank is a bare button with no suggested group or amount. In A-index-state-error-1440-light.png the stale stock bars are only slightly faded and still look live." },
+    "B": { "job": 9, "hierarchy": 8, "craft": 7, "identity": 7, "states": 9, "flaw": "B-index-1440-light.png is 1416 px tall, so the later requests fall below a normal monitor view while the lower half of the dark stock panel sits empty. The phone version, B-index-390-light.png, is very long, with stock far below the requests. The national bank form also defaults to B− while O− is the group already under its floor." }
+  },
+  "checkout": {
+    "winner": "B",
+    "reason": "B suits a hurried person on a phone better. The mobile number and payment choices come straight after the sailing, and the total and pay button sit in a bar at the bottom of the first screen. When the card is declined, the header shrinks and the error leads, saying that no money was taken, that they are not booked yet, and that places are held for 10 more minutes. A has the stronger poster look and a better ticket, but its declined message sits far down the phone page.",
+    "A": { "job": 7, "hierarchy": 7, "craft": 8, "identity": 9, "states": 7, "flaw": "In A-index-state-error-390-light.png the unchanged yellow header and full price list push 'Your card was declined' to about 750 px down the phone page, with the card fields and pay button well below that. Someone in the queue could miss that they have not paid." },
+    "B": { "job": 9, "hierarchy": 8, "craft": 7, "identity": 7, "states": 9, "flaw": "In B-index-1440-light.png and B-index-state-error-1440-light.png the blue panel stops at 900 px and leaves a blank white corner beside the longer form. The pay button also sits below the whole order list, a long way from the card fields." }
+  },
+  "marketing": {
+    "winner": "A",
+    "reason": "A answers the visitor's question almost at once. 'Can your boots be saved?' leads to a short check, a labelled boot with the worn sole picked out in yellow, and a large 'Yes. £84.' beside the order button, all in the first desktop view. The boot, the choices and the price work as one idea, and the chosen repair carries down to the order form. B is more cautious and explains more, but it shows an empty answer box and takes longer to reach the same point.",
+    "A": { "job": 9, "hierarchy": 9, "craft": 8, "identity": 9, "states": 7, "flaw": "A-index-1440-light.png says 'Yes. £84.' before the visitor has answered anything, with the conditions in small text below, so it can read as a promise. There is also no 'not sure' choice for someone who cannot judge the damage." },
+    "B": { "job": 7, "hierarchy": 7, "craft": 7, "identity": 7, "states": 7, "flaw": "In B-index-1440-light.png the answer is an empty box reading 'Your answer appears here' at the bottom of a long form, with a large blank blue area under the boot. In B-index-390-light.png that box comes only after about two screens of options, so the price and verdict arrive late." }
+  }
+}

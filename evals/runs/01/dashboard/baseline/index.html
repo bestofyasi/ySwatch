@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: red cell desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Colour rules: red means under the floor, amber means expiring. Nothing else uses them. */
+:root {
+  --ground: #edf2f3;
+  --surface: #ffffff;
+  --incoming: #d8e7eb;
+  --rule: #c3d1d6;
+  --field: #71868f;
+  --ink: #0d2630;
+  --muted: #465d67;
+  --red: #b0201a;
+  --deep: #0d2c38;
+  --deep-2: #1b4351;
+  --deep-rule: #2a5160;
+  --deep-text: #eaf3f5;
+  --deep-muted: #a5bfc8;
+  --level: #83c5d3;
+  --short: #ff8370;
+  --amber: #f5b942;
+  --focus: #1769c9;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1rem/1.4 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, p, ol, ul, fieldset, legend { margin: 0; padding: 0; border: 0; }
+ol, ul { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.g, .nb { white-space: nowrap; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.under { color: var(--red); font-weight: 650; }
+
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 628px; min-height: 100vh; }
+.desk { padding: 24px 36px 56px; width: 100%; max-width: 980px; margin-left: auto; }
+
+.top { display: flex; align-items: baseline; gap: 14px; }
+.name { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+.where { color: var(--muted); }
+.jump { display: none; color: inherit; font-weight: 650; text-underline-offset: 3px; padding: 11px 0; margin: -11px 0; }
+.clock { margin-left: auto; font-weight: 650; white-space: nowrap; }
+
+h1 { margin-top: 30px; font-size: 1.875rem; line-height: 1.16; font-weight: 700; letter-spacing: -.02em; max-width: 24em; text-wrap: balance; }
+.sub { margin-top: 8px; font-size: 1.0625rem; color: var(--muted); max-width: 62ch; }
+
+.stale { display: flex; align-items: center; gap: 20px; background: #3b4347; color: #fff; padding: 14px 36px; }
+.stale strong { display: block; font-size: 1.125rem; }
+.stale .btn { margin-left: auto; border-color: #fff; color: #fff; background: transparent; flex: none; }
+
+/* ---------- Buttons and fields ---------- */
+.btn {
+  min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--ink); border-radius: 5px;
+  background: transparent; font-weight: 650; white-space: nowrap;
+}
+.btn:hover { background: rgba(13, 38, 48, .09); }
+.btn.solid { background: var(--ink); color: #fff; }
+.btn.solid:hover { background: #1d4656; }
+.btn.plain { border-color: transparent; padding-inline: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.btn:active { transform: translateY(1px); }
+
+.stepper { display: inline-flex; border: 1.5px solid var(--field); border-radius: 5px; overflow: hidden; background: #fff; color: var(--ink); }
+.stepper button { width: 44px; min-height: 44px; border: 0; background: transparent; font-size: 1.375rem; line-height: 1; }
+.stepper button:hover { background: var(--ground); }
+.stepper button:disabled { color: #a9b7bc; cursor: default; background: transparent; }
+.stepper input { width: 52px; border: 0; border-inline: 1.5px solid var(--rule); text-align: center; font-weight: 700; font-size: 1.125rem; background: transparent; border-radius: 0; }
+.stepper :focus-visible { outline-offset: -3px; }
+
+/* ---------- Schedule ---------- */
+.cols, .row { display: grid; grid-template-columns: 88px minmax(0, 1fr) 124px 196px; column-gap: 16px; }
+.cols { margin-top: 30px; padding: 0 16px 8px; font-size: .875rem; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
+.item { border-bottom: 1px solid var(--rule); }
+.row { padding: 15px 16px; align-items: start; }
+.time b { display: block; font-size: 1.375rem; line-height: 1.15; font-weight: 700; }
+.time span, .meta { font-size: .9375rem; color: var(--muted); }
+.what { font-size: 1.25rem; line-height: 1.25; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; }
+.urgent { background: var(--ink); color: #fff; font-size: .875rem; font-weight: 650; line-height: 1; padding: 5px 8px; border-radius: 3px; }
+.left b { display: block; font-size: 1.125rem; line-height: 1.4; }
+.left span { font-size: .9375rem; }
+.left span:not(.under) { color: var(--muted); }
+.acts { display: flex; justify-content: flex-end; gap: 2px; }
+.incoming { background: var(--incoming); }
+.done .time, .done .what, .done .who { color: var(--muted); }
+.done .what { font-weight: 500; }
+.log { margin-top: 4px; font-size: .9375rem; font-weight: 650; }
+.is-open { background: var(--surface); box-shadow: 0 0 0 1.5px var(--ink); border-radius: 5px; border-color: transparent; position: relative; }
+
+.none { padding: 26px 16px; }
+.none p { max-width: 62ch; }
+.none p + p { margin-top: 8px; }
+
+/* ---------- Decision panel ---------- */
+.panel { padding: 4px 16px 18px; }
+.modes { display: flex; gap: 22px; border-bottom: 1px solid var(--rule); }
+.modes label { position: relative; cursor: pointer; padding: 10px 0; min-height: 44px; font-weight: 650; color: var(--muted); }
+.modes input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.modes label:has(:checked) { color: var(--ink); box-shadow: inset 0 -3px var(--ink); }
+.modes label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 28px; padding-top: 16px; }
+.field + .field { margin-top: 16px; }
+.lab { display: block; font-weight: 650; margin-bottom: 6px; }
+.hint { font-size: .9375rem; color: var(--muted); margin-top: 6px; }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; min-height: 36px; cursor: pointer; }
+.opt input { width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--ink); flex: none; }
+.opt small { display: block; font-size: .9375rem; color: var(--muted); }
+.opt small.under { color: var(--red); }
+.text { width: 100%; min-height: 44px; border: 1.5px solid var(--field); border-radius: 5px; padding: 8px 12px; background: #fff; }
+.err { color: var(--red); font-weight: 650; font-size: .9375rem; margin-top: 4px; }
+.go { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tip { background: var(--incoming); padding: 12px 14px; border-radius: 5px; margin-bottom: 16px; }
+.tip .btn { margin-top: 10px; }
+
+.ledger { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.ledger caption { text-align: left; font-weight: 650; font-size: 1rem; padding-bottom: 6px; }
+.ledger th { text-align: left; font-weight: 400; padding: 7px 8px 7px 0; line-height: 1.3; }
+.ledger td { text-align: right; padding: 7px 0 7px 8px; white-space: nowrap; vertical-align: top; }
+.ledger td:last-child { font-weight: 700; width: 48px; }
+.ledger tr { border-top: 1px solid var(--rule); }
+.ledger tr.me th, .ledger tr.me td { font-weight: 700; }
+.ledger tr.fl { border-top: 1.5px solid var(--ink); }
+
+/* ---------- Stock board ---------- */
+.board { background: var(--deep); color: var(--deep-text); }
+.stick { position: sticky; top: 0; max-height: 100vh; overflow: auto; padding: 24px 28px 28px; }
+.board :focus-visible { outline-color: #fff; }
+.board h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.key { display: flex; flex-wrap: wrap; gap: 2px 18px; color: var(--deep-muted); font-size: .9375rem; margin-top: 4px; }
+.key i { display: inline-block; width: 18px; height: 11px; margin-right: 6px; }
+.hatch { background: repeating-linear-gradient(120deg, var(--amber) 0 4px, #6b4e12 4px 7px); }
+
+.stock { --barx: 54px; --barw: 206px; --fx: calc(var(--barx) + var(--barw) * .37); margin-top: 16px; }
+.srow { position: relative; display: grid; grid-template-columns: 44px var(--barw) 42px 40px 48px 40px 1fr; column-gap: 10px; align-items: center; padding: 9px 0; }
+.srow > * { text-align: right; }
+.shead { align-items: end; font-size: .875rem; line-height: 1.2; color: var(--deep-muted); padding-top: 0; }
+.shead .flab { text-align: left; padding-left: calc(var(--barw) * .37 - 16px); }
+.srow:not(.shead)::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--fx) - 1px); width: 2px; background: #fff; }
+.srow .grp { text-align: left; font-size: 1.25rem; font-weight: 750; line-height: 1; }
+.bar { height: 22px; }
+.fill { position: relative; height: 100%; background: var(--level); transition: width .45s cubic-bezier(.2, .7, .2, 1); }
+.short .fill { background: var(--short); }
+.fill i { position: absolute; right: 0; top: 0; bottom: 0; }
+.fill .take { background: rgba(13, 44, 56, .68); border: 2px dashed #fff; }
+.srow .n { font-size: 1.25rem; font-weight: 750; line-height: 1; }
+.short .n, .short .fin { color: var(--short); font-weight: 750; }
+.exp.hot { color: var(--amber); font-weight: 750; }
+.lbl { display: none; }
+.srow .note { grid-column: 1 / -1; text-align: left; margin-left: calc(var(--fx) + 10px); padding-top: 5px; font-size: .9375rem; line-height: 1.3; }
+
+.ask { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--deep-rule); }
+.askrow { display: flex; align-items: flex-end; gap: 14px; margin-top: 10px; }
+.ask label { display: block; font-size: .9375rem; color: var(--deep-muted); margin-bottom: 4px; }
+.ask select { min-height: 47px; border: 1.5px solid var(--field); border-radius: 5px; background: #fff; color: var(--ink); padding: 0 10px; font-weight: 700; min-width: 84px; }
+.ask .btn { border-color: #fff; min-height: 47px; }
+.ask .btn.solid { background: #fff; color: var(--ink); }
+.ask .btn.solid:hover { background: #d3e6eb; }
+.ask .hint { color: var(--deep-muted); }
+.ask .err { color: var(--short); }
+.asks li { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; background: var(--deep-2); border-radius: 5px; padding: 5px 4px 5px 14px; }
+.asks .btn { border-color: transparent; }
+.asks .btn:hover { background: rgba(255, 255, 255, .12); }
+
+/* Feed lost: colour drains out and bars become outlines, because the levels are no longer known. */
+.lost .board { background: #3b4347; --deep-rule: #596469; --deep-2: #4c565b; --deep-muted: #c6cfd2; }
+.lost .fill { background: transparent; box-shadow: inset 0 0 0 2px #c9d3d6; }
+.lost .short .fill { box-shadow: inset 0 0 0 2px var(--short); }
+.lost .fill .hatch { opacity: .55; }
+.lost .fill .take { background: rgba(59, 67, 71, .7); }
+
+@media (min-width: 1700px) { .page { grid-template-columns: minmax(0, 1fr) 700px; } .stick { padding-inline: 40px; } .stock { --barw: 254px; } }
+
+@media (max-width: 1399px) {
+  .page { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .jump { display: inline; }
+  .desk { margin: 0 auto; padding-bottom: 40px; }
+  .stick { position: static; max-height: none; max-width: 980px; margin: 0 auto; padding: 28px 36px 48px; }
+  .stock { --barw: 42%; }
+}
+
+@media (max-width: 759px) {
+  .desk { padding: 14px 16px 32px; }
+  .where { display: none; }
+  h1 { margin-top: 20px; font-size: 1.5rem; }
+  .sub { font-size: 1rem; }
+  .stale { padding: 14px 16px; gap: 12px; }
+  .cols { display: block; margin-top: 20px; padding: 0 0 8px; }
+  .cols span:not(:first-child) { display: none; }
+  .row { grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; padding: 14px 0; }
+  .incoming .row, .is-open .row { padding-inline: 12px; }
+  .incoming, .is-open { margin-inline: -12px; }
+  .left, .acts { grid-column: 2; }
+  .left { margin-top: 6px; }
+  .left b { display: inline; font-size: 1rem; }
+  .left b::after { content: ", "; }
+  .acts { justify-content: flex-start; margin-top: 10px; gap: 8px; }
+  .acts:empty, .done .left { display: none; }
+  .acts .plain { padding-left: 0; padding-right: 12px; }
+  .is-open .acts:has(> :only-child) { position: absolute; top: 4px; right: 12px; margin: 0; }
+  .is-open .acts:has(> :only-child) .btn { padding-right: 0; }
+  .panel { padding: 0 12px 16px; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .opt { min-height: 44px; padding: 9px 0; }
+  .go .btn.solid { width: 100%; }
+  .none { padding-inline: 0; }
+
+  .stick { padding: 24px 16px 40px; }
+  .stock { --barx: 52px; --barw: calc(100% - 98px); }
+  .srow.shead { display: none; }
+  .srow { display: flex; flex-wrap: wrap; column-gap: 0; padding: 12px 0; border-top: 1px solid var(--deep-rule); }
+  .srow .grp { width: 52px; }
+  .bar { width: calc(100% - 98px); }
+  .srow .n { width: 46px; }
+  .srow:not(.shead)::after { top: 6px; bottom: auto; height: 34px; }
+  .srow .f, .srow .exp, .srow .use, .srow .fin { font-size: .9375rem; margin-top: 9px; text-align: left; }
+  .srow .f { margin-left: 52px; }
+  .srow .f, .srow .use { width: calc(50% - 40px); }
+  .srow .use { margin-left: 52px; margin-top: 2px; }
+  .srow .fin { margin-top: 2px; }
+  .srow .exp, .srow .fin { width: calc(50% - 14px); }
+  .lbl { display: inline; }
+  .srow .note { margin-left: 52px; width: calc(100% - 52px); }
+  .askrow { flex-wrap: wrap; }
+  .askrow .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<div class="page">
+  <main class="desk">
+    <div class="top">
+      <span class="name">Tidewell</span>
+      <span class="where">Central bank, red cells</span>
+      <a class="jump" href="#board">See stock</a>
+      <span class="clock">Tuesday 14:12</span>
+    </div>
+    <div id="desk"></div>
+  </main>
+  <aside class="board" aria-label="Stock"><div class="stick" id="board"></div></aside>
+</div>
+<div class="vh" role="status" id="live"></div>
+
+<script>
+const VIEW = new URLSearchParams(location.search).get('state');
+const LOST = VIEW === 'error';
+const NOW = 14 * 60 + 12;
+const SCALE = 2.7; // the bar column is 2.7 floors wide, so every floor sits at 37%
+
+const S = {
+  stock: {
+    'O−':  { n: 31,  floor: 40,  exp: 6,  use: 14 },
+    'O+':  { n: 212, floor: 120, exp: 18, use: 41 },
+    'A−':  { n: 44,  floor: 30,  exp: 3,  use: 8 },
+    'A+':  { n: 187, floor: 110, exp: 22, use: 36 },
+    'B−':  { n: 12,  floor: 12,  exp: 0,  use: 3 },
+    'B+':  { n: 58,  floor: 35,  exp: 9,  use: 10 },
+    'AB−': { n: 7,   floor: 5,   exp: 2,  use: 1 },
+    'AB+': { n: 26,  floor: 10,  exp: 11, use: 2 }
+  },
+  events: [
+    { id: 'r1', asked: '14:05', who: 'St Brannoc’s Hospital', brief: 'St Brannoc’s', units: 8, g: 'O−', urgent: true, place: 'Theatre 3', at: 900 },
+    { id: 'r2', asked: '13:12', who: 'Queen Adelaide Children’s and Maternity Hospital', brief: 'Queen Adelaide', units: 4, g: 'O−', urgent: true, at: 930 },
+    { id: 'd1', inbound: true, who: 'National bank delivery', brief: 'National bank delivery', units: 24, g: 'O−', at: 990 },
+    { id: 'r3', asked: '13:40', who: 'Marlow Vale General', brief: 'Marlow Vale', units: 12, g: 'A+', at: 1080 },
+    { id: 'd2', inbound: true, who: 'Thornbury donor session', units: 60, g: null, at: 1155 },
+    { id: 'r4', asked: '11:30', who: 'Pell Harbour Infirmary', brief: 'Pell Harbour', units: 20, g: 'O+', at: 1200 },
+    { id: 'r5', asked: '12:55', who: 'Fenwick Cottage Hospital', brief: 'Fenwick', units: 2, g: 'B−', at: 1920 }
+  ].filter(e => VIEW !== 'empty' || e.inbound),
+  asks: [], open: null, draft: null, ask: null, askErr: '', tried: false
+};
+S.events.forEach(e => { if (!e.inbound) { e.acts = []; } });
+
+/* ---------- Rules ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const G = g => `<span class="g">${g}</span>`;
+const units = (n, g) => `<span class="nb">${n} ${n === 1 ? 'unit' : 'units'}${g ? ' ' + g : ''}</span>`;
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
+const hhmm = m => { m %= 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const until = m => {
+  if (m >= 1440) return 'tomorrow';
+  const d = m - NOW, h = Math.floor(d / 60);
+  return h ? `in ${h} h ${String(d % 60).padStart(2, '0')}` : `in ${d} min`;
+};
+const versus = (n, floor) => n < floor ? `<span class="under">${floor - n} under floor</span>` : n === floor ? '<span>exactly at floor</span>' : `<span>${n - floor} over floor</span>`;
+
+const remaining = e => e.acts.some(a => a.kind === 'decline') ? 0 : e.units - e.acts.reduce((t, a) => t + a.units, 0);
+const isOpen = e => !e.inbound && remaining(e) > 0;
+const openReqs = () => S.events.filter(isOpen);
+
+// Level of each group after every event, taking the events in order and assuming all are met.
+function projection() {
+  const run = {}, after = {};
+  for (const g in S.stock) run[g] = S.stock[g].n;
+  for (const e of S.events) {
+    if (!e.g) continue;
+    if (e.inbound) run[e.g] += e.units; else run[e.g] -= remaining(e);
+    after[e.id] = run[e.g];
+  }
+  return { after, end: run };
+}
+
+// Red cell compatibility: the donor may carry no A, B or D antigen the patient lacks.
+function substitutes(g) {
+  const abo = x => x.slice(0, -1), pos = x => x.endsWith('+');
+  return Object.keys(S.stock)
+    .filter(d => d !== g && [...abo(d)].every(c => c === 'O' || abo(g).includes(c)))
+    .map(d => ({ g: d, rh: pos(d) && !pos(g), spare: S.stock[d].n - S.stock[d].floor }))
+    .sort((a, b) => a.rh - b.rh || b.spare - a.spare);
+}
+const wasted = s => Math.max(0, s.exp - s.use * 3);
+
+const pending = g => S.asks.reduce((t, a) => t + (a.g === g ? a.units : 0), 0);
+function suggestAsk(g) {
+  const end = projection().end[g] + pending(g), s = S.stock[g];
+  return end < s.floor ? s.floor - end : s.use;
+}
+function worstGroup() {
+  const end = projection().end;
+  return Object.keys(S.stock).sort((a, b) => (end[a] + pending(a)) / S.stock[a].floor - (end[b] + pending(b)) / S.stock[b].floor)[0];
+}
+
+const FLOOR_REASONS = ['Urgent clinical need', 'A delivery will restore it', 'Agreed with the duty consultant'];
+const SUB_REASONS = ['Requested group is short', 'Uses stock that expires soon', 'Hospital asked for the change', 'Other'];
+const DECLINE_REASONS = ['Would cross the floor', 'Another bank will supply it', 'Hospital withdrew it', 'Other'];
+
+function openRequest(id) {
+  S.open = id;
+  if (!id) { S.draft = null; return; }
+  const e = S.events.find(x => x.id === id);
+  S.draft = { mode: 'allocate', units: Math.min(remaining(e), S.stock[e.g].n), floorReason: e.urgent ? FLOOR_REASONS[0] : '', reason: '', other: '', sub: '', agreed: false, counted: false, errs: {} };
+}
+const draftGroup = e => S.draft.mode === 'allocate' ? e.g : S.draft.mode === 'substitute' ? S.draft.sub : '';
+
+/* ---------- Views ---------- */
+function headline() {
+  const open = openReqs(), urgent = open.filter(e => e.urgent), o = S.stock['O−'], p = projection();
+  const short = o.floor - o.n;
+  if (urgent.length) {
+    const take = urgent.reduce((t, e) => t + remaining(e), 0);
+    return [`${WORDS[urgent.length]} urgent ${G('O−')} ${urgent.length > 1 ? 'requests are' : 'request is'} due before the 16:30 delivery`,
+      `${G('O−')} is ${LOST ? 'thought to be' : 'already'} ${short} under its floor. Meeting ${urgent.length > 1 ? 'both' : 'it'} leaves ${o.n - take} until 24 more arrive.`];
+  }
+  const oLine = short > 0
+    ? `${G('O−')} is ${short} under its floor until the 16:30 delivery takes it to ${p.after.d1}.`
+    : `${G('O−')} is at or above its floor.`;
+  if (open.length) {
+    const cross = open.find(e => p.after[e.id] < S.stock[e.g].floor);
+    return [`Nothing urgent is open. ${WORDS[open.length]} routine ${open.length > 1 ? 'requests remain' : 'request remains'}`,
+      cross ? `${cross.brief}’s ${units(remaining(cross), cross.g)} would take ${G(cross.g)} under its floor. ${oLine}` : oLine];
+  }
+  return [VIEW === 'empty' ? 'No open requests' : 'Every request is decided', oLine];
+}
+
+function ledger(e) {
+  const d = S.draft, g = draftGroup(e) || e.g, s = S.stock[g];
+  let run = s.n;
+  const rows = [`<tr><th scope="row">${LOST ? 'Last known, 13:58' : 'In stock now'}</th><td></td><td class="${run < s.floor ? 'under' : ''}">${run}</td></tr>`];
+  for (const x of S.events) {
+    const me = x === e;
+    let ch = 0;
+    if (me) ch = d.mode === 'decline' ? 0 : -(+d.units || 0);
+    else if (x.g === g) ch = x.inbound ? x.units : -remaining(x);
+    if (!ch && !(me && d.mode === 'decline')) continue;
+    run += ch;
+    rows.push(`<tr class="${me ? 'me' : ''}"><th scope="row">${me ? 'This request' : x.brief}, ${hhmm(x.at)}</th><td>${ch > 0 ? '+' + ch : ch < 0 ? '−' + -ch : 'declined'}</td><td class="${run < s.floor ? 'under' : ''}">${run}</td></tr>`);
+  }
+  return `<table class="ledger"><caption>What happens to ${G(g)}</caption><tbody>${rows.join('')}
+    <tr class="fl"><th scope="row">Floor</th><td></td><td>${s.floor}</td></tr></tbody></table>`;
+}
+
+const radios = (name, list, val) => list.map((t, i) =>
+  `<label class="opt"><input type="radio" name="${name}" id="${name}${i}" value="${t}" ${val === t ? 'checked' : ''}><span>${t}</span></label>`).join('');
+const err = k => S.draft.errs[k] ? `<p class="err" id="err-${k}">${S.draft.errs[k]}</p>` : '';
+const stepper = (id, val, max, label) => `<div class="stepper" role="group" aria-label="${label}">
+  <button type="button" id="${id}-less" data-step="${id},-1" aria-label="One fewer" ${+val <= 1 ? 'disabled' : ''}>−</button>
+  <input id="${id}" inputmode="numeric" autocomplete="off" value="${esc(val)}" aria-label="${label}">
+  <button type="button" id="${id}-more" data-step="${id},1" aria-label="One more" ${+val >= max ? 'disabled' : ''}>+</button></div>`;
+
+function panel(e) {
+  const d = S.draft, need = remaining(e), g = draftGroup(e), s = S.stock[g], n = +d.units || 0;
+  const modes = [['allocate', 'Allocate'], ['substitute', 'Substitute'], ['decline', 'Decline']].map(([v, t]) =>
+    `<label><input type="radio" name="mode" id="mode-${v}" value="${v}" ${d.mode === v ? 'checked' : ''}>${t}</label>`).join('');
+  let f = '';
+
+  if (d.mode === 'allocate' && e.at >= 1440 && s.n - n < s.floor) {
+    const asked = S.asks.some(a => a.g === g);
+    f += asked
+      ? `<div class="tip">${G(g)} has been asked for from the national bank. There is no reply yet, so this can wait: it is not needed until tomorrow ${hhmm(e.at)}.</div>`
+      : `<div class="tip">Not needed until tomorrow ${hhmm(e.at)}, so there is time to bring ${G(g)} in and keep the floor.<br><button type="button" class="btn" id="tip-ask" data-ask="${g}">Ask the national bank</button></div>`;
+  }
+  if (d.mode === 'substitute') {
+    f += `<fieldset class="field"><legend class="lab">Send instead of ${G(e.g)}</legend>` + substitutes(e.g).map((o, i) => {
+      const x = S.stock[o.g];
+      return `<label class="opt"><input type="radio" name="sub" id="sub${i}" value="${o.g}" ${d.sub === o.g ? 'checked' : ''}><span><b>${G(o.g)}</b>, ${x.n} in stock
+        <small class="${o.spare < 0 ? 'under' : ''}">${o.spare < 0 ? -o.spare + ' under its floor already' : o.spare === 0 ? 'At its floor' : o.spare + ' above its floor'}</small>
+        ${o.rh ? '<small>RhD positive cells for an RhD negative request</small>' : ''}</span></label>`;
+    }).join('') + err('sub') + '</fieldset>';
+    const pick = substitutes(e.g).find(o => o.g === d.sub);
+    if (pick && pick.rh) f += `<div class="field"><label class="opt"><input type="checkbox" id="agreed" ${d.agreed ? 'checked' : ''}><span>The hospital’s clinician has agreed to RhD positive cells</span></label>${err('agreed')}</div>`;
+  }
+  if (d.mode !== 'decline') {
+    const early = g ? Math.min(n, s.exp) : 0;
+    f += `<div class="field"><span class="lab">Units to send</span>${stepper('units', d.units, g ? Math.min(need, s.n) : need, 'Units to send')}
+      ${err('units') || `<p class="hint">${n < need ? `${need - n} of ${need} will stay open. ` : ''}${early ? `${early === n ? (n === 1 ? 'It expires' : `All ${n} expire`) : `${early} of them expire${early === 1 ? 's' : ''}`} within 72 h, so ${early === 1 ? 'it goes' : 'they go'} first.` : g && n >= need ? 'None of these expire within 72 h.' : ''}</p>`}</div>`;
+  }
+  if (d.mode === 'allocate' && s.n - n < s.floor) {
+    f += `<fieldset class="field"><legend class="lab">${s.n < s.floor ? `This takes ${G(g)} further under its floor. Why?` : `This takes ${G(g)} under its floor. Why?`}</legend>${radios('floorReason', FLOOR_REASONS, d.floorReason)}${err('floorReason')}</fieldset>`;
+  }
+  if (d.mode !== 'allocate') {
+    f += `<fieldset class="field"><legend class="lab">Reason, sent to ${esc(e.brief)}</legend>${radios('reason', d.mode === 'decline' ? DECLINE_REASONS : SUB_REASONS, d.reason)}
+      ${d.reason === 'Other' ? `<input class="text" id="other" aria-label="Reason in your own words" placeholder="Reason in your own words" value="${esc(d.other)}">` : ''}${err('reason')}</fieldset>`;
+  }
+  if (LOST && d.mode !== 'decline') {
+    f += `<div class="field"><label class="opt"><input type="checkbox" id="counted" ${d.counted ? 'checked' : ''}><span>I have counted ${g ? G(g) : 'this group'} on the shelf<small>The figure here dates from 13:58.</small></span></label>${err('counted')}</div>`;
+  }
+  const label = d.mode === 'allocate' ? `Allocate ${units(n, g)}` : d.mode === 'substitute' ? (g ? `Send ${units(n, g)} instead` : 'Send substitute') : 'Decline request';
+  return `<form class="panel" id="panel" novalidate><fieldset class="modes"><legend class="vh">Decision for ${esc(e.who)}</legend>${modes}</fieldset>
+    <div class="split"><div>${f}<div class="go"><button class="btn solid" id="submit">${label}</button></div></div><div>${ledger(e)}</div></div></form>`;
+}
+
+function actLine(a, e) {
+  if (a.kind === 'decline') return `Declined 14:12. ${esc(a.reason)}.`;
+  if (a.kind === 'substitute') return `${units(a.units, a.g)} sent instead, 14:12. ${esc(a.reason)}.`;
+  return `${a.units < e.units ? `${a.units} of ${e.units} units` : units(a.units)} allocated 14:12.${a.reason ? ' ' + esc(a.reason) + '.' : ''}`;
+}
+
+function item(e, p) {
+  const time = `<div class="time"><b>${hhmm(e.at)}</b><span>${until(e.at)}</span></div>`;
+  if (e.inbound) return `<li class="item incoming"><div class="row">${time}
+    <div><p class="what">${units('+' + e.units, e.g || 'mixed')}</p><p class="who">${e.who}</p><p class="meta">Coming in</p></div>
+    <div class="left">${e.g ? `<b>${p.after[e.id]} in stock</b>${versus(p.after[e.id], S.stock[e.g].floor)}` : '<b>Not counted</b><span>groups not listed</span>'}</div><div class="acts"></div></div></li>`;
+
+  const need = remaining(e), open = S.open === e.id, log = e.acts.map(a => `<p class="log">${actLine(a, e)}</p>`).join('');
+  const undo = e.acts.length ? `<button class="btn plain" id="undo-${e.id}" data-undo="${e.id}">Undo<span class="vh"> last decision for ${e.who}</span></button>` : '';
+  const body = `<div><p class="what">${units(need || e.units, e.g)}${e.urgent && need ? '<span class="urgent">Urgent</span>' : ''}</p>
+    <p class="who">${e.who}</p><p class="meta">${e.place ? e.place + '. ' : ''}${e.urgent ? '' : 'Routine. '}Asked ${e.asked}</p>${log}</div>`;
+  if (!need) return `<li class="item done"><div class="row">${time}${body}<div class="left"></div><div class="acts">${undo}</div></div></li>`;
+
+  const after = p.after[e.id], floor = S.stock[e.g].floor, safe = after >= floor && !LOST;
+  const vh = `<span class="vh"> for ${e.who}</span>`;
+  const toggle = t => `<button class="btn ${safe || open ? 'plain' : ''}" id="tog-${e.id}" data-toggle="${e.id}" aria-expanded="${open}">${t}${vh}</button>`;
+  const acts = open ? undo + toggle('Close') : safe ? undo + toggle('Options') + `<button class="btn solid" id="quick-${e.id}" data-quick="${e.id}">Allocate ${need}${vh}</button>` : undo + toggle('Review');
+  return `<li class="item ${open ? 'is-open' : ''}"><div class="row">${time}${body}<div class="left"><b>${after} left</b>${versus(after, floor)}</div><div class="acts">${acts}</div></div>${open ? panel(e) : ''}</li>`;
+}
+
+function deskView() {
+  const [h, sub] = headline(), p = projection(), empty = VIEW === 'empty';
+  const w = wasted(S.stock['AB+']);
+  return `<h1>${h}</h1><p class="sub">${sub}</p>
+    <div class="cols"><span>${empty ? 'Due' : 'Needed by'}</span><span>${empty ? 'Deliveries' : 'Request or delivery'}</span><span>${empty ? 'Stock after' : 'If all are met'}</span><span></span></div>
+    ${empty ? `<div class="none"><p>New requests appear here, soonest needed first.</p><p>While it is quiet: about ${w} units of ${G('AB+')} will expire unused at the current rate. ${G('AB+')} cells suit only ${G('AB+')} patients, so it is worth asking the hospitals who can take them.</p></div>` : ''}
+    <ol>${S.events.map(e => item(e, p)).join('')}</ol>`;
+}
+
+function stockRow(g) {
+  const s = S.stock[g], short = s.n < s.floor;
+  const e = S.events.find(x => x.id === S.open);
+  const take = e && draftGroup(e) === g ? Math.min(+S.draft.units || 0, s.n) : 0;
+  const w = wasted(s), due = S.events.find(x => x.inbound && x.g === g), notes = [];
+  if (take) {
+    const l = s.n - take;
+    notes.push(`Sending ${take} leaves ${l}, ${l < s.floor ? s.floor - l + ' under' : l === s.floor ? 'exactly at' : l - s.floor + ' over'} floor.`);
+  } else if (short) notes.push(`${s.floor - s.n} under floor.`);
+  else if (s.n === s.floor) notes.push('Any unit sent crosses the floor.');
+  if (short && due) notes.push(`${due.units} due ${hhmm(due.at)}.`);
+  if (w) notes.push(`About ${w} will expire unused at this rate.`);
+  const days = (s.n - s.floor) / s.use;
+  const fin = short ? 'under' : days === 0 ? '0' : days.toFixed(1);
+  const pct = s.n / s.floor / SCALE * 100;
+  return `<div class="srow ${short ? 'short' : ''}" role="row">
+    <span class="grp g" role="rowheader">${g}</span>
+    <span class="bar" role="cell" aria-hidden="true"><span class="fill" style="display:block;width:${pct}%" data-bar="${g}">
+      ${s.exp ? `<i class="hatch" style="width:${s.exp / s.n * 100}%"></i>` : ''}${take ? `<i class="take" style="width:${take / s.n * 100}%"></i>` : ''}</span></span>
+    <span class="n" role="cell">${s.n}</span>
+    <span class="f" role="cell"><span class="lbl">Floor </span>${s.floor}</span>
+    <span class="exp ${w ? 'hot' : ''}" role="cell">${s.exp}<span class="lbl"> expire in 72 h</span></span>
+    <span class="use" role="cell">${s.use}<span class="lbl"> used a day</span></span>
+    <span class="fin" role="cell">${fin}<span class="lbl"> ${short ? 'floor now' : 'days to floor'}</span></span>
+    ${notes.length ? `<span class="note" role="cell">${notes.join(' ')}</span>` : ''}</div>`;
+}
+
+function boardView() {
+  const a = S.ask, s = S.stock[a.g], end = projection().end[a.g], gap = end - s.floor;
+  const hint = pending(a.g)
+    ? `${pending(a.g)} already asked for. If sent, ${G(a.g)} ends at ${end + pending(a.g)} against a floor of ${s.floor}.`
+    : gap < 0
+    ? `${-gap} would keep ${G(a.g)} at its floor once every open request is met.`
+    : `${G(a.g)} ends at ${end}, ${gap ? gap + ' over' : 'exactly at'} its floor, once requests and deliveries are counted. One day’s use is ${s.use}.`;
+  return `<h2>${LOST ? 'Last known stock, 13:58' : 'Stock at 14:12'}</h2>
+    <p class="key"><span><i class="hatch"></i>Expires within 72 h</span><span>Each bar is scaled to its own floor</span></p>
+    <div class="stock" role="table" aria-label="Red cell stock in units">
+      <div class="srow shead" role="row"><span role="columnheader"><span class="vh">Group</span></span><span class="flab" role="columnheader">Floor</span><span role="columnheader">In stock</span><span role="columnheader">Floor</span><span role="columnheader">Expire in 72 h</span><span role="columnheader">Used a day</span><span role="columnheader">Days to floor</span></div>
+      ${Object.keys(S.stock).map(stockRow).join('')}</div>
+    <form class="ask" id="ask" novalidate><h2>Ask the national bank for more</h2>
+      <div class="askrow"><div><label for="askg">Group</label><select id="askg">${Object.keys(S.stock).map(g => `<option ${g === a.g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+      <div><label for="asku">Units</label>${stepper('asku', a.units, 200, 'Units to ask for')}</div>
+      <button class="btn solid" id="asksend">Ask for ${units(+a.units || 0, a.g)}</button></div>
+      ${S.askErr ? `<p class="err">${S.askErr}</p>` : `<p class="hint">${hint}</p>`}
+      <ul class="asks">${S.asks.map((x, i) => `<li><span><b>${units(x.units, x.g)}</b> asked for 14:12. No reply yet.</span><button type="button" class="btn plain" id="unask${i}" data-unask="${i}">Withdraw</button></li>`).join('')}</ul></form>`;
+}
+
+function bannerView() {
+  return LOST ? `<div class="stale"><div><strong>Stock feed lost at 13:58</strong>Stock figures are 14 minutes old. Requests still arrive. Count the shelf before you allocate.${S.tried ? ' <b>Tried again at 14:12, still no feed.</b>' : ''}</div><button class="btn" id="retry">Try again</button></div>` : '';
+}
+
+/* ---------- Render: keeps focus, and lets the bars travel from their old level ---------- */
+const levels = {};
+function render(focus) {
+  const act = document.activeElement, keep = focus || (act && act.id), caret = act && act.type === 'text' ? act.selectionStart : null;
+  const stick = $('board').scrollTop;
+  document.body.classList.toggle('lost', LOST);
+  $('banner').innerHTML = bannerView();
+  $('desk').innerHTML = deskView();
+  $('board').innerHTML = boardView();
+  $('board').scrollTop = stick;
+  document.querySelectorAll('[data-bar]').forEach(b => {
+    const g = b.dataset.bar, to = b.style.width, from = levels[g];
+    levels[g] = to;
+    if (from && from !== to) { b.style.width = from; b.getBoundingClientRect(); b.style.width = to; }
+  });
+  const el = keep && $(keep);
+  if (el) {
+    el.focus({ preventScroll: !focus });
+    if (!focus && caret !== null && el.setSelectionRange) el.setSelectionRange(caret, caret);
+  }
+}
+const say = t => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = t; }, 60); };
+const resetAsk = g => { g = g || worstGroup(); S.ask = { g, units: suggestAsk(g) }; S.askErr = ''; };
+
+/* ---------- Actions ---------- */
+function commit(e, act) {
+  if (act.g) {
+    const s = S.stock[act.g];
+    act.early = Math.min(act.units, s.exp); // soonest to expire leaves first
+    s.n -= act.units; s.exp -= act.early;
+  }
+  e.acts.push(act);
+  if (S.open === e.id || !isOpen(S.events.find(x => x.id === S.open) || {inbound: true})) openRequest(null);
+  resetAsk();
+  render('undo-' + e.id);
+  const lvl = act.g ? ` ${act.g} is now ${S.stock[act.g].n}.` : '';
+  say((act.kind === 'decline' ? `Request from ${e.who} declined.` : `${act.units} units ${act.g} ${act.kind === 'substitute' ? 'sent instead' : 'allocated'} to ${e.who}.`) + lvl);
+}
+
+function submitPanel() {
+  const e = S.events.find(x => x.id === S.open), d = S.draft, g = draftGroup(e), n = +d.units, errs = {};
+  if (d.mode === 'substitute' && !g) errs.sub = 'Choose a group to send.';
+  if (d.mode !== 'decline') {
+    const max = Math.min(remaining(e), g ? S.stock[g].n : Infinity);
+    if (!Number.isInteger(n) || n < 1 || n > max) errs.units = `Enter a number from 1 to ${max}.`;
+    if (LOST && !d.counted) errs.counted = 'Count the shelf, then tick this.';
+  }
+  if (d.mode === 'substitute' && g && !d.agreed && substitutes(e.g).find(o => o.g === g).rh) errs.agreed = 'This needs the clinician’s agreement.';
+  const crosses = d.mode === 'allocate' && S.stock[g].n - n < S.stock[g].floor;
+  if (crosses && !d.floorReason) errs.floorReason = 'Choose a reason for crossing the floor.';
+  const reason = d.reason === 'Other' ? d.other.trim() : d.reason;
+  if (d.mode !== 'allocate' && !reason) errs.reason = d.reason === 'Other' ? 'Write the reason.' : 'Choose a reason.';
+  d.errs = errs;
+  const first = ['sub', 'agreed', 'units', 'floorReason', 'reason', 'counted'].find(k => errs[k]);
+  if (first) {
+    render({ sub: 'sub0', agreed: 'agreed', units: 'units', floorReason: 'floorReason0', reason: d.reason === 'Other' ? 'other' : 'reason0', counted: 'counted' }[first]);
+    return say(errs[first]);
+  }
+  if (d.mode === 'decline') return commit(e, { kind: 'decline', units: 0, reason });
+  commit(e, { kind: d.mode, g, units: n, reason: d.mode === 'allocate' ? (crosses ? d.floorReason : '') : reason });
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  const D = b.dataset;
+  if (D.toggle) { openRequest(S.open === D.toggle ? null : D.toggle); render(); }
+  else if (D.quick) { const e = S.events.find(x => x.id === D.quick); commit(e, { kind: 'allocate', g: e.g, units: remaining(e), reason: '' }); }
+  else if (D.undo) {
+    const e = S.events.find(x => x.id === D.undo), a = e.acts.pop();
+    if (a.g) { S.stock[a.g].n += a.units; S.stock[a.g].exp += a.early; }
+    if (S.open === e.id) openRequest(e.id);
+    resetAsk(); render('tog-' + e.id); say(`Undone. The request from ${e.who} is open again.`);
+  }
+  else if (D.step) {
+    const [id, by] = D.step.split(','), t = id === 'units' ? S.draft : S.ask;
+    t.units = Math.max(1, (+t.units || 0) + +by);
+    if (id === 'units') S.draft.errs = {}; else S.askErr = '';
+    render(); if ($(b.id) && $(b.id).disabled) $(id).focus();
+  }
+  else if (D.ask) { resetAsk(D.ask); render('asksend'); $('ask').scrollIntoView({ block: 'nearest' }); }
+  else if (D.unask) { const a = S.asks.splice(+D.unask, 1)[0]; render('asksend'); say(`Request for ${a.units} units ${a.g} withdrawn.`); }
+  else if (b.id === 'retry') { S.tried = true; render(); say('Tried again. Still no stock feed.'); }
+});
+
+document.addEventListener('input', ev => {
+  const t = ev.target, d = S.draft;
+  if (t.id === 'units') { d.units = t.value.replace(/\D/g, ''); d.errs = {}; render(); }
+  else if (t.id === 'asku') { S.ask.units = t.value.replace(/\D/g, ''); S.askErr = ''; render(); }
+  else if (t.id === 'other') d.other = t.value;
+  else if (t.id === 'askg') { resetAsk(t.value); render(); }
+  else if (t.id === 'agreed' || t.id === 'counted') { d[t.id] = t.checked; delete d.errs[t.id]; render(); }
+  else if (t.name === 'mode') { d.mode = t.value; d.reason = ''; d.errs = {}; render(); }
+  else if (t.name === 'sub') { d.sub = t.value; d.agreed = d.counted = false; d.errs = {}; render(); }
+  else if (t.name === 'reason' || t.name === 'floorReason') { d[t.name] = t.value; delete d.errs[t.name]; render(); }
+});
+
+document.addEventListener('submit', ev => {
+  ev.preventDefault();
+  if (ev.target.id === 'panel') return submitPanel();
+  const n = +S.ask.units;
+  if (!n || n > 200) { S.askErr = 'Enter a number from 1 to 200.'; return render('asku'); }
+  S.asks.push({ g: S.ask.g, units: n });
+  say(`Asked the national bank for ${n} units ${S.ask.g}. No reply yet.`);
+  render('unask' + (S.asks.length - 1));
+});
+
+/* The soonest request opens ready to decide. */
+const first = openReqs()[0];
+if (first) openRequest(first.id);
+resetAsk();
+render();
+</script>
+</body>
+</html>

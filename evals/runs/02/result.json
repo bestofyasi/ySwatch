@@ -1,0 +1,161 @@
+{
+  "run": "02",
+  "pass": true,
+  "wins": 3,
+  "failures": 0,
+  "briefs": {
+    "dashboard": {
+      "votes": [
+        "yswatch",
+        "yswatch",
+        "yswatch"
+      ],
+      "winner": "yswatch",
+      "reasons": [
+        "B turns the screen into the decision itself: 'Send 8 units of O− to St Brannoc's Hospital?', with a stepped chart showing stock fall to 19 and recover to 43 at 16:30, and the action directly beneath. At 1440 px all five requests, all eight groups, the B− and AB+ warnings and both deliveries fit on the first screen (B-index-1440-light-fold.png), which matters for something opened thirty times a shift. A reasons just as carefully, but its open form pushes three of the five requests below the fold.",
+        "A opens on the next decision, 'Send 8 units of O− to St Brannoc's Hospital?', and draws its consequence as a stepped stock line against the floor (31, 23, 19, then 43 at 16:30). At 1440 px the decision, all five requests, all eight groups, the B− and AB+ warnings and both deliveries fit on one screen, which suits someone who opens it thirty times a shift. B's reasoning is as sound and its timeline mixes requests with deliveries well, but its open form pushes five of the six remaining timeline rows wholly or partly below the fold.",
+        "A opens on the decision itself, 'Send 8 units of O− to St Brannoc's Hospital?', with a stepped chart that shows stock falling to 23 and 19 and recovering to 43 against the floor. The action, all five requests, all eight groups, the AB+ expiry offer and the deliveries fit on one 1440 screen, which suits someone who opens it thirty times a shift. B is rigorous, but its open form pushes most of the queue below the fold and gives the same forecast as a small table."
+      ],
+      "baseline": {
+        "scores": {
+          "job": 7,
+          "hierarchy": 7,
+          "craft": 8,
+          "identity": 7,
+          "states": 7
+        },
+        "check": {
+          "fail": 32,
+          "warn": 2,
+          "note": 0
+        },
+        "flaws": [
+          "The expanded allocation form takes over the first screen, so the A+, O+ and B− requests are out of sight while the lower part of the dark stock panel sits empty (A-index-1440-light-fold.png). On the phone the Allocate button also falls below the fold (A-index-390-light-fold.png).",
+          "The expanded allocation form fills most of the first screen, so the routine requests are out of sight while the lower part of the dark stock panel sits empty (B-index-1440-light-fold.png). On the phone even the Allocate button is below the fold (B-index-390-light-fold.png).",
+          "In B-index-1440-light-fold.png the expanded St Brannoc's form takes over half the height of the queue, so three of the five requests are off screen, while the lower part of the dark stock panel sits empty."
+        ]
+      },
+      "yswatch": {
+        "scores": {
+          "job": 9,
+          "hierarchy": 9,
+          "craft": 8,
+          "identity": 8,
+          "states": 9
+        },
+        "check": {
+          "fail": 0,
+          "warn": 0,
+          "note": 0
+        },
+        "flaws": [
+          "Allocating O− further below its floor asks for no reason on the visible screen, and four similar buttons sit in one row beside the main action (B-index-1440-light-fold.png). On the phone the stock table drops its 'Against floor' column, leaving the coordinator to work out the margin (B-index-390-light-part-2.png).",
+          "The stock table is dense and its expiry marks are thin dark ticks inside small blue bars, so expiring stock is hard to read at a glance (A-index-1440-light-fold.png). On the phone the 'Against floor' column is dropped altogether (A-index-390-light-part-2.png).",
+          "In A-index-390-light-part-2.png the phone stock table drops the 'Against floor' column, so the coordinator must work out each margin from the bar or by subtraction. The expiry stripes inside the bars are also faint."
+        ]
+      }
+    },
+    "checkout": {
+      "votes": [
+        "yswatch",
+        "yswatch",
+        "yswatch"
+      ],
+      "winner": "yswatch",
+      "reasons": [
+        "On the phone, A fits the deadline, the mobile number, all three payment methods, the refund terms and a pay button carrying the price on one screen (A-index-390-light-fold.png). Its declined state is much stronger: it says no money was taken, makes the 13:52 hold the leading time, and offers another way to pay without scrolling (A-index-state-error-390-light-fold.png). B is clean and legible, but its pinned bar hides the payment choice in the default state and cuts through it in the error state.",
+        "On the phone A puts the sailing, the boarding deadline, the mobile number, all three ways to pay, the key terms and a pay button carrying the amount on one screen, in strong contrast for glare. Its declined state is the clearer rescue: it says no money was taken, shows 10 minutes left to pay on the same time gauge, and has another payment method ready to press. B is calm and polished, but its pinned bar hides the payment choice by default and cuts through it after a decline.",
+        "On the phone fold B shows the sailing, the boarding deadline, the mobile field, all three payment methods, the no-refund warning and a high-contrast button carrying the exact amount, so the whole job fits on one screen in glare. Its declined state is the stronger one: it says at once that no money was taken, moves the gauge to the 13:52 hold, and puts the other ways to pay directly in reach."
+      ],
+      "baseline": {
+        "scores": {
+          "job": 7,
+          "hierarchy": 8,
+          "craft": 7,
+          "identity": 7,
+          "states": 7
+        },
+        "check": {
+          "fail": 18,
+          "warn": 63,
+          "note": 0
+        },
+        "flaws": [
+          "The pinned pay bar slices through the Apple Pay, Google Pay and Card labels just when a declined customer needs to switch, and the card fields are below it (B-index-state-error-390-light-fold.png). In the default state nothing on the first screen shows that Google Pay or card is possible (B-index-390-light-fold.png).",
+          "After a decline the pinned bar slices through the Apple Pay, Google Pay and Card buttons and pushes 'Try card again', while the card fields that need checking are out of sight (B-index-state-error-390-light-fold.png).",
+          "In A-index-state-error-390-light-fold.png the pinned bar cuts through the payment options and hides the card fields, while the main button says 'Try card again'. In A-index-390-light-fold.png the payment choices are not visible at all."
+        ]
+      },
+      "yswatch": {
+        "scores": {
+          "job": 9,
+          "hierarchy": 8,
+          "craft": 8,
+          "identity": 9,
+          "states": 9
+        },
+        "check": {
+          "fail": 0,
+          "warn": 0,
+          "note": 0
+        },
+        "flaws": [
+          "The vertical tide-gauge timeline puts four times and two yellow messages in the header, so it takes a moment to read, and the payment options are plain text without the familiar wallet marks (A-index-390-light-fold.png).",
+          "The vertical gauge stacks four competing time lines and takes about half the phone screen, so it needs a moment to decode and leaves the swell notice below the fold (A-index-390-light-fold.png). At 1440 px the form is a narrow middle column with a large blank area under it (A-index-1440-light-fold.png).",
+          "In B-index-390-light-fold.png the header stacks three times, a gauge and a countdown at similar strength, so it takes a moment to read. The payment tabs are plain text without the familiar Apple Pay and Google Pay marks."
+        ]
+      }
+    },
+    "marketing": {
+      "votes": [
+        "yswatch",
+        "yswatch",
+        "yswatch"
+      ],
+      "winner": "yswatch",
+      "reasons": [
+        "A makes the boot the price list: the exploded sole shows what stays and what is replaced, with £38, £84 and +£29 attached to the parts. At 1440 px the prices, the condition question, the answer area and the order button share the first screen (A-index-1440-light-fold.png), and on the phone the prices are there without scrolling (A-index-390-light-fold.png). B explains faults more kindly and argues repair against a new pair better, but it takes longer to reach the answer the visitor came for.",
+        "A turns the boot itself into the price list: the layers come apart, green stays, amber is replaced, and each repair is priced and selectable right under the part it concerns. Prices and the first question are on the first phone screen, and at 1440 px both questions, the answer area and the order button share one view. B explains faults in kinder, plainer words and is warmer, but its boot is only a labelled picture, and on the phone the first screen shows no price and no answerable question.",
+        "A turns the boot into the price list: the exploded sole shows what stays and what is replaced, with £38, £84 and +£29 attached to the parts, on the first screen at both sizes. On a laptop both questions, the verdict area and the order button share one view, so the visitor can find out if the boots can be saved without scrolling. B explains more and reassures well, but its first phone screen has no price and its answer sits far below the questions' start."
+      ],
+      "baseline": {
+        "scores": {
+          "job": 7,
+          "hierarchy": 7,
+          "craft": 7.3,
+          "identity": 7.3,
+          "states": 6.3
+        },
+        "check": {
+          "fail": 5,
+          "warn": 25,
+          "note": 0
+        },
+        "flaws": [
+          "The answer box sits well below the fold after two stacked question lists, with a large empty area beside it under the boot (B-index-1440-light.png), and the first phone screen shows no price at all (B-index-390-light-fold.png).",
+          "The checker is a long form stacked in the left column, so at 1440 px the second question is cut off and the answer box is below the fold while the space under the boot stays empty (B-index-1440-light-fold.png). On the phone the first screen ends at the heading 'What's worn out?' with no prices (B-index-390-light-fold.png).",
+          "In B-index-1440-light-fold.png the second question is cut off and the answer box is well below the fold, while the space under the boot is empty. In B-index-390-light-fold.png no price or choice is visible on the first phone screen."
+        ]
+      },
+      "yswatch": {
+        "scores": {
+          "job": 8,
+          "hierarchy": 8,
+          "craft": 7.7,
+          "identity": 9,
+          "states": 6.3
+        },
+        "check": {
+          "fail": 0,
+          "warn": 0,
+          "note": 1
+        },
+        "flaws": [
+          "The faults are listed with no explanation, so someone unsure what a crumbling midsole or a moulded sole looks like gets no help, and a large gap separates the question from 'Can yours be saved?' (A-index-1440-light-fold.png).",
+          "The verdict area 'Can yours be saved?' sits far below the questions with a hole between them, and before an answer it reads like another heading, not a result (A-index-1440-light-fold.png). The fault options are bare terms with no explanation for someone unsure what a flex point or midsole is.",
+          "In A-index-1440-light-fold.png a large gap separates the fault list from 'Can yours be saved?', and the fault options carry no explanation. There is also no 'not sure' choice for what has worn out, which a doubtful owner may need."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a35a8">
+<title>Pay for the 14:20 to Inish Varra | Skerry Line</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath fill='%230a35a8' d='M0 0h9v9H0z'/%3E%3Cpath fill='%23fff' d='M3 3h3v3H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&family=Sofia+Sans+Condensed:wght@600..800&display=swap">
+<style>
+:root {
+  /* Blue and white of the Blue Peter, the flag a ship flies when it is about to sail. */
+  --blue: #0a35a8;
+  --blue-deep: #072883;
+  --blue-tint: #e9eefb;
+  --on-blue-soft: #d5dffa;
+  --ink: #0a1230;
+  --ink-soft: #3d4663;
+  --line: #c3c9da;
+  --field-line: #69728f;
+  --red: #b3101f;
+  --red-tint: #fdeeee;
+  --white: #fff;
+  --gutter: 20px;
+  --text: "Sofia Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --board: "Sofia Sans Condensed", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: 24px 0 170px; }
+body {
+  margin: 0; background: var(--white); color: var(--ink);
+  font: 400 18px/1.4 var(--text);
+}
+[hidden] { display: none !important; }
+h1, h2, p, ul, dl, dd, table, fieldset { margin: 0; padding: 0; border: 0; }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+input, button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1:focus, .alert:focus { outline: none; }
+
+/* Layout: a blue panel for the sailing, a white column for the work. */
+.panel { background: var(--blue); color: var(--white); padding: 14px var(--gutter) 18px; view-transition-name: panel; }
+.panel :focus-visible { outline-color: var(--white); }
+.work { padding: 22px var(--gutter) 32px; }
+#checkout .work { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
+.wordmark { font: 800 19px/1 var(--board); letter-spacing: .01em; }
+
+/* Sailing */
+.route { font: 700 21px/1.2 var(--text); margin-top: 16px; }
+.depart { display: flex; align-items: flex-end; gap: 14px; margin-top: 4px; }
+.depart time { font: 800 108px/.82 var(--board); letter-spacing: -.02em; margin-left: -3px; padding-top: 10px; }
+.depart span { font-size: 18px; line-height: 1.25; padding-bottom: 1px; }
+.depart span { white-space: nowrap; }
+.depart b { display: block; font-weight: 700; }
+
+/* Track: minutes left, drawn to scale */
+.track { margin-top: 22px; }
+.track-line { display: flex; align-items: center; height: 14px; }
+.track-line i { display: block; height: 4px; background: rgb(255 255 255 / .42); flex: 15 1 0; }
+.track-line .left { height: 14px; background: var(--white); flex: 23 1 0; }
+.track-line::after { content: ""; width: 4px; height: 14px; background: var(--white); }
+.track-labels { display: flex; margin-top: 7px; font-size: 16px; line-height: 1.2; }
+.track-labels > * { flex: 15 1 0; min-width: 0; white-space: nowrap; }
+.track-labels .left { flex: 23 1 0; display: flex; justify-content: space-between; }
+.track-labels b { display: block; font: 800 22px/1.1 var(--board); }
+.track-labels .close { text-align: right; }
+.track-labels .sail { text-align: right; }
+.closing { margin-top: 14px; font-size: 19px; line-height: 1.3; }
+.closing strong { font-weight: 800; }
+.closing span { display: block; }
+/* The track already shows 14:05, so the sentence is only read out there. */
+.track:not([hidden]) + .closing span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.also { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .35); font-size: 17px; }
+.also p + p { margin-top: 2px; }
+
+/* Form */
+.block + .block, .order, .work > .block { margin-top: 28px; }
+.hint.caution { margin-top: 12px; }
+h2, .label { font: 700 20px/1.25 var(--text); display: block; }
+legend { padding: 0; }
+.hint { color: var(--ink-soft); font-size: 17px; line-height: 1.35; margin-top: 2px; }
+.input {
+  display: block; width: 100%; height: 58px; margin-top: 8px; padding: 0 14px;
+  border: 2px solid var(--field-line); border-radius: 4px; background: var(--white);
+  font-size: 22px; font-weight: 600; appearance: none;
+}
+.input:focus { outline: 3px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+.input[aria-invalid="true"] { border-color: var(--red); }
+.problem { color: var(--red); font-weight: 700; font-size: 17px; line-height: 1.3; margin-top: 6px; }
+.problem:empty { display: none; }
+
+.methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.method { position: relative; }
+.method input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.method label {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  height: 76px; border: 2px solid var(--field-line); border-radius: 4px; font-weight: 600; font-size: 17px; line-height: 1;
+}
+.method svg { height: 24px; width: auto; }
+.method input:checked + label { border-color: var(--blue); background: var(--blue-tint); box-shadow: inset 0 0 0 2px var(--blue); font-weight: 700; }
+.method input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { .method:hover label { border-color: var(--blue); } }
+.card { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 18px; }
+.card > :first-child { grid-column: 1 / -1; }
+.card .label { font-size: 18px; }
+.card .input { margin-top: 5px; }
+
+table { font-variant-numeric: tabular-nums; width: 100%; border-collapse: collapse; margin-top: 6px; }
+th, td { padding: 8px 0; text-align: left; font-weight: 400; vertical-align: top; border-bottom: 1px solid var(--line); }
+td { text-align: right; white-space: nowrap; padding-left: 16px; }
+th small { display: block; font-size: 16px; line-height: 1.3; color: var(--ink-soft); }
+tfoot th, tfoot td { font-weight: 800; font-size: 20px; border-bottom: 0; }
+
+.terms { list-style: none; margin-top: 6px; font-size: 17px; }
+.terms li + li { margin-top: 8px; }
+
+/* Pay bar: in thumb reach on a phone, in the column on a wide screen */
+.bar {
+  position: fixed; inset: auto 0 0; z-index: 2; background: var(--white); border-top: 2px solid var(--ink);
+  padding: 9px var(--gutter) calc(12px + env(safe-area-inset-bottom)); view-transition-name: bar;
+}
+.sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 17px; }
+.sum b { font: 800 28px/1.1 var(--board); }
+.pay {
+  display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 60px; margin-top: 7px; padding: 8px 16px;
+  border: 0; border-radius: 4px; background: #000; color: var(--white); font-weight: 700; font-size: 21px; line-height: 1.15; cursor: pointer;
+  touch-action: manipulation;
+}
+.pay svg { height: 23px; width: auto; flex: none; }
+.pay[data-method="card"] { background: var(--blue); }
+@media (hover: hover) { .pay:hover { background: #2b2f3d; } .pay[data-method="card"]:hover { background: var(--blue-deep); } }
+.pay:active { transform: translateY(1px); }
+.pay[aria-disabled="true"] { background: var(--ink-soft); cursor: default; transform: none; }
+.spin { width: 22px; height: 22px; border: 3px solid rgb(255 255 255 / .4); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* Declined */
+.alert { border: 3px solid var(--red); background: var(--red-tint); border-radius: 4px; padding: 14px 16px 15px; margin-bottom: 24px; }
+.alert h2 { color: var(--red); font-size: 24px; font-weight: 800; line-height: 1.15; }
+.alert p { margin-top: 6px; }
+
+/* Ticket: the panel becomes the flag, the white square holds the code */
+#ticket .panel { padding-bottom: 26px; }
+.booked { font: 800 46px/.98 var(--board); letter-spacing: -.01em; margin-top: 18px; }
+#ticket .closing { margin-top: 8px; }
+.square {
+  width: min(100%, 330px); aspect-ratio: 1; margin: 20px auto 0; background: var(--white); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px 12px 12px;
+}
+.square svg { width: 69%; display: block; }
+.square p { font: 800 54px/1 var(--board); white-space: nowrap; }
+.ramp { text-align: center; margin-top: 12px; font-weight: 600; }
+.facts > div { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.facts > div:first-child { padding-top: 0; }
+.facts dt { color: var(--ink-soft); font-size: 17px; line-height: 1.3; }
+.facts dd { font-weight: 700; font-size: 20px; line-height: 1.3; }
+.facts dd span { display: block; font-weight: 400; font-size: 18px; }
+#ticket .terms-block { margin-top: 22px; }
+
+/* Declined on a phone: keep the sailing, shrink it, bring the fix into view */
+@media (max-width: 899px) {
+  [data-state="error"] #checkout .depart time { font-size: 60px; padding-top: 6px; margin-left: -1px; }
+  [data-state="error"] #checkout .route { margin-top: 12px; }
+  [data-state="error"] #checkout :is(.track, .also) { display: none; }
+  [data-state="error"] #checkout .closing { margin-top: 10px; }
+  [data-state="error"] #checkout .closing span { position: static; width: auto; height: auto; clip-path: none; }
+}
+@media (max-width: 359px) {
+  .depart time { font-size: 88px; }
+  .square p { font-size: 44px; }
+  .booked { font-size: 40px; }
+}
+
+@media (min-width: 900px) {
+  html { scroll-padding: 32px 0; }
+  .view { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .panel {
+    position: sticky; top: 0; height: 100vh; min-height: 640px; display: flex; flex-direction: column;
+    padding: 40px clamp(40px, 5vw, 88px) 40px max(40px, calc((100vw - 1240px) / 2));
+  }
+  .wordmark { font-size: 26px; margin-bottom: 24px; }
+  .work, #checkout .work { padding: 32px max(40px, calc((100vw - 1240px) / 2)) 56px clamp(40px, 5vw, 88px); }
+  .work > * { max-width: 520px; }
+  /* Everything down to the pay button fits a 900 px tall window. */
+  #checkout .input { height: 52px; }
+  .method label { height: 66px; }
+  .block + .block, .order { margin-top: 22px; }
+  .order :is(th, td) { padding: 6px 0; }
+  .hint.caution { margin-top: 10px; }
+  .route { margin-top: auto; font-size: 28px; }
+  .depart { gap: 22px; margin-top: 8px; }
+  .depart time { font-size: clamp(108px, 12.8vw, 196px); margin-left: -.025em; }
+  .depart span { font-size: 22px; padding-bottom: 4px; }
+  .track { margin-top: 40px; }
+  .track-labels { font-size: 18px; }
+  .track-labels b { font-size: 28px; }
+  .closing { font-size: 24px; margin-top: 24px; }
+  .also { margin-top: auto; padding-top: 18px; font-size: 19px; }
+  .bar { position: static; border-top: 2px solid var(--ink); padding: 12px 0 0; margin-top: 20px; }
+  .sum b { font-size: 34px; }
+  .order tfoot { display: none; }
+  .order tbody tr:last-child > * { border-bottom: 0; }
+  .order + .bar { margin-top: 6px; }
+
+  #ticket .panel { padding-bottom: 40px; }
+  .booked { font-size: clamp(56px, 5.4vw, 78px); margin-top: auto; }
+  #ticket .closing { margin-top: 12px; }
+  .square { width: min(100%, 390px, 44vh); min-width: 300px; margin: 32px 0 0; padding: 7% 14px 16px; }
+  .square p { font-size: clamp(50px, 6.6vh, 64px); }
+  .ramp { text-align: left; margin: 16px 0 auto; font-size: 20px; }
+  #ticket .work { align-self: center; }
+}
+
+::view-transition-group(panel) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation-duration: 2.4s; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media print { .bar { display: none; } .panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body data-state="default">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="2 0 20 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="i-google" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 32 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M2.2 3.2h27.6v17.6H2.2z"/><path fill="currentColor" d="M2 7h28v4.6H2z"/></symbol>
+</svg>
+
+<!-- Checkout: default and declined -->
+<div class="view" id="checkout">
+  <header class="panel">
+    <p class="wordmark">Skerry Line</p>
+    <h1 class="route" tabindex="-1">Port Annet to Inish Varra</h1>
+    <p class="depart"><time datetime="14:20">14:20</time><span><b>Today</b>Arrives 15:35</span></p>
+    <div class="track" aria-hidden="true">
+      <div class="track-line"><i class="left"></i><i></i></div>
+      <div class="track-labels">
+        <div class="left"><span class="now">Now<b data-now>13:42</b></span><span class="close">Boarding closes<b>14:05</b></span></div>
+        <span class="sail">Sails<b>14:20</b></span>
+      </div>
+    </div>
+    <p class="closing" data-closing><strong>23 minutes left to board.</strong> <span>Boarding closes at 14:05.</span></p>
+    <div class="also">
+      <p>Return Thursday 17:50, arrives 19:05</p>
+      <p>Sailings are running. Moderate swell today.</p>
+    </div>
+  </header>
+
+  <main class="work">
+    <form id="form" novalidate>
+      <div class="alert" id="alert" role="alert" tabindex="-1" hidden>
+        <h2>Your card was declined</h2>
+        <p>No money was taken and you are not booked yet. <span data-hold>Your places are held until 13:52, for 10 more minutes.</span></p>
+        <p>Check the card details, or pay another way.</p>
+      </div>
+
+      <div id="fields">
+        <div class="block" id="contact">
+          <label class="label" for="mobile">Mobile number</label>
+          <p class="hint" id="mobile-hint">We text your tickets and any delays to it.</p>
+          <input class="input" id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" required aria-describedby="mobile-hint mobile-problem">
+          <p class="problem" id="mobile-problem"></p>
+        </div>
+
+        <fieldset class="block" id="payment">
+          <legend class="label">Pay with</legend>
+          <div class="methods">
+            <div class="method"><input type="radio" name="method" id="m-apple" value="apple" checked><label for="m-apple"><svg aria-hidden="true" viewBox="2 0 20 24"><use href="#i-apple"/></svg>Apple Pay</label></div>
+            <div class="method"><input type="radio" name="method" id="m-google" value="google"><label for="m-google"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-google"/></svg>Google Pay</label></div>
+            <div class="method"><input type="radio" name="method" id="m-card" value="card"><label for="m-card"><svg aria-hidden="true" viewBox="0 0 32 24"><use href="#i-card"/></svg>Card</label></div>
+          </div>
+          <div class="card" id="card" hidden>
+            <div>
+              <label class="label" for="number">Card number</label>
+              <input class="input" id="number" inputmode="numeric" autocomplete="cc-number" maxlength="23" aria-describedby="number-problem">
+              <p class="problem" id="number-problem"></p>
+            </div>
+            <div>
+              <label class="label" for="expiry">Expiry (MM/YY)</label>
+              <input class="input" id="expiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" aria-describedby="expiry-problem">
+              <p class="problem" id="expiry-problem"></p>
+            </div>
+            <div>
+              <label class="label" for="code">Security code</label>
+              <input class="input" id="code" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="code-problem">
+              <p class="problem" id="code-problem"></p>
+            </div>
+          </div>
+          <p class="hint caution">It is too close to sailing to change the 14:20 once you have paid.</p>
+        </fieldset>
+      </div>
+
+      <section class="block order" aria-labelledby="order-h">
+        <h2 id="order-h">Your order</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">2 adult returns<small>£18.40 each</small></th><td>£36.80</td></tr>
+            <tr><th scope="row">1 child return<small>Aged 4 to 15</small></th><td>£9.20</td></tr>
+            <tr><th scope="row">1 bicycle</th><td>£4.00</td></tr>
+            <tr><th scope="row">Port fee</th><td>£1.50</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>£51.50</td></tr></tfoot>
+        </table>
+      </section>
+
+      <div class="bar">
+        <p class="sum"><span>2 adults, 1 child, 1 bicycle</span><b>£51.50</b></p>
+        <button class="pay" id="pay" type="submit" data-method="apple">Pay with Apple Pay</button>
+      </div>
+    </form>
+
+    <section class="block" aria-labelledby="terms-h">
+      <h2 id="terms-h">Changes and refunds</h2>
+      <ul class="terms">
+        <li>Changes are free up to 1 hour before sailing. That has passed for today’s 14:20. You can still change your return until 16:50 on Thursday.</li>
+        <li>No refunds after boarding closes at 14:05.</li>
+        <li>Full refund if we cancel the sailing.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<!-- Ticket: paid -->
+<div class="view" id="ticket" hidden>
+  <header class="panel">
+    <p class="wordmark">Skerry Line</p>
+    <h1 class="booked" tabindex="-1">You’re on the 14:20</h1>
+    <p class="closing" data-ramp><strong>23 minutes left to board.</strong> <span>Boarding closes at 14:05.</span></p>
+    <div class="square">
+      <svg viewBox="0 0 21 21" role="img" aria-label="Ticket code for SKR-4471-V" shape-rendering="crispEdges"><path fill="#0a1230" d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM9 7h1v1h-1zM11 7h2v1h-2zM2 8h1v1h-1zM4 8h3v1h-3zM8 8h6v1h-6zM17 8h1v1h-1zM20 8h1v1h-1zM0 9h1v1h-1zM4 9h2v1h-2zM8 9h2v1h-2zM15 9h1v1h-1zM17 9h3v1h-3zM0 10h1v1h-1zM3 10h1v1h-1zM6 10h2v1h-2zM10 10h3v1h-3zM16 10h3v1h-3zM20 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h2v1h-2zM1 12h4v1h-4zM6 12h1v1h-1zM8 12h1v1h-1zM15 12h4v1h-4zM20 12h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM17 13h1v1h-1zM0 14h7v1h-7zM10 14h1v1h-1zM14 14h3v1h-3zM18 14h3v1h-3zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h2v1h-2zM14 15h1v1h-1zM16 15h2v1h-2zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h2v1h-2zM15 16h2v1h-2zM19 16h2v1h-2zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM10 17h1v1h-1zM12 17h5v1h-5zM18 17h2v1h-2zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h3v1h-3zM15 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h2v1h-2zM0 20h7v1h-7zM9 20h1v1h-1zM11 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z"/></svg>
+      <p>SKR-4471-V</p>
+    </div>
+    <p class="ramp">Show this at the ramp</p>
+  </header>
+  <main class="work">
+    <dl class="facts">
+      <div><dt>Today</dt><dd>Port Annet to Inish Varra<span>Sails 14:20, arrives 15:35</span></dd></div>
+      <div><dt>Thursday</dt><dd>Inish Varra to Port Annet<span>Sails 17:50, arrives 19:05</span></dd></div>
+      <div><dt>On this ticket</dt><dd>2 adults, 1 child, 1 bicycle</dd></div>
+      <div><dt>Paid</dt><dd>£51.50</dd></div>
+      <div><dt>Tickets and delay notices go by text to</dt><dd data-mobile>07700 900142</dd></div>
+    </dl>
+    <section class="terms-block" aria-labelledby="later-h">
+      <h2 id="later-h">If plans change</h2>
+      <ul class="terms">
+        <li>Change your return for free until 16:50 on Thursday.</li>
+        <li>No refunds after boarding closes at 14:05.</li>
+        <li>Full refund if we cancel the sailing.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<p id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const SAMPLE_MOBILE = '07700 900142';
+  const CLOSES = 14 * 60 + 5, SAILS = 14 * 60 + 20, HELD = 13 * 60 + 52, START = 13 * 60 + 42;
+  const opened = Date.now();
+  const minuteNow = () => START + Math.floor((Date.now() - opened) / 60000);
+  const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const mins = n => n + (n === 1 ? ' minute' : ' minutes');
+
+  const form = $('#form'), pay = $('#pay'), card = $('#card'), alertBox = $('#alert');
+  let state = 'default', busy = false;
+
+  /* ---------- Clock: starts at 13:42 when the page opens, then runs ---------- */
+  function tick() {
+    const now = minuteNow(), left = CLOSES - now;
+    const line = left > 0
+      ? `<strong>${mins(left)} left to board.</strong> <span>Boarding closes at 14:05.</span>`
+      : '<strong>Boarding closed at 14:05.</strong>';
+    $('[data-closing]').innerHTML = $('[data-ramp]').innerHTML = line;
+    $('[data-now]').textContent = hhmm(now);
+    document.querySelectorAll('.track .left').forEach(el => el.style.flexGrow = Math.max(left, 0));
+    $('.track').hidden = left < 1;
+    $('.now').style.visibility = left < 14 ? 'hidden' : '';
+    const hold = HELD - now;
+    $('[data-hold]').textContent = hold > 0
+      ? `Your places are held until 13:52, for ${hold} more ${hold === 1 ? 'minute' : 'minutes'}.`
+      : 'Your places were held until 13:52.';
+    paintButton();
+  }
+
+  /* ---------- Payment method and button ---------- */
+  const method = () => form.elements.method.value;
+  const icon = (id, box) => `<svg aria-hidden="true" viewBox="${box}"><use href="#${id}"/></svg>`;
+  function paintButton() {
+    if (busy) return;
+    const m = method(), closed = minuteNow() >= CLOSES;
+    card.hidden = m !== 'card';
+    pay.dataset.method = m;
+    pay.setAttribute('aria-disabled', closed);
+    pay.innerHTML = closed ? 'Boarding has closed'
+      : m === 'apple' ? icon('i-apple', '2 0 20 24') + 'Pay with Apple Pay'
+      : m === 'google' ? icon('i-google', '0 0 48 48') + 'Pay with Google Pay'
+      : state === 'error' ? 'Try card again' : 'Pay by card';
+  }
+  function likelyMethod() {
+    if (/Android/i.test(navigator.userAgent)) return 'google';
+    if (window.ApplePaySession || matchMedia('(max-width: 899px)').matches) return 'apple';
+    return 'card';
+  }
+  form.addEventListener('change', e => { if (e.target.name === 'method') paintButton(); });
+
+  /* ---------- Fields ---------- */
+  const digits = s => s.replace(/\D/g, '');
+  const checks = {
+    mobile: v => !v.trim() ? 'Enter your mobile number so we can text your tickets.'
+      : /^(07\d{9}|(\+|00)\d{9,15})$/.test(v.replace(/[\s().-]/g, '')) ? ''
+      : 'Check the number. UK mobiles have 11 digits and start 07. For other countries, start with +.',
+    number: v => !v ? 'Enter your card number.' : digits(v).length < 13 ? 'This card number is too short.' : '',
+    expiry: v => {
+      if (!v) return 'Enter the expiry date.';
+      const [, m, y] = v.match(/^(\d\d)\/(\d\d)$/) || [];
+      if (!m || +m < 1 || +m > 12) return 'Use month and year, like 08/29.';
+      return new Date(2000 + +y, +m, 1) <= new Date() ? 'This card has expired.' : '';
+    },
+    code: v => !v ? 'Enter the security code.' : v.length < 3 ? 'The code has 3 or 4 digits.' : ''
+  };
+  function check(id) {
+    const el = $('#' + id), msg = checks[id](el.value);
+    $('#' + id + '-problem').textContent = msg;
+    msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid');
+    return !msg;
+  }
+  Object.keys(checks).forEach(id => {
+    const el = $('#' + id);
+    el.addEventListener('blur', () => { if (el.value) check(id); });
+    el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) check(id); });
+  });
+  // Format as you type, but leave edits in the middle of the value alone.
+  const format = (id, fn) => $('#' + id).addEventListener('input', e => {
+    const el = e.target;
+    if (el.selectionStart === el.value.length && !/^delete/.test(e.inputType || '')) el.value = fn(el.value);
+  });
+  format('number', v => digits(v).slice(0, 19).replace(/(\d{4})(?=\d)/g, '$1 '));
+  format('expiry', v => {
+    let d = digits(v);
+    if (/^[2-9]/.test(d)) d = '0' + d;
+    if (d.length > 4) d = d.slice(0, 2) + d.slice(-2); // autofill can give MM/YYYY
+    return d.length >= 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+  });
+  format('code', v => digits(v).slice(0, 4));
+
+  /* ---------- Pay ---------- */
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (busy || minuteNow() >= CLOSES) return;
+    const ids = method() === 'card' ? ['mobile', 'number', 'expiry', 'code'] : ['mobile'];
+    const bad = ids.filter(id => !check(id));
+    if (bad.length) {
+      const first = [...form.querySelectorAll('.input')].find(el => bad.includes(el.id));
+      first.focus({ preventScroll: true });
+      first.closest('.block, .card > div').scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    busy = true;
+    document.activeElement.blur();
+    $('#fields').inert = true;
+    pay.setAttribute('aria-disabled', 'true');
+    pay.innerHTML = '<span class="spin" aria-hidden="true"></span>Paying. Keep this page open.';
+    $('#live').textContent = 'Paying. Keep this page open.';
+    setTimeout(() => { // simulated payment
+      busy = false;
+      $('#fields').inert = false;
+      $('#live').textContent = '';
+      $('[data-mobile]').textContent = $('#mobile').value.trim();
+      const url = new URL(location.href);
+      url.searchParams.set('state', 'done');
+      try { history.replaceState(null, '', url); } catch (_) {}
+      const go = () => { show('done'); scrollTo(0, 0); };
+      const settle = () => $('.booked').focus({ preventScroll: true });
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.startViewTransition(go).updateCallbackDone.then(settle);
+      } else { go(); settle(); }
+    }, 1500);
+  });
+
+  /* ---------- States ---------- */
+  function show(next) {
+    state = next;
+    document.body.dataset.state = next;
+    $('#checkout').hidden = next === 'done';
+    $('#ticket').hidden = next !== 'done';
+    alertBox.hidden = next !== 'error';
+    document.title = next === 'done' ? 'SKR-4471-V: you’re on the 14:20 | Skerry Line'
+      : next === 'error' ? 'Card declined | Skerry Line'
+      : 'Pay for the 14:20 to Inish Varra | Skerry Line';
+    if (next === 'error') {
+      // What went wrong comes first; what was already filled in stays filled in.
+      $('#fields').prepend($('#payment'));
+      form.elements.method.value = 'card';
+      $('#mobile').value = SAMPLE_MOBILE;
+      $('#number').value = '4000 0000 0000 0002';
+      $('#expiry').value = '08/29';
+    }
+    tick();
+  }
+
+  const asked = new URLSearchParams(location.search).get('state');
+  form.elements.method.value = likelyMethod();
+  show(['error', 'done'].includes(asked) ? asked : 'default');
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

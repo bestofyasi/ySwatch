@@ -1,0 +1,62 @@
+{
+  "dashboard": {
+    "winner": "A",
+    "reason": "A opens on the next decision, 'Send 8 units of O− to St Brannoc's Hospital?', and draws its consequence as a stepped stock line against the floor (31, 23, 19, then 43 at 16:30). At 1440 px the decision, all five requests, all eight groups, the B− and AB+ warnings and both deliveries fit on one screen, which suits someone who opens it thirty times a shift. B's reasoning is as sound and its timeline mixes requests with deliveries well, but its open form pushes five of the six remaining timeline rows wholly or partly below the fold.",
+    "A": {
+      "job": 9,
+      "hierarchy": 9,
+      "craft": 8,
+      "identity": 8,
+      "states": 9,
+      "flaw": "The stock table is dense and its expiry marks are thin dark ticks inside small blue bars, so expiring stock is hard to read at a glance (A-index-1440-light-fold.png). On the phone the 'Against floor' column is dropped altogether (A-index-390-light-part-2.png)."
+    },
+    "B": {
+      "job": 7,
+      "hierarchy": 7,
+      "craft": 8,
+      "identity": 7,
+      "states": 7,
+      "flaw": "The expanded allocation form fills most of the first screen, so the routine requests are out of sight while the lower part of the dark stock panel sits empty (B-index-1440-light-fold.png). On the phone even the Allocate button is below the fold (B-index-390-light-fold.png)."
+    }
+  },
+  "checkout": {
+    "winner": "A",
+    "reason": "On the phone A puts the sailing, the boarding deadline, the mobile number, all three ways to pay, the key terms and a pay button carrying the amount on one screen, in strong contrast for glare. Its declined state is the clearer rescue: it says no money was taken, shows 10 minutes left to pay on the same time gauge, and has another payment method ready to press. B is calm and polished, but its pinned bar hides the payment choice by default and cuts through it after a decline.",
+    "A": {
+      "job": 9,
+      "hierarchy": 8,
+      "craft": 8,
+      "identity": 9,
+      "states": 9,
+      "flaw": "The vertical gauge stacks four competing time lines and takes about half the phone screen, so it needs a moment to decode and leaves the swell notice below the fold (A-index-390-light-fold.png). At 1440 px the form is a narrow middle column with a large blank area under it (A-index-1440-light-fold.png)."
+    },
+    "B": {
+      "job": 7,
+      "hierarchy": 8,
+      "craft": 7,
+      "identity": 7,
+      "states": 7,
+      "flaw": "After a decline the pinned bar slices through the Apple Pay, Google Pay and Card buttons and pushes 'Try card again', while the card fields that need checking are out of sight (B-index-state-error-390-light-fold.png)."
+    }
+  },
+  "marketing": {
+    "winner": "A",
+    "reason": "A turns the boot itself into the price list: the layers come apart, green stays, amber is replaced, and each repair is priced and selectable right under the part it concerns. Prices and the first question are on the first phone screen, and at 1440 px both questions, the answer area and the order button share one view. B explains faults in kinder, plainer words and is warmer, but its boot is only a labelled picture, and on the phone the first screen shows no price and no answerable question.",
+    "A": {
+      "job": 8,
+      "hierarchy": 8,
+      "craft": 7,
+      "identity": 9,
+      "states": 7,
+      "flaw": "The verdict area 'Can yours be saved?' sits far below the questions with a hole between them, and before an answer it reads like another heading, not a result (A-index-1440-light-fold.png). The fault options are bare terms with no explanation for someone unsure what a flex point or midsole is."
+    },
+    "B": {
+      "job": 7,
+      "hierarchy": 7,
+      "craft": 8,
+      "identity": 7,
+      "states": 7,
+      "flaw": "The checker is a long form stacked in the left column, so at 1440 px the second question is cut off and the answer box is below the fold while the space under the boot stays empty (B-index-1440-light-fold.png). On the phone the first screen ends at the heading 'What's worn out?' with no prices (B-index-390-light-fold.png)."
+    }
+  }
+}

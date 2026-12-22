@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lasting: hiking and work boots resoled by post</title>
+<meta name="description" content="Find out whether your boots can be resoled and what it costs, then order a prepaid box. Full resole £84, return postage included.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  --color-ground: oklch(0.955 0.013 140);
+  --color-surface: oklch(0.992 0.004 140);
+  --color-ink: oklch(0.27 0.045 160);
+  --color-ink-quiet: oklch(0.44 0.035 158);
+  --color-line: oklch(0.84 0.022 145);
+  --color-edge: oklch(0.56 0.035 155);
+  --color-action: oklch(0.27 0.045 160);
+  --color-action-hover: oklch(0.36 0.06 160);
+  --color-on-action: oklch(0.975 0.01 140);
+  --color-focus: oklch(0.27 0.045 160);
+  --color-danger: oklch(0.49 0.18 27);
+
+  /* The two colours that carry the idea */
+  --color-yours: oklch(0.39 0.07 160);        /* the boot you already own */
+  --color-yours-seam: oklch(0.72 0.05 150);   /* stitching and seams on it */
+  --color-yours-part: oklch(0.6 0.05 155);    /* its layers that stay */
+  --color-new: oklch(0.77 0.14 72);           /* what we fit new */
+  --color-new-seam: oklch(0.6 0.12 65);
+
+  /* The order section stands on the boot's green */
+  --color-deep: oklch(0.33 0.06 160);
+  --color-on-deep: oklch(0.965 0.012 140);
+  --color-on-deep-quiet: oklch(0.86 0.03 145);
+
+  --font-text: "Special Gothic", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Special Gothic Expanded One", "Arial Black", Arial, sans-serif;
+  --text-lead: clamp(1.75rem, 0.85rem + 3.7vw, 4.1rem);
+  --text-heading: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-answer: clamp(1.5rem, 0.3rem + 2.6vw, 2.625rem);
+  --text-figure: 1.375rem;
+  --text-large: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --gutter: clamp(16px, 5vw, 80px);
+
+  --radius-control: 4px;
+
+  --time-quick: 140ms;
+  --time-move: 320ms;
+  --ease-arrive: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font: 400 var(--text-body)/1.45 var(--font-text);
+}
+h1, h2, h3, p, ol, dl, dd, fieldset, address { margin: 0; padding: 0; border: 0; min-width: 0; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+address { font-style: normal; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+h2 { font-size: var(--text-heading); line-height: 1.12; }
+a { color: inherit; text-underline-offset: 0.2em; }
+input, textarea, button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: var(--space-3) var(--space-5);
+  border: 0; border-radius: var(--radius-control);
+  background: var(--color-action); color: var(--color-on-action);
+  font-weight: 600; text-decoration: none; text-align: center; cursor: pointer;
+  transition: background-color var(--time-quick);
+}
+.button:hover { background: var(--color-action-hover); }
+.button:active { transform: translateY(1px); }
+.text-button {
+  min-height: 44px; padding: var(--space-2) 0; border: 0; background: none;
+  display: inline-flex; align-items: center;
+  text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
+}
+.text-button:hover { text-decoration-thickness: 2px; }
+
+/* Masthead */
+.masthead {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-block: var(--space-3);
+}
+.name { font-family: var(--font-display); font-size: var(--text-figure); line-height: 1.2; }
+.masthead p:last-child { font-size: var(--text-small); color: var(--color-ink-quiet); }
+
+/* The check: boot, repairs, faults, answer */
+.check { display: grid; gap: var(--space-3); padding-bottom: var(--space-6); }
+h1 { font-size: var(--text-lead); line-height: 1.06; }
+.offer { max-width: 34em; }
+
+.stage { position: relative; }
+.boot { display: block; width: 100%; height: auto; overflow: visible; }
+.key {
+  position: absolute; top: 28px; right: 0; width: 50%;
+  font-size: var(--text-small); line-height: 1.35; color: var(--color-ink-quiet);
+}
+.key b { font-weight: 600; }
+
+.boot g { transition: transform var(--time-move) var(--ease-arrive); }
+.boot .yours { fill: var(--color-yours); }
+.boot .seam { fill: none; stroke: var(--color-yours-seam); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.boot .lace { stroke-width: 6; }
+.boot .stitch { stroke-dasharray: 9 8; }
+.boot .hole { fill: var(--color-yours-seam); }
+.boot .layer { fill: var(--color-yours-part); transition: fill var(--time-quick); }
+.boot .cleat { fill: none; stroke: var(--color-yours-part); transition: stroke var(--time-quick); }
+.boot .leader { fill: none; stroke: var(--color-edge); stroke-width: 2; }
+.boot .fault { fill: none; stroke: var(--color-ground); stroke-width: 11; stroke-linejoin: round; opacity: 0; }
+
+/* Apart until there is an answer */
+.boot .p-upper { transform: translateY(-46px); }
+.boot .p-rand { transform: translateY(-2px); }
+.boot .p-mid { transform: translateY(18px); }
+.boot .p-sole { transform: translateY(44px); }
+.boot .p-heel { transform: translateY(68px); }
+.boot.whole g { transform: none; }
+
+.boot .is-new .layer { fill: var(--color-new); }
+.boot .is-new .cleat { stroke: var(--color-new); }
+.boot .new-seam { fill: none; stroke: none; }
+.boot .is-new .new-seam { stroke: var(--color-new-seam); stroke-width: 3; }
+
+.boot.fault-upper .fault-upper-mark, .boot.fault-mid .fault-mid-mark { opacity: 1; }
+.boot.fault-mid .fault-mid-mark { stroke-width: 7; }
+
+.repairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.repairs legend, .faults legend { padding: 0; font-weight: 600; }
+.repairs legend { position: absolute; top: 0; right: 0; width: 50%; white-space: nowrap; }
+.refused .key { display: none; }
+.repair {
+  position: relative; display: block; cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--color-edge); border-radius: var(--radius-control);
+  background: var(--color-surface);
+  transition: background-color var(--time-quick), border-color var(--time-quick);
+}
+.repair:hover { border-color: var(--color-ink); }
+.repair input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.repair:has(:checked) { background: var(--color-new); border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.repair:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.repair::after {
+  content: ""; position: absolute; top: 10px; right: 10px; width: 16px; height: 16px;
+  border: 1.5px solid var(--color-edge); border-radius: 50%; background: var(--color-surface); pointer-events: none;
+}
+.repair.extra::after { border-radius: 2px; }
+.repair:has(:checked)::after { border-color: var(--color-ink); background: var(--color-ink); box-shadow: inset 0 0 0 3px var(--color-new); }
+.refused .repair:has(:checked) { background: var(--color-surface); }
+.refused .repair:has(:checked)::after { box-shadow: inset 0 0 0 3px var(--color-surface); }
+.repair .what { display: block; font-size: var(--text-small); line-height: 1.25; }
+.repair .cost { display: block; font-family: var(--font-display); font-size: var(--text-figure); line-height: 1.25; }
+.rand-note { margin-top: var(--space-2); font-size: var(--text-small); color: var(--color-ink-quiet); }
+
+.faults { margin-top: var(--space-4); }
+.faults label {
+  display: grid; grid-template-columns: 22px 1fr; gap: var(--space-3); align-items: center;
+  min-height: 44px; padding-block: var(--space-2); cursor: pointer;
+  border-bottom: 1px solid var(--color-line); line-height: 1.3;
+}
+.faults legend { margin-bottom: var(--space-1); }
+.faults input { width: 22px; height: 22px; margin: 0; accent-color: var(--color-action); }
+
+.answer { padding-top: var(--space-4); }
+.answer h2 { line-height: 1.2; }
+.answer p { margin-top: var(--space-2); max-width: 36em; text-wrap: balance; }
+.answer .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-4); }
+
+/* The action, pinned on a phone */
+.pinned {
+  position: fixed; inset: auto 0 0; z-index: 2;
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--gutter) max(var(--space-3), env(safe-area-inset-bottom));
+  background: var(--color-ground); border-top: 1px solid var(--color-line);
+  transition: transform var(--time-move) var(--ease-arrive), visibility var(--time-move);
+}
+.pinned .button { flex: 1; }
+.pinned output { font-family: var(--font-display); font-size: var(--text-figure); line-height: 1.1; }
+.pinned output.words { font: 600 var(--text-body)/1.25 var(--font-text); }
+.pinned.away { transform: translateY(100%); visibility: hidden; }
+
+section { scroll-margin-top: var(--space-4); }
+
+/* How it goes: laced between us and you */
+.goes { padding-block: var(--space-6); }
+.lacing { margin-top: var(--space-5); }
+.lacing li { position: relative; padding: 0 0 var(--space-5) 88px; min-height: 92px; }
+.lacing svg { position: absolute; left: 12px; top: 12px; width: 44px; height: 100%; overflow: visible; }
+.lacing line { stroke: var(--color-yours); stroke-width: 5; stroke-linecap: round; }
+.lacing li::before {
+  content: ""; position: absolute; top: 2px; z-index: 1; width: 20px; height: 20px;
+  border: 5px solid var(--color-ink); border-radius: 50%; background: var(--color-ground);
+}
+.lacing .us::before { left: 2px; }
+.lacing .you::before { left: 46px; }
+.lacing .us .rise, .lacing .you .fall, .lacing li:last-child svg { display: none; }
+.lacing h3 { font: 600 var(--text-figure)/1.25 var(--font-text); }
+.lacing p { max-width: 26em; }
+.lacing p + p { margin-top: var(--space-2); }
+
+/* Who has them */
+.hands { padding-block: var(--space-6); display: grid; gap: var(--space-5); }
+.hands .who p { font-size: var(--text-large); line-height: 1.3; margin-top: var(--space-4); max-width: 24em; text-wrap: balance; }
+.facts > div { padding-block: var(--space-4); border-top: 1px solid var(--color-line); }
+.facts dt { font-weight: 600; }
+.facts dd { max-width: 34em; }
+
+/* Soles in stock */
+.soles { padding-block: var(--space-6) var(--space-7); }
+.soles ul { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.soles li { position: relative; display: grid; place-items: center; }
+.soles svg { display: block; width: 100%; height: auto; }
+.soles li:nth-child(even) svg { transform: scaleY(-1); }
+.soles path { fill: var(--color-new); }
+.soles .groove { fill: none; stroke: var(--color-new-seam); stroke-width: 3; }
+.soles span { position: absolute; font-family: var(--font-display); font-size: var(--text-body); }
+
+/* Order */
+.order { background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-on-deep); }
+.order .wrap { display: grid; gap: var(--space-5); padding-block: var(--space-6) var(--space-7); }
+.order .intro p { margin-top: var(--space-3); color: var(--color-on-deep-quiet); max-width: 30em; }
+.slip {
+  background: var(--color-surface); color: var(--color-ink);
+  padding: var(--space-5); border-radius: var(--radius-control);
+  --color-focus: var(--color-ink);
+}
+.slip form { display: grid; gap: var(--space-5); }
+.field label { display: block; font-weight: 600; }
+.field .hint { font-size: var(--text-small); color: var(--color-ink-quiet); }
+.field input, .field textarea {
+  display: block; width: 100%; min-height: 48px; margin-top: var(--space-1);
+  padding: var(--space-3); border: 1.5px solid var(--color-edge); border-radius: var(--radius-control);
+  background: var(--color-surface); line-height: 1.35;
+}
+.field textarea { resize: vertical; min-height: 104px; }
+.field [aria-invalid=true] { border-color: var(--color-danger); box-shadow: inset 0 0 0 1px var(--color-danger); }
+.field .error { margin-top: var(--space-1); color: var(--color-danger); font-weight: 600; }
+.missing { color: var(--color-danger); font-weight: 600; }
+.slip .button { width: 100%; }
+
+.sent:focus { outline: none; } /* focus is sent here for screen readers, it is not a control */
+.sent h3 { font: 400 var(--text-large)/1.2 var(--font-display); }
+.sent .to { margin-top: var(--space-4); padding-block: var(--space-4); border-block: 1px solid var(--color-line); font-size: var(--text-large); line-height: 1.3; white-space: pre-line; overflow-wrap: anywhere; }
+.sent ol { margin-top: var(--space-4); display: grid; gap: var(--space-3); }
+.sent li { overflow-wrap: anywhere; }
+.sent .text-button { margin-top: var(--space-3); }
+
+.foot { padding-block: var(--space-5); font-size: var(--text-small); color: var(--color-on-deep-quiet); background: var(--color-deep); }
+
+@media (max-width: 899px) {
+  .answer .order-link { display: none; }
+  .answer .actions:not(:has(#answer-anyway:not([hidden]))) { display: none; }
+  .answer #answer-reset { display: none; }
+  .foot { padding-bottom: var(--space-6); }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .figure, .repairs, .rand-note { max-width: 600px; }
+  .soles ul { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 900px) {
+  .pinned { display: none; }
+  .check {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "lead lead" "offer offer" "boot faults" "boot answer";
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--space-7); row-gap: 0;
+  }
+  h1 { grid-area: lead; }
+  .offer { grid-area: offer; margin-block: var(--space-2) var(--space-5); font-size: var(--text-figure); }
+  .stage { grid-area: boot; }
+  .faults { grid-area: faults; margin-top: 0; }
+  .faults label { min-height: 52px; }
+  .answer { grid-area: answer; align-self: end; }
+  .answer h2 { font-size: var(--text-answer); line-height: 1.1; }
+  .repairs { gap: var(--space-3); }
+  .key { top: 36px; }
+  .key, .repairs legend { width: 46%; }
+
+  .goes { padding-block: var(--space-7); }
+  .check, .soles { padding-bottom: var(--space-7); }
+  .lacing {
+    display: grid; grid-template-columns: repeat(4, 1fr) 1.25fr;
+    margin-top: var(--space-6);
+  }
+  .lacing li { display: grid; grid-template-rows: 48px 108px auto; padding: 0; min-height: 0; }
+  .lacing svg { left: 10px; top: 58px; width: 100%; height: 88px; }
+  .lacing li .body { padding-right: var(--space-5); }
+  .lacing .us .body { grid-row: 3; padding-top: var(--space-4); }
+  .lacing .you .body { grid-row: 1; align-self: end; padding-bottom: var(--space-4); }
+  .lacing .us::before { left: 0; top: 136px; }
+  .lacing .you::before { left: 0; top: 48px; }
+  .lacing .us .rise, .lacing .you .fall { display: inline; }
+  .lacing .us .fall, .lacing .you .rise { display: none; }
+
+  .hands { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-7); padding-block: var(--space-7); }
+  .soles ul { grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+  .soles .wrap { max-width: 1440px; }
+
+  .order .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-7); padding-block: var(--space-7); }
+  .slip { padding: var(--space-6); }
+  .slip form { grid-template-columns: 1fr 1fr; }
+  .slip .full { grid-column: 1 / -1; }
+  .slip .button { width: auto; justify-self: start; }
+}
+
+@media (min-width: 1200px) {
+  .repairs legend, .faults legend { font-size: var(--text-figure); line-height: 1.25; }
+  .faults label { min-height: 56px; }
+}
+
+/* Also a 640 px window at 200% zoom */
+@media (max-width: 359px) {
+  .repairs legend { font-size: var(--text-small); }
+  .repair { padding-inline: var(--space-2); }
+  .repair::after { display: none; }
+  .repair .cost { font-size: var(--text-body); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 1ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap masthead">
+  <p class="name">Lasting</p>
+  <p>Boot repair by post</p>
+</header>
+
+<main>
+  <section class="wrap check" aria-labelledby="lead">
+    <h1 id="lead">Keep the boots, change the soles.</h1>
+    <p class="offer">Hiking and work boots, resoled by post.</p>
+
+    <div class="stage">
+      <div class="figure">
+        <svg class="boot" id="boot" viewBox="0 -36 720 640" aria-hidden="true" focusable="false">
+          <defs><clipPath id="upper-shape"><path d="M262 44C276 24 300 10 322 14C334 18 330 34 324 50C312 90 306 140 318 183C344 226 404 254 474 272L474 440H76V78Z"/></clipPath></defs>
+          <g class="p-heel" id="part-heel">
+            <path class="leader" d="M116 520V602"/>
+            <path class="layer" d="M60 476H226L214 526H64C58 510 57 492 60 476Z"/>
+            <path class="new-seam" d="M62 502H219"/>
+          </g>
+          <g class="p-sole" id="part-sole">
+            <path class="leader" d="M360 512V612"/>
+            <path class="cleat" stroke-width="22" stroke-dasharray="30 8" d="M262 499C318 510 366 515 440 515C540 515 628 508 682 488"/>
+            <path class="layer" d="M60 454H200C280 454 330 482 440 482C540 482 634 474 690 450C697 460 696 472 688 480C634 498 540 505 440 505C330 505 280 477 200 477H60C56 469 56 462 60 454Z"/>
+          </g>
+          <g class="p-mid" id="part-mid">
+            <path class="layer" d="M62 430H200C280 430 330 458 440 458C540 458 632 450 687 427C694 436 695 446 690 453C634 476 540 483 440 483C330 483 280 455 200 455H61C57 446 58 438 62 430Z"/>
+            <path class="fault fault-mid-mark" d="M112 424L124 440L112 462M196 424L186 442L200 462M300 436L312 454L298 484M396 450L386 466L400 490M500 450L512 466L498 490M600 436L592 454L606 480"/>
+          </g>
+          <g class="p-upper">
+            <path class="yours" d="M262 44C276 24 300 10 322 14C334 18 330 34 324 50C312 90 306 140 318 183L280 170Z"/>
+            <path class="yours" d="M76 78C74 58 92 50 112 54C160 64 214 56 262 40C280 34 292 42 292 58C292 104 296 146 316 180C344 226 404 254 474 272C566 294 660 316 684 388C689 404 689 418 686 428C632 450 540 459 440 459C330 459 280 431 200 431H64C54 396 62 352 74 314C88 268 80 160 76 78Z"/>
+            <path class="seam" d="M80 112C140 124 220 116 292 92"/>
+            <path class="seam stitch" d="M80 124C140 136 220 128 293 104"/>
+            <path class="seam" d="M69 330C120 318 168 336 184 372C192 392 194 412 194 430"/>
+            <path class="seam stitch" d="M80 342C122 332 158 348 172 378C179 394 182 412 182 428"/>
+            <path class="seam" d="M250 122C250 190 272 238 326 272C376 302 420 312 452 330"/>
+            <path class="seam" d="M452 330C420 352 330 366 194 392"/>
+            <path class="seam" d="M452 330C480 316 494 296 498 279"/>
+            <path class="seam" d="M548 292C528 330 530 400 548 455"/>
+            <path class="seam stitch" d="M536 290C516 330 518 400 536 456"/>
+            <path class="seam lace" clip-path="url(#upper-shape)" d="M262 147L340 122M266 181L350 154M280 213L380 178M302 241L410 200M332 265L440 224M366 287L480 244"/>
+            <g>
+              <circle class="hole" cx="262" cy="147" r="6"/><circle class="hole" cx="266" cy="181" r="6"/>
+              <circle class="hole" cx="280" cy="213" r="6"/><circle class="hole" cx="302" cy="241" r="6"/>
+              <circle class="hole" cx="332" cy="265" r="6"/><circle class="hole" cx="366" cy="287" r="6"/>
+            </g>
+            <path class="fault fault-upper-mark" d="M500 262L486 300L508 326L488 360L506 388L494 416"/>
+          </g>
+          <g class="p-rand" id="part-rand">
+            <path class="leader" d="M680 410H708V612"/>
+            <path class="layer" d="M60 396H200C280 396 330 424 440 424C520 424 570 414 604 384C622 366 642 344 658 338C680 354 694 396 688 430C632 452 540 461 440 461C330 461 280 433 200 433H62C57 420 57 408 60 396Z"/>
+            <path class="new-seam" d="M60 408H200C280 408 330 436 440 436C530 436 584 426 618 396C634 380 648 364 664 358"/>
+          </g>
+        </svg>
+        <p class="key"><b>Green</b> stays yours.<br><b>Amber</b> we fit new.</p>
+      </div>
+
+      <fieldset class="repairs" id="repairs">
+        <legend>What has worn out?</legend>
+        <label class="repair"><input type="radio" name="repair" value="heel"><span class="what">Heel only</span><span class="cost">£38</span></label>
+        <label class="repair"><input type="radio" name="repair" value="sole"><span class="what">Full resole</span><span class="cost">£84</span></label>
+        <label class="repair extra"><input type="checkbox" name="rand" value="rand"><span class="what">Rand too</span><span class="cost">+£29</span></label>
+      </fieldset>
+      <p class="rand-note">The rand is the rubber strip above the sole.<br>Return postage is included.</p>
+    </div>
+
+    <fieldset class="faults" id="faults">
+      <legend>Is anything else wrong with them?</legend>
+      <label><input type="radio" name="fault" value="none"><span>Nothing else</span></label>
+      <label><input type="radio" name="fault" value="upper"><span>Upper split through at the flex point</span></label>
+      <label><input type="radio" name="fault" value="mid"><span>Midsole crumbles</span></label>
+      <label><input type="radio" name="fault" value="moulded"><span>Sole is one moulded piece</span></label>
+      <label><input type="radio" name="fault" value="unsure"><span>I can’t tell</span></label>
+    </fieldset>
+
+    <div class="answer">
+      <div aria-live="polite">
+        <h2 id="answer-title"></h2>
+        <p id="answer-text"></p>
+      </div>
+      <div class="actions">
+        <a class="button order-link" id="answer-order" href="#order">Order a prepaid box</a>
+        <button class="button" id="answer-reset" type="button" hidden>Check another pair</button>
+        <a class="text-button" id="answer-anyway" href="#order" hidden>Order a box and let us look</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap goes" aria-labelledby="goes-title">
+    <h2 id="goes-title">Nothing is repaired until you say yes</h2>
+    <ol class="lacing">
+      <li class="us"><svg aria-hidden="true"><line class="fall" x1="0" y1="0" x2="100%" y2="100%"/><line class="rise" x1="0" y1="100%" x2="100%" y2="0"/></svg>
+        <div class="body"><h3>We post you a box</h3><p>It is prepaid.</p></div></li>
+      <li class="you"><svg aria-hidden="true"><line class="fall" x1="0" y1="0" x2="100%" y2="100%"/><line class="rise" x1="0" y1="100%" x2="100%" y2="0"/></svg>
+        <div class="body"><h3>You send the boots</h3></div></li>
+      <li class="us"><svg aria-hidden="true"><line class="fall" x1="0" y1="0" x2="100%" y2="100%"/><line class="rise" x1="0" y1="100%" x2="100%" y2="0"/></svg>
+        <div class="body"><h3>We photograph them</h3><p>Then we tell you what they need and what it costs.</p></div></li>
+      <li class="you"><svg aria-hidden="true"><line class="fall" x1="0" y1="0" x2="100%" y2="100%"/><line class="rise" x1="0" y1="100%" x2="100%" y2="0"/></svg>
+        <div class="body"><h3>You say yes or no</h3></div></li>
+      <li class="us"><svg aria-hidden="true"></svg>
+        <div class="body"><h3>We send them back</h3><p>Yes: repaired, 15 working days from arrival, return postage included.</p><p>No: as they came, free.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap hands" aria-labelledby="hands-title">
+    <div class="who">
+      <h2 id="hands-title">Who will have your boots</h2>
+      <p>Ines, Rob, Maddy and Col work at Unit 6, Tannery Yard, Kendal. Rob has done this since 1994.</p>
+      <p>If the sole comes away within 12 months, we redo it free.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>The hand work</dt><dd>About two hours for a cemented resole, about four for a stitched one.</dd></div>
+      <div><dt>How often you can do it</dt><dd>Boots are usually good for two or three resoles.</dd></div>
+    </dl>
+  </section>
+
+  <section class="soles" aria-labelledby="soles-title">
+    <div class="wrap">
+      <h2 id="soles-title">Soles in stock</h2>
+      <ul id="sole-list">
+        <li><span>Vibram Montagna</span></li>
+        <li><span>Vibram Tsavo</span></li>
+        <li><span>Dainite studded</span></li>
+        <li><span>Commando</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="order-title">Where should we post the box?</h2>
+        <p id="order-note"></p>
+      </div>
+      <div class="slip">
+        <form id="form" novalidate>
+          <p class="missing full" id="missing" role="alert" hidden></p>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <p class="error" id="name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="error" id="email-error" hidden></p>
+          </div>
+          <div class="field full">
+            <label for="address">Address, with postcode</label>
+            <textarea id="address" name="address" rows="3" autocomplete="street-address" required></textarea>
+            <p class="error" id="address-error" hidden></p>
+          </div>
+          <div class="field full">
+            <label for="make">Boot make</label>
+            <input id="make" name="make" autocomplete="off" required>
+            <p class="error" id="make-error" hidden></p>
+          </div>
+          <button class="button full" type="submit">Post me a box</button>
+        </form>
+        <div class="sent" id="sent" tabindex="-1" hidden>
+          <h3>Your box will go to</h3>
+          <p class="to" id="sent-to"></p>
+          <ol>
+            <li id="sent-one"></li>
+            <li id="sent-two"></li>
+          </ol>
+          <button class="text-button" id="change" type="button">Change these details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">Lasting, Unit 6, Tannery Yard, Kendal</div></footer>
+
+<div class="pinned" id="pinned">
+  <output id="pinned-price" hidden></output>
+  <a class="button" id="pinned-order" href="#order">Order a prepaid box</a>
+  <button class="button" id="pinned-reset" type="button" hidden>Check another pair</button>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const PRICE = { sole: 84, heel: 38, rand: 29 };
+const NAMES = { sole: "full resole", heel: "new heel" };
+const NO = {
+  upper: "Once an upper has split through at the flex point, the boot can’t be resoled.",
+  mid: "A boot whose midsole crumbles can’t be resoled.",
+  moulded: "We resole stitched or cemented boots. A moulded one-piece sole can’t be replaced.",
+};
+
+document.querySelectorAll("#sole-list li").forEach((item) => {
+  item.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 600 210" aria-hidden="true">
+    <path d="M14 105C14 52 58 38 110 40C172 43 222 62 282 57C350 51 400 16 474 16C552 16 588 62 588 112C588 166 544 196 474 194C402 192 350 162 282 158C222 154 172 170 110 172C58 173 14 158 14 105Z"/>
+    <path class="groove" d="M32 105C32 66 66 55 110 57C172 60 222 79 282 74C350 68 402 33 474 33C540 33 571 70 571 112C571 156 536 179 474 177C402 175 350 145 282 141C222 137 172 153 110 155C66 156 32 146 32 105Z"/></svg>`);
+});
+
+const chosen = (name) => document.querySelector(`input[name=${name}]:checked`)?.value;
+
+function estimate() {
+  const repair = chosen("repair");
+  const rand = Boolean(chosen("rand"));
+  if (!repair) return { repair, rand };
+  return { repair, rand, total: PRICE[repair] + (rand ? PRICE.rand : 0), words: NAMES[repair] + (rand ? " and rand repair" : "") };
+}
+
+function update() {
+  const { repair, rand, total, words } = estimate();
+  const fault = chosen("fault");
+  const no = NO[fault];
+
+  let title, text;
+  if (no) {
+    title = "We can’t resole these";
+    text = no;
+  } else if (!repair) {
+    title = "Can yours be saved?";
+    text = rand
+      ? "Rand repair is extra to a resole or a heel. Choose one of those too."
+      : fault
+        ? "Now choose what has worn out, and you will have a price."
+        : "Choose what has worn out, then answer the question above.";
+  } else if (!fault) {
+    title = `£${total}, if they can be saved`;
+    text = `That is a ${words}, return postage included. Answer the question above to find out.`;
+  } else if (fault === "unsure") {
+    title = `£${total}, if they can be saved`;
+    text = "Send them and we will tell you from the photographs. If you say no, we send them back free.";
+  } else {
+    title = `Yes, for £${total}`;
+    text = `That is a ${words} for stitched or cemented boots, return postage included. Allow 15 working days from arrival. We confirm the cost once we have seen them.`;
+  }
+  $("answer-title").textContent = title;
+  $("answer-text").textContent = text;
+
+  $("answer-order").hidden = $("pinned-order").hidden = Boolean(no);
+  $("answer-reset").hidden = $("pinned-reset").hidden = !no;
+  $("answer-anyway").hidden = !no;
+  $("pinned-price").hidden = !total && !no;
+  $("pinned-price").classList.toggle("words", Boolean(no));
+  $("pinned-price").textContent = no ? "Can’t be resoled" : total ? `£${total}` : "";
+  document.querySelector(".check").classList.toggle("refused", Boolean(no));
+
+  const open = !repair && !rand;
+  const isNew = {
+    heel: !no && (open || repair === "heel" || repair === "sole"),
+    sole: !no && (open || repair === "sole"),
+    rand: !no && (open || rand),
+  };
+  for (const part in isNew) $(`part-${part}`).classList.toggle("is-new", isNew[part]);
+  $("boot").classList.toggle("whole", Boolean(repair) && !no);
+  $("boot").classList.toggle("fault-upper", fault === "upper");
+  $("boot").classList.toggle("fault-mid", fault === "mid");
+
+  $("order-note").textContent = no
+    ? "From what you told us, these can’t be resoled. If you are not certain, send them and we will look. If you say no, we send them back free."
+    : total
+      ? `You chose a ${words}, £${total}. We confirm that once we have seen the boots, and you say yes or no.`
+      : "Send the boots in it. We tell you what they need and what it costs, and you say yes or no.";
+}
+
+function reset() {
+  document.querySelectorAll("#repairs input, #faults input").forEach((input) => { input.checked = false; });
+  update();
+  $("lead").scrollIntoView();
+  document.querySelector("#repairs input").focus({ preventScroll: true });
+}
+
+$("repairs").addEventListener("change", update);
+$("faults").addEventListener("change", update);
+$("answer-reset").addEventListener("click", reset);
+$("pinned-reset").addEventListener("click", reset);
+
+/* Order form */
+const form = $("form");
+const FIELDS = {
+  name: "Add the name for the label.",
+  email: "Add an email, so we can tell you what the boots need.",
+  address: "Add the address the box should go to.",
+  make: "Add the make. If you don’t know it, write “not sure”.",
+};
+const problem = (id) => {
+  const value = $(id).value.trim();
+  if (!value) return FIELDS[id];
+  if (id === "email" && !/^\S+@\S+\.\S+$/.test(value)) return "Check the email. It should look like name@example.com.";
+  return "";
+};
+function mark(id) {
+  const message = problem(id);
+  const note = $(`${id}-error`);
+  note.textContent = message;
+  note.hidden = !message;
+  if (message) {
+    $(id).setAttribute("aria-invalid", "true");
+    $(id).setAttribute("aria-describedby", note.id);
+  } else {
+    $(id).removeAttribute("aria-invalid");
+    $(id).removeAttribute("aria-describedby");
+  }
+  return message;
+}
+function summarise(bad) {
+  $("missing").hidden = !bad.length;
+  $("missing").textContent = bad.length === 1
+    ? "One thing to fix before we can post the box."
+    : `${["", "", "Two", "Three", "Four"][bad.length]} things to fix before we can post the box.`;
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const bad = Object.keys(FIELDS).filter(mark);
+  summarise(bad);
+  if (bad.length) {
+    $(bad[0]).focus({ preventScroll: true });
+    const top = bad[0] === "name" || bad[0] === "email" ? $("order") : $(bad[0]).closest(".field");
+    top.scrollIntoView({ block: "start" });
+    return;
+  }
+  showSent();
+});
+form.addEventListener("input", (event) => {
+  if (event.target.getAttribute("aria-invalid")) {
+    mark(event.target.id);
+    summarise(Object.keys(FIELDS).filter((id) => $(id).getAttribute("aria-invalid")));
+  }
+});
+
+function showSent() {
+  const value = (id) => $(id).value.trim();
+  $("sent-to").textContent = `${value("name")}\n${value("address")}`;
+  const known = !/^not sure$/i.test(value("make"));
+  $("sent-one").textContent = `When it arrives, put your ${known ? `${value("make")} ` : ""}boots in and send it. It is prepaid.`;
+  $("sent-two").textContent = `Once we have photographed them, we write to ${value("email")} with what they need and what it costs.`;
+  form.hidden = true;
+  $("sent").hidden = false;
+  $("order-title").textContent = "Your box is ordered";
+  $("order-note").textContent = "Nothing is repaired until you say yes.";
+  $("sent").focus({ preventScroll: true });
+  $("order").scrollIntoView({ block: "start" });
+}
+$("change").addEventListener("click", () => {
+  form.hidden = false;
+  $("sent").hidden = true;
+  $("order-title").textContent = "Where should we post the box?";
+  update();
+  $("name").focus();
+});
+
+new IntersectionObserver(([entry]) => $("pinned").classList.toggle("away", entry.isIntersecting), { rootMargin: "0px 0px -72px" }).observe($("order"));
+
+/* States for review: ?state=yes | no | missing | ordered */
+const state = new URLSearchParams(location.search).get("state");
+const pick = (name, value) => { document.querySelector(`input[name=${name}][value=${value}]`).checked = true; };
+const fill = (values) => { for (const id in values) $(id).value = values[id]; };
+if (state === "yes" || state === "ordered") { pick("repair", "sole"); pick("rand", "rand"); pick("fault", "none"); }
+if (state === "no") { pick("repair", "sole"); pick("fault", "upper"); }
+update();
+if (state === "yes" || state === "no") document.querySelector(".faults").scrollIntoView({ block: "center", behavior: "instant" });
+if (state === "missing" || state === "ordered") {
+  document.documentElement.style.scrollBehavior = "auto";
+  fill({ name: "Sample Name", address: "14 Sample Street\nSampletown\nAB1 2CD", make: "Sample make" });
+  if (state === "ordered") fill({ email: "name@example.com" });
+  form.requestSubmit();
+}
+</script>
+</body>
+</html>

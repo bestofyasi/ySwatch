@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lasting: boots resoled by post</title>
+<meta name="description" content="Lasting is a four-person workshop in Kendal that resoles hiking and work boots by post. Full resole £84, return postage included.">
+<meta name="theme-color" content="#c6d9e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500..800&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#c6d9e5;
+  --sky-light:#e4edf3;
+  --ink:#1b2329;
+  --ink-soft:#43515b;
+  --white:#fff;
+  --leather:#8c4527;
+  --leather-dark:#5a2814;
+  --card:#d3a878;
+  --card-dark:#bd8f5d;
+  --lace:#c5341a;
+  --lace-dark:#a22711;
+  --display:"Besley",Georgia,serif;
+  --body:"Schibsted Grotesk",system-ui,sans-serif;
+  --pad:clamp(16px,4.6vw,72px);
+  --head:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.55 var(--body);color:var(--ink);background:var(--white)}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+ol,ul{list-style:none}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.022em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(2.55rem,5.1vw,4.6rem)}
+h2{font-size:clamp(1.95rem,3.3vw,3rem)}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:20}
+.skip:focus{top:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:4px;background:var(--lace);color:#fff;font:600 1.0625rem/1.2 var(--body);text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--lace-dark)}
+.btn[aria-disabled=true]{background:var(--ink-soft);cursor:progress}
+.link{background:none;border:0;padding:8px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;cursor:pointer}
+.link:hover{text-decoration-thickness:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:var(--sky)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:var(--head)}
+.mark{font:800 1.6rem/1 var(--display);letter-spacing:-.035em;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:28px}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{text-decoration:underline}
+.top .btn{min-height:44px;padding:8px 18px;font-size:1rem}
+
+/* check */
+.check{background:var(--sky)}
+.check .wrap{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:56px}
+.intro{padding-top:28px}
+.intro p{margin-top:26px;max-width:31em;font-size:1.125rem}
+.bootbox{position:sticky;top:var(--head);z-index:5;background:var(--sky);margin-inline:calc(var(--pad)*-1);padding:8px var(--pad) 10px}
+.boot{display:block;width:100%;height:auto;max-height:252px;margin:0 auto;overflow:visible}
+.questions{padding-top:14px;scroll-margin-top:272px}
+.q + .q{margin-top:34px}
+.q legend{font:700 1.375rem/1.2 var(--display);letter-spacing:-.012em;margin-bottom:12px}
+.opt{position:relative;display:grid;grid-template-columns:24px 1fr auto;gap:0 12px;align-items:center;min-height:52px;padding:10px 16px 10px 14px;background:var(--sky-light);cursor:pointer;scroll-margin-top:340px;transition:background .15s}
+.opt + .opt{margin-top:2px}
+.opt:first-of-type{border-radius:5px 5px 0 0}
+.opt.last{border-radius:0 0 5px 5px}
+.opt.solo{border-radius:5px;margin-top:10px}
+.opt:hover{background:#f3f8fb}
+.opt:has(:checked){background:var(--white);box-shadow:inset 0 0 0 2px var(--ink);z-index:1}
+.opt:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px;z-index:2}
+.opt input{appearance:none;width:22px;height:22px;margin:0;border:2px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-content:center;outline:0;cursor:pointer}
+.opt input[type=checkbox]{border-radius:3px}
+.opt input:checked{background:var(--ink)}
+.opt input[type=radio]:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt input[type=checkbox]:checked::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}
+.opt b{font-weight:600}
+.opt small{display:block;font-size:.9375rem;line-height:1.4;color:var(--ink-soft)}
+.opt .amt{font-weight:600;font-variant-numeric:tabular-nums}
+
+.verdict{margin-top:34px;border-radius:5px;padding:24px;border:2px solid var(--ink)}
+.verdict h2{font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1.15}
+.verdict p{margin-top:8px}
+.verdict .sum{font:700 clamp(3.2rem,5vw,4.4rem)/1 var(--display);letter-spacing:-.04em;margin-top:16px;font-variant-numeric:lining-nums}
+.verdict .btn{margin-top:20px}
+.verdict.yes{background:var(--ink);color:#fff}
+.verdict.yes :focus-visible{outline-color:#fff}
+.verdict.no{background:var(--white)}
+
+/* boot drawing */
+.boot text{font:600 29px var(--body);fill:var(--ink)}
+.boot .lead{stroke:var(--ink);stroke-width:2;fill:none}
+.boot .hit{cursor:pointer}
+.boot .new,.boot .old,.boot .fault{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.boot .new{opacity:0;transform:translateY(46px)}
+.boot .rand-new{transform:none}
+.boot .fault{opacity:0}
+.boot[data-job=full] .sole-old,.boot[data-job=full] .heel-old,.boot[data-job=heel] .heel-old{opacity:0;transform:translateY(46px)}
+.boot[data-job=full] .sole-new,.boot[data-job=full] .heel-new,.boot[data-job=heel] .heel-new{opacity:1;transform:none}
+.boot[data-rand=yes] .rand-new{opacity:1}
+.boot[data-fault=split] .f-split,.boot[data-fault=crumble] .f-crumble,.boot[data-fault=moulded] .f-moulded{opacity:1}
+.boot[data-fault=moulded] .parts{opacity:0}
+.boot .parts{transition:opacity .3s}
+
+/* lacing */
+.how{padding-block:72px 76px}
+.how h2{max-width:15em}
+.how .lede{margin-top:22px;max-width:34em}
+.lacing{margin-top:40px;position:relative}
+.lacing b{font-weight:700}
+.lacing li{position:relative;padding-left:86px;padding-bottom:34px;min-height:92px}
+.lacing li.end-no{padding-bottom:0;min-height:0}
+.lacing li::before{content:"";position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;border:8px solid var(--ink);background:#fff}
+.lacing li.you::before,.lacing li.end-no::before{left:40px}
+.lacing .seg{position:absolute;left:0;top:14px;width:68px;height:100%;overflow:visible;z-index:1}
+.lacing .seg line,.band line{stroke:var(--lace);stroke-width:8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lacing .band{display:none}
+
+/* prices */
+.cost{background:var(--leather-dark);color:#fff}
+.cost .wrap{padding-block:72px;display:grid;gap:56px}
+.cost :focus-visible{outline-color:#fff}
+.prices{margin-top:26px}
+.prices div{display:grid;grid-template-columns:1fr auto;gap:0 20px;align-items:baseline;padding:16px 0;border-top:1px solid #ffffff4d}
+.prices div:last-child{border-bottom:1px solid #ffffff4d}
+.prices dt{font-weight:600;font-size:1.1875rem}
+.prices dt small{display:block;font-weight:400;font-size:1rem;color:#f0dcd0}
+.prices dd{font:700 clamp(2.2rem,3.6vw,3.2rem)/1 var(--display);letter-spacing:-.035em}
+.cost .post{margin-top:16px}
+.worth p{margin-top:16px;max-width:34em;font-size:1.125rem}
+.worth h2 + p{margin-top:26px}
+.worth h3{font:600 1.1875rem/1.3 var(--body);margin-top:34px}
+.stock{margin-top:8px;columns:2;column-gap:28px;max-width:34em}
+.stock li{padding:4px 0;break-inside:avoid}
+
+/* order: the section is the box, the form is its label */
+.order{background:var(--card);position:relative;overflow:hidden}
+.order::before{content:"";position:absolute;inset:0 auto 0 calc(var(--pad) + 30px);width:92px;background:var(--card-dark);opacity:.55}
+.order .wrap{position:relative;padding-block:64px 72px;display:grid;gap:44px}
+.label{background:#fff;border-radius:5px;padding:26px 20px 28px}
+.label h2{font-size:clamp(1.8rem,2.7vw,2.4rem)}
+.label .choice{margin-top:16px;color:var(--ink-soft)}
+.label .choice a{color:var(--ink)}
+.f{margin-top:20px}
+.f label{display:block;font-weight:600}
+.f .hint{font-size:.9375rem;color:var(--ink-soft)}
+.f input,.f textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;min-height:50px;font:inherit;color:inherit;background:#fff;border:1.5px solid #6c7a84;border-radius:4px}
+.f textarea{resize:vertical;min-height:104px}
+.f input:focus-visible,.f textarea:focus-visible{outline-offset:1px;border-color:var(--ink)}
+.f [aria-invalid=true]{border-color:var(--lace);border-width:2px;padding:11.5px 13.5px}
+.err{margin-top:6px;color:var(--lace-dark);font-weight:600;font-size:1rem}
+.formerr{margin-top:18px;padding:12px 14px;border:2px solid var(--lace);border-radius:4px;font-weight:600;color:var(--lace-dark)}
+.label .btn{margin-top:26px;width:100%}
+.label .nocard{margin-top:12px;font-size:1rem;color:var(--ink-soft)}
+.printed{margin-top:22px;padding:18px 0;border-block:2px solid var(--ink);font:600 1.375rem/1.35 var(--display);overflow-wrap:anywhere;white-space:pre-line}
+.done p{margin-top:16px}
+.done h2:focus{outline:0}
+.done .link{margin-top:12px}
+.people h2{max-width:11em}
+.people p{margin-top:24px;max-width:27em;font-size:1.125rem}
+.people address{font-style:normal;margin-top:24px;font:600 1.25rem/1.4 var(--display)}
+
+footer{background:var(--ink);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;padding-block:28px}
+footer .mark{margin:0}
+footer :focus-visible{outline-color:#fff}
+
+@media (max-width:719px){
+  .top nav{display:none}
+}
+@media (max-width:959px) and (max-height:640px){
+  .bootbox{position:static}
+}
+@media (min-width:720px){
+  .label{padding:36px 36px 38px}
+  .boot{max-height:340px}
+}
+@media (min-width:960px){
+  :root{--head:76px}
+  .check .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(40px,6vw,104px);padding-bottom:96px}
+  .intro{padding-top:44px}
+  .intro,.questions{grid-column:1}
+  .questions{padding-top:40px;scroll-margin-top:0}
+  .bootbox{grid-column:2;grid-row:1/3;align-self:start;top:var(--head);margin:0;padding:clamp(24px,9vh,110px) 0 0;z-index:1}
+  .boot{max-height:calc(100vh - 190px);min-height:380px}
+  .boot text{font-size:18px}
+  .boot .lead{stroke-width:1.5}
+  .opt{scroll-margin-top:100px}
+
+  .how{padding-block:112px 116px}
+  .lacing{margin-top:60px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto 168px auto}
+  .lacing li,.lacing li.end-no{padding:0 28px 0 0;min-height:0;font-size:1.125rem}
+  .lacing li::before,.lacing .seg{display:none}
+  .lacing .us,.lacing .end-yes{grid-row:1;align-self:end;padding-bottom:16px!important}
+  .lacing .you,.lacing .end-no{grid-row:3;padding-top:16px!important}
+  .lacing li:nth-of-type(1){grid-column:1}
+  .lacing li:nth-of-type(2){grid-column:2}
+  .lacing li:nth-of-type(3){grid-column:3}
+  .lacing li:nth-of-type(4){grid-column:4}
+  .lacing li:nth-of-type(5),.lacing li:nth-of-type(6){grid-column:5}
+  .lacing .band{display:block;grid-row:2;grid-column:1/-1;padding:0}
+  .band svg{position:absolute;left:17px;top:17px;width:100%;height:calc(100% - 34px);overflow:visible;z-index:1}
+  .band i{position:absolute;width:34px;height:34px;border-radius:50%;border:10px solid var(--ink);background:#fff;top:0}
+  .band i.b{top:auto;bottom:0}
+
+  .cost .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(56px,8vw,128px);padding-block:104px}
+  .order .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(48px,7vw,112px);padding-block:104px;align-items:start}
+  .order::before{inset:0 auto 0 calc(50% - 90px);width:128px}
+  .people{order:-1;position:sticky;top:120px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .label .btn{width:auto;min-width:240px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#main">Lasting</a>
+    <nav aria-label="Page">
+      <a href="#how">How it goes</a>
+      <a href="#cost">Prices</a>
+    </nav>
+    <a class="btn" href="#order">Order a box</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="check" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="intro">
+      <h1 id="h1">New soles for old boots, by post</h1>
+      <p>We’re a four-person workshop in Kendal, resoling hiking and work boots. Answer two questions to find out if yours can be saved, and what it costs.</p>
+    </div>
+
+    <div class="bootbox">
+      <svg class="boot" id="boot" viewBox="16 56 764 556" role="img" aria-label="Side view of a leather boot with a worn sole. The rand is the rubber strip above the sole. The midsole is the layer between the rand and the sole. The flex point is where the boot bends, behind the toes.">
+        <!-- upper -->
+        <path d="M338 168C322 132 326 88 346 70c28-4 58 14 70 52z" fill="#a9603a"/>
+        <path d="M50 474C38 404 74 362 148 350c62-10 106-34 142-76 30-38 48-86 56-148 60-18 172-20 236-4 8 66-10 126-4 190 6 52 28 88 26 162z" fill="#8c4527"/>
+        <!-- toe cap, heel counter, collar -->
+        <path d="M50 474C38 404 74 362 148 350c26 28 38 72 34 124z" fill="#a0552f"/>
+        <path d="M578 312c6 52 28 88 26 162H452c-4-74 34-140 126-162z" fill="#763719"/>
+        <path d="M346 126c60-18 172-20 236-4 2 20 2 38 0 56-70-14-166-12-246 6 4-18 8-38 10-58z" fill="#5a2814"/>
+        <!-- eyestay -->
+        <path d="M236 316c20-11 38-25 54-42 24-30 40-66 48-106l50-8c-8 56-28 106-58 146-20 24-42 42-68 56-14-10-22-26-26-46z" fill="#763719"/>
+        <!-- stitching -->
+        <g fill="none" stroke="#e8c69c" stroke-width="2.5" stroke-dasharray="7 5">
+          <path d="M158 356c24 28 34 66 31 110"/>
+          <path d="M572 321c-80 22-114 78-111 145"/>
+          <path d="M269 370c26-14 48-32 68-57 32-42 52-92 60-150"/>
+          <path d="M404 188c60-6 120-6 172 3"/>
+        </g>
+        <!-- creases at the flex point -->
+        <g fill="none" stroke="#5a2814" stroke-width="3.5" stroke-linecap="round">
+          <path d="M206 344c10 18 12 36 8 56"/><path d="M226 338c12 20 14 44 8 70"/><path d="M247 366c4 14 4 26 1 38"/>
+        </g>
+        <!-- pull loop -->
+        <path d="M574 126c-4-34 26-42 28-12 2 20-4 42-10 60" fill="none" stroke="#1b2329" stroke-width="10" stroke-linecap="round"/>
+        <!-- laces -->
+        <g fill="none" stroke="#1b2329" stroke-width="5">
+          <circle cx="282" cy="332" r="6"/><circle cx="314" cy="299" r="6"/><circle cx="339" cy="260" r="6"/><circle cx="357" cy="218" r="6"/><circle cx="369" cy="178" r="6"/>
+        </g>
+        <g fill="none" stroke="#c5341a" stroke-width="9" stroke-linecap="round">
+          <path d="M282 332c-12-6-24-14-34-26"/><path d="M314 299c-12-6-24-14-34-26"/><path d="M339 260c-12-4-22-12-32-22"/><path d="M357 218c-12-4-22-10-30-20"/><path d="M369 178c-12-2-22-8-31-15"/>
+          <path d="M334 168c-26-34-74-40-74-14 0 22 44 24 74 14z" stroke-width="7"/>
+          <path d="M336 170c-4 30-36 62-52 44-12-16 20-38 52-44z" stroke-width="7"/>
+          <path d="M334 168c-22 8-46 26-66 58" stroke-width="7"/>
+        </g>
+        <circle cx="336" cy="168" r="9" fill="#a22711"/>
+
+        <!-- split at the flex point -->
+        <g class="fault f-split">
+          <path d="M207 336c9 5 17 14 22 26l9 5-4 9c5 17 4 36-5 60-6-12-14-22-17-34l-8-6 4-9c-5-17-6-34-1-51z" fill="#1b2329"/>
+          <path d="M212 352c7 7 11 15 13 24l3 20c0 9-1 16-3 22-6-10-8-22-9-34-4-12-5-22-4-32z" fill="#9fb0bb"/>
+        </g>
+
+        <g class="parts">
+          <!-- midsole -->
+          <path d="M42 472h566c5 14 5 26 0 38H86c-30-4-48-18-44-38z" fill="#e2c79f"/>
+          <path d="M66 481h534" stroke="#8a6a42" stroke-width="3" stroke-dasharray="10 6" fill="none"/>
+
+          <!-- crumbling midsole -->
+          <g class="fault f-crumble">
+            <path d="M150 510l8-14 14 4 10-10 16 8 6 12zM268 510l10-20 18 6 8-10 20 10 14-4 8 18zM430 510l8-12 16-8 14 10 18-6 10 16zM560 510l6-16 16-4 8 12 18-4 0 12z" fill="#1b2329"/>
+            <g fill="#e2c79f" stroke="#8a6a42" stroke-width="2" transform="translate(0 -18)">
+              <path d="M168 562l12-6 8 10-12 8zM206 582l8-5 7 8-9 5zM296 560l14-4 6 12-14 6zM330 584l9-3 4 8-10 3zM462 572l12-6 7 11-12 6zM580 576l12-4 5 11-13 4z"/>
+            </g>
+          </g>
+
+          <!-- rand -->
+          <g class="hit" data-pick="rand">
+            <path d="M46 480c-10-34-6-66 14-88 32 24 70 38 120 42 140 10 286 8 422-8 6 18 8 36 6 54z" fill="#5d656a"/>
+            <g class="old" stroke="#c6d0d6" stroke-width="3" stroke-linecap="round" fill="none">
+              <path d="M66 424l16 10M62 442l26 8M98 440l12 14M300 452l24-4M318 462l30-6M520 446l22 8M534 440l16 6"/>
+            </g>
+            <path class="new rand-new" d="M46 480c-10-34-6-66 14-88 32 24 70 38 120 42 140 10 286 8 422-8 6 18 8 36 6 54z" fill="#1b2329"/>
+          </g>
+
+          <!-- forefoot sole -->
+          <g class="hit" data-pick="full">
+            <g class="old sole-old" fill="#6a665f">
+              <path d="M62 502c12 6 22 8 36 8h362v10c-20 0-40 2-62 8-10 6-22 6-34 5l-18-3-24 5-30-4-32 4-34-5-28 3-32-6-26 1c-22-4-36-12-48-26z"/>
+            </g>
+            <g class="new sole-new" fill="#1b2329">
+              <path d="M58 500c12 8 24 10 40 10h362v12h-52l-14 14H132c-34-2-60-14-74-36z"/>
+              <path d="M70 514l38 14-4 26c-12-2-20-7-27-13zM116 532h34l-4 24h-28zM160 532h34l-4 26h-26zM204 532h34l-4 26h-26zM248 532h34l-4 26h-26zM292 532h34l-4 26h-26zM336 532h34l-4 26h-26zM378 532h22l-8 24h-12z"/>
+            </g>
+          </g>
+          <!-- heel -->
+          <g class="hit" data-pick="heel">
+            <path class="old heel-old" d="M458 510h150c2 6 1 10-4 14-12 10-28 18-48 22-34 2-62 2-92-1z" fill="#6a665f"/>
+            <g class="new heel-new" fill="#1b2329">
+              <path d="M458 510h150c3 10 3 20 1 30H464z"/>
+              <path d="M464 536h30l-4 24h-24zM504 536h30l-4 24h-24zM544 536h28l-3 24h-23zM582 536h27l-3 24h-23z"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- moulded one-piece sole -->
+        <g class="fault f-moulded" pointer-events="none">
+          <path d="M46 470c-8-24-4-44 10-58 40 26 86 34 136 38 140 8 280 4 412-14 10 34 12 74 6 112-2 8-8 12-16 12H146c-54-6-92-40-100-90z" fill="#f3f5f4"/>
+          <path d="M66 486c60 26 120 28 200 28 120 0 240-4 338-16" fill="none" stroke="#aab6bd" stroke-width="4"/>
+          <path d="M150 540v18M190 541v18M230 541v18M270 541v18M310 541v18M350 541v18M390 541v18M430 541v18M470 541v18M510 541v18M550 541v18M590 541v16" stroke="#aab6bd" stroke-width="4"/>
+        </g>
+
+        <!-- names of the parts -->
+        <g aria-hidden="true">
+          <g><path class="lead" d="M118 296l100 76"/><circle cx="218" cy="372" r="4" fill="#1b2329"/><text x="24" y="286">Flex point</text></g>
+          <g class="parts">
+            <path class="lead" d="M590 450h42M596 494h36"/><circle cx="590" cy="450" r="4" fill="#fff"/><circle cx="596" cy="494" r="4" fill="#1b2329"/>
+            <text x="640" y="458" id="t-rand">Rand</text><text x="640" y="503">Midsole</text>
+            <text x="230" y="600" text-anchor="middle" id="t-sole">Sole</text><text x="540" y="600" text-anchor="middle" id="t-heel">Heel</text>
+          </g>
+          <text class="fault f-moulded" x="330" y="600" text-anchor="middle">One moulded piece</text>
+        </g>
+      </svg>
+    </div>
+
+    <form class="questions" id="check" onsubmit="return false">
+      <fieldset class="q">
+        <legend>What’s worn out?</legend>
+        <label class="opt"><input type="radio" name="job" value="full"><span><b>The whole sole</b></span><span class="amt">£84</span></label>
+        <label class="opt"><input type="radio" name="job" value="heel"><span><b>Just the heel</b></span><span class="amt">£38</span></label>
+        <label class="opt last"><input type="radio" name="job" value="unsure"><span><b>I’m not sure</b></span><span class="amt">£38 or £84</span></label>
+        <label class="opt solo"><input type="checkbox" name="rand" value="yes"><span><b>The rand needs repair too</b><small>The rubber strip above the sole</small></span><span class="amt">+ £29</span></label>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>Do your boots have any of these?</legend>
+        <label class="opt"><input type="radio" name="fault" value="none"><span><b>None of these</b><small>Stitched or cemented sole, sound uppers</small></span></label>
+        <label class="opt"><input type="radio" name="fault" value="split"><span><b>A split upper</b><small>Right through, where the boot bends</small></span></label>
+        <label class="opt"><input type="radio" name="fault" value="crumble"><span><b>A crumbling midsole</b><small>The layer above the sole is breaking up</small></span></label>
+        <label class="opt"><input type="radio" name="fault" value="moulded"><span><b>A moulded sole</b><small>One piece, with no separate layers</small></span></label>
+        <label class="opt last"><input type="radio" name="fault" value="unsure"><span><b>I can’t tell</b></span></label>
+      </fieldset>
+
+      <div class="verdict" id="verdict" role="status">
+        <h2 id="v-title"></h2>
+        <p class="sum" id="v-sum" hidden></p>
+        <p id="v-text"></p>
+        <a class="btn" id="v-btn" href="#order" hidden>Order a prepaid box</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <h2 id="h-how">Nothing gets repaired until you say yes</h2>
+    <p class="lede">We photograph your boots and tell you the price first. If you’d rather not go ahead, sending them back costs you nothing.</p>
+
+    <ol class="lacing">
+      <li class="us"><svg class="seg" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true"><line x1="14" y1="0" x2="54" y2="100"/></svg><b>We post you a box.</b> It’s prepaid.</li>
+      <li class="you"><svg class="seg" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true"><line x1="54" y1="0" x2="14" y2="100"/></svg><b>You send the boots</b> to our workshop in Kendal.</li>
+      <li class="us"><svg class="seg" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true"><line x1="14" y1="0" x2="54" y2="100"/></svg><b>We photograph them</b> and tell you what they need and what it costs.</li>
+      <li class="you"><svg class="seg" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true"><line x1="54" y1="0" x2="14" y2="100"/><line x1="54" y1="0" x2="54" y2="100"/></svg><b>You say yes or no.</b></li>
+      <li class="end-yes"><svg class="seg" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true"><line x1="54" y1="0" x2="54" y2="100"/></svg><b>If it’s yes,</b> we repair them. Turnaround is 15 working days from arrival, return postage included.</li>
+      <li class="end-no"><b>If it’s no,</b> we send them back free.</li>
+      <li class="band" aria-hidden="true">
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="200" y2="100"/><line x1="200" y1="100" x2="400" y2="0"/><line x1="400" y1="0" x2="600" y2="100"/><line x1="600" y1="100" x2="800" y2="0"/><line x1="600" y1="100" x2="800" y2="100"/></svg>
+        <i style="left:0"></i><i class="b" style="left:20%"></i><i style="left:40%"></i><i class="b" style="left:60%"></i><i style="left:80%"></i><i class="b" style="left:80%"></i>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="cost" id="cost" aria-labelledby="h-cost">
+  <div class="wrap">
+    <div>
+      <h2 id="h-cost">What it costs</h2>
+      <dl class="prices">
+        <div><dt>Full resole</dt><dd>£84</dd></div>
+        <div><dt>Heel only</dt><dd>£38</dd></div>
+        <div><dt>Rand repair <small>Extra, on top of the price above</small></dt><dd>£29</dd></div>
+      </dl>
+      <p class="post">Return postage is included.</p>
+    </div>
+    <div class="worth">
+      <h2>Repair, or a new pair?</h2>
+      <p>Boots are usually good for two or three resoles, so a first resole usually leaves you at least one more.</p>
+      <p>It’s hand work: about two hours for a cemented sole, about four for a stitched one. If the sole comes away within 12 months, we redo it free.</p>
+      <h3>Soles in stock</h3>
+      <ul class="stock"><li>Vibram Montagna</li><li>Vibram Tsavo</li><li>Dainite studded</li><li>Commando</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order" aria-label="Order a prepaid box">
+  <div class="wrap">
+    <div class="label">
+      <form id="form" novalidate>
+        <h2>Order your prepaid box</h2>
+        <p class="choice" id="choice"></p>
+        <p class="formerr" id="formerr" role="alert" hidden></p>
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name"><p class="err" id="name-e" hidden></p></div>
+        <div class="f"><label for="address">Address</label><span class="hint" id="address-h">Where we should post the box. Include the postcode.</span><textarea id="address" name="address" rows="3" autocomplete="street-address" aria-describedby="address-h"></textarea><p class="err" id="address-e" hidden></p></div>
+        <div class="two">
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email"><p class="err" id="email-e" hidden></p></div>
+          <div class="f"><label for="make">Boot make</label><input id="make" name="make" autocomplete="off"><p class="err" id="make-e" hidden></p></div>
+        </div>
+        <button class="btn" id="send">Order the box</button>
+        <p class="nocard">No card details needed here.</p>
+      </form>
+      <div class="done" id="done" hidden>
+        <h2 tabindex="-1" id="done-h">Your box is ordered</h2>
+        <p class="printed" id="printed"></p>
+        <p id="done-text"></p>
+        <p>When it arrives, put your boots in and send them to us. We’ll photograph them, then tell you what they need and what it costs.</p>
+        <button class="link" id="edit" type="button">Change these details</button>
+      </div>
+    </div>
+    <div class="people">
+      <h2>Your boots go to Ines, Rob, Maddy and Col</h2>
+      <p>That’s all of us, in one workshop. Rob has done this since 1994.</p>
+      <address>Lasting<br>Unit 6, Tannery Yard<br>Kendal</address>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#main">Lasting</a>
+    <span>Unit 6, Tannery Yard, Kendal</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var check = $('check'), boot = $('boot');
+  var PRICE = {full:84, heel:38}, RAND = 29;
+  var NAMES = {full:'Full resole', heel:'Heel only', unsure:'Heel or full resole'};
+  var FAULTS = {
+    split:['We can’t save these','Boots with an upper split right through where they bend can’t be resoled.','the upper has split through'],
+    crumble:['We can’t save these','Boots with a crumbling midsole can’t be resoled.','the midsole is crumbling'],
+    moulded:['We can’t save these','A moulded one-piece sole can’t be replaced. We can only resole boots that are stitched or cemented.','the sole is moulded in one piece']
+  };
+
+  function state(){
+    var d = new FormData(check);
+    return {job:d.get('job'), rand:d.get('rand') === 'yes', fault:d.get('fault')};
+  }
+  function price(s){
+    var add = s.rand ? RAND : 0;
+    if(!s.job) return '';
+    if(s.job === 'unsure') return '£' + (PRICE.heel + add) + ' or £' + (PRICE.full + add);
+    return '£' + (PRICE[s.job] + add);
+  }
+  function jobName(s){ return NAMES[s.job] + (s.rand ? ' with rand repair' : ''); }
+  function set(el, text){ el.hidden = !text; el.textContent = text || ''; }
+
+  function render(){
+    var s = state(), v = $('verdict'), bad = FAULTS[s.fault];
+    boot.dataset.job = bad ? '' : s.job || '';
+    boot.dataset.rand = s.rand && !bad ? 'yes' : '';
+    boot.dataset.fault = s.fault || '';
+    $('t-sole').textContent = s.job === 'full' && !bad ? 'New sole, £84' : 'Sole';
+    $('t-heel').textContent = s.job === 'heel' && !bad ? 'New heel, £38' : 'Heel';
+    $('t-rand').textContent = s.rand && !bad ? 'Rand, £29' : 'Rand';
+
+    var title, sum = '', text, btn = false, cls = '';
+    if(bad){
+      cls = 'no'; title = bad[0]; text = bad[1];
+    } else if(s.job && s.fault){
+      cls = 'yes'; btn = true; sum = price(s);
+      if(s.fault === 'none'){
+        title = 'Yes, these can be saved';
+        text = jobName(s) + ', return postage included. We confirm the price once we’ve seen them.';
+      } else {
+        title = 'Send them and we’ll tell you';
+        text = jobName(s) + ', if they can be saved. We’ll photograph them and tell you what they need. If you say no, we send them back free.';
+      }
+    } else if(s.job){
+      title = price(s) + ', if they can be saved'; text = 'Answer the second question to find out.';
+    } else if(s.fault){
+      title = s.fault === 'none' ? 'Good, these can be saved' : 'We can tell you once we’ve seen them';
+      text = 'Tell us what’s worn out to get a price.';
+    } else {
+      title = 'Your answer appears here'; text = 'You’ll get a yes or a no, and a price.';
+    }
+    v.className = 'verdict ' + cls;
+    $('v-title').textContent = title;
+    set($('v-sum'), sum);
+    $('v-text').textContent = text;
+    $('v-btn').hidden = !btn;
+
+    var c = $('choice');
+    c.textContent = '';
+    var link = document.createElement('a'); link.href = '#check';
+    if(bad){
+      c.append('You told us ' + bad[2] + ', and we can’t resole those. ');
+      link.textContent = 'Check again';
+    } else if(s.job){
+      c.append(jobName(s) + ', ' + price(s) + '. ');
+      link.textContent = 'Change';
+    } else {
+      c.append('We’ll tell you what your boots need once we’ve seen them. ');
+      link.textContent = 'Get a price first';
+    }
+    c.append(link);
+  }
+  check.addEventListener('change', render);
+
+  // Tapping a part of the drawing answers the first question.
+  boot.addEventListener('click', function(e){
+    var part = e.target.closest('[data-pick]');
+    if(!part) return;
+    var k = part.dataset.pick;
+    if(k === 'rand') check.elements.rand.checked = !check.elements.rand.checked;
+    else check.querySelector('[name=job][value=' + k + ']').checked = true;
+    render();
+  });
+
+  // Order form
+  var form = $('form'), tried = false, busy = false;
+  var rules = {
+    name:function(v){ return v ? '' : 'Enter your name'; },
+    address:function(v){ return v ? '' : 'Enter the address to post the box to'; },
+    email:function(v){ return !v ? 'Enter your email' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a full email, like name@example.com'; },
+    make:function(v){ return v ? '' : 'Enter the make, or “not sure”'; }
+  };
+  function value(k){ return $(k).value.trim(); }
+  function validate(k){
+    var msg = rules[k](value(k)), el = $(k);
+    set($(k + '-e'), msg);
+    var ids = (k === 'address' ? ['address-h'] : []).concat(msg ? [k + '-e'] : []);
+    if(msg) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
+    if(ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+    return !msg;
+  }
+  function summary(n){
+    set($('formerr'), n ? (n === 1 ? 'One field needs' : n + ' fields need') + ' fixing before we can post the box.' : '');
+  }
+  form.addEventListener('input', function(e){
+    if(!tried || !rules[e.target.name]) return;
+    validate(e.target.name);
+    summary(form.querySelectorAll('[aria-invalid]').length);
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(busy) return;
+    tried = true;
+    var bad = Object.keys(rules).filter(function(k){ return !validate(k); });
+    summary(bad.length);
+    if(bad.length){ $(bad[0]).focus(); return; }
+    var b = $('send');
+    busy = true; b.setAttribute('aria-disabled','true'); b.textContent = 'Ordering…';
+    setTimeout(function(){
+      busy = false; b.removeAttribute('aria-disabled'); b.textContent = 'Order the box';
+      $('printed').textContent = value('name') + '\n' + value('address');
+      $('done-text').textContent = 'We’ll post it to this address. Boot make: ' + value('make') + '. Email: ' + value('email') + '.';
+      form.hidden = true; $('done').hidden = false;
+      $('done-h').focus({preventScroll:true});
+      $('order').scrollIntoView();
+    }, 700);
+  });
+  $('edit').addEventListener('click', function(){
+    $('done').hidden = true; form.hidden = false; $('name').focus();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

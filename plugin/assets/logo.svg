@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ySwatch">
+  <rect width="512" height="512" fill="#eef2f4"/>
+  <g transform="translate(256 430)">
+    <rect x="-54" y="-330" width="108" height="350" fill="#0d3b33" transform="rotate(-36)"/>
+    <rect x="-54" y="-330" width="108" height="350" fill="#1a2bb0" transform="rotate(36)"/>
+    <rect x="-54" y="-340" width="108" height="360" fill="#ffd83d"/>
+    <circle cy="-14" r="13" fill="#14181b"/>
+  </g>
+</svg>

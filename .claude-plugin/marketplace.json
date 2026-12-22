@@ -1,0 +1,13 @@
+{
+  "name": "yswatch-plugins",
+  "owner": {
+    "name": "Yasintha Perera"
+  },
+  "plugins": [
+    {
+      "name": "yswatch",
+      "source": "./plugin",
+      "description": "Go deep on design first. One command that gives every screen a point of view, designs every state, and looks at the result before calling it done."
+    }
+  ]
+}

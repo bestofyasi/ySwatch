@@ -1,0 +1,10 @@
+{
+  "name": "yswatch",
+  "version": "0.1.0",
+  "description": "Go deep on design first. One command that gives every screen a point of view, designs every state, and looks at the result before calling it done.",
+  "author": {
+    "name": "Yasintha Perera"
+  },
+  "license": "MIT",
+  "keywords": ["design", "ui", "ux", "yswatch-mode", "design-system", "critique", "accessibility"]
+}

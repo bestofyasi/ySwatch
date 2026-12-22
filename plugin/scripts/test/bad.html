@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Known mistakes</title>
+    <style>
+      :root { --color-ink: #222222; --space-m: 16px; }
+      body { margin: 0; color: var(--color-ink); font: 16px/1.5 system-ui; }
+      .pale { color: #b8b8b8; }
+      .faded { opacity: 0.4; }
+      .wide { width: 620px; padding: 13px; }
+      .tiny { width: 16px; height: 16px; padding: 0; border: 0; }
+      .crash { display: grid; grid-template-columns: 40px 40px; font-size: 32px; }
+      .numb:focus { outline: none; }
+    </style>
+  </head>
+  <body>
+    <p class="pale">Pale text</p>
+    <p class="faded">Faded text</p>
+    <div class="wide">Wide block</div>
+    <div class="crash"><span>15:00</span><span>8</span></div>
+    <button class="tiny" type="button"></button>
+    <button class="numb" type="button">No focus style</button>
+    <input placeholder="Email" />
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40" />
+  </body>
+</html>
