@@ -67,12 +67,19 @@ For product decisions and journey reviews, y-mode uses [Beyond the Happy Path](p
 
 For example, a declined card and a lost response after payment call for different advice. After a confirmed decline, offer another way to pay. If the outcome is unknown, help the person find out whether the booking exists before asking them to retry.
 
+### Choosing a design system
+
+Your explicit choice comes first. For work in `products/booking/`, ySwatch reads the workspace `DESIGN.md` followed by `products/booking/DESIGN.md`. Booking can override typography while retaining shared colour roles. A sibling loyalty guide stays out of scope.
+
+ySwatch checks existing code and tokens, then available Figma guidance. Without an established system, it asks what to use. [shadcn/ui](https://ui.shadcn.com/docs/skills) is the default for compatible new React web projects. The product guide controls the visual direction. In ChatGPT, supply the relevant guides and their paths.
+
 ## Use one piece
 
 In Codex, Cursor and Claude Code, you can also use individual skills.
 
 | Skill | What it does |
 | --- | --- |
+| `design-context` | Identify the design system for each target and explain what to reuse |
 | `beyond-the-happy-path` | Pressure-test a product idea, assumption or recovery path before building |
 | `swatch` | Renders different directions from your real content, so you can pick one |
 | `look` | Captures the page at several sizes and states, and checks what can be measured |

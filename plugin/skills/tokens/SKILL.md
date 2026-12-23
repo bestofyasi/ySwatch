@@ -12,7 +12,7 @@ A token is a decision with a name. Write few, and name them by job.
 
 Search for custom properties, a Tailwind theme, a tokens file, or component library settings. Extend what you find, in its own format and naming. Create a new file only when there is nothing. For a single-file page, put the tokens in a `:root` block at the top of its styles.
 
-For an existing product, count the raw values first. The most used ones are the real system, whatever the documentation says.
+For an existing product, count the raw values first. Use **design-context** to check applicable DESIGN.md rules and existing components. Frequency reveals drift but does not override an explicit design decision.
 
 ## 2. Define roles
 

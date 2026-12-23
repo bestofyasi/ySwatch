@@ -22,6 +22,8 @@ Otherwise choose the requested outcome **before** writing files or asking for a 
 
 ## For design work
 
+Run [design-context](../design-context/SKILL.md) before choosing a foundation or visual direction. Resolve the target product first. For multiple products, keep a separate section in the brief for each and pass only the relevant rules to each builder. For a small edit, follow the local guide and component conventions without a setup interview.
+
 1. Read what exists: the screen, its tokens, its components, the product's real words. Never design over something you have not opened.
 2. Write the brief to `.yswatch/brief.md` in the project. Keep it to one page.
    - **User and moment.** Who opens this, where, and what just happened to them.

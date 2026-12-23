@@ -22,6 +22,8 @@ Choose the requested outcome. For discovery and journey review, read [Beyond the
 
 ## Work within this chat
 
+Before substantial UI design, read [design-context](references/design-context.md). Use the supplied project hierarchy or ask which guide applies. For a new project without a design system, offer shadcn/ui first when compatible. Skip the setup question for reviews and small changes.
+
 - Establish the user, moment, job, real content and constraints. Rank content again for each relevant state. Keep the brief and decisions in chat unless the user wants files.
 - Read supporting guides by name in `references/<name>.md`, including `swatch`, `tokens`, `unsame` and the principles listed below. Reuse existing patterns. Keep real words and numbers consistent across alternatives.
 - For an open direction, show rendered options if possible and let the user choose. If rendering is unavailable, offer labelled concepts or a downloadable prototype, clearly marked unverified. Leave the choice open.
