@@ -113,6 +113,6 @@ pnpm test          # capture and check, against good and bad pages
 cd site && pnpm install && pnpm dev
 ```
 
-`pnpm self` in `site/` rebuilds the page together with the picture it shows of itself. The public address is set in `site/src/config.js`.
+The public address is set in `site/src/config.js`.
 
 MIT licence.
