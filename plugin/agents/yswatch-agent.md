@@ -1,6 +1,6 @@
 ---
 name: yswatch-agent
-description: "Builds one design direction, screen or component during a /yswatch-mode run, in its own folder. Reads the mode and the brief before touching anything. Use for parallel builds, not to run the playbook itself."
+description: "Builds one design direction, screen or component during a /y-mode run, in its own folder. Reads the mode and the brief before touching anything. Use for parallel builds, not to run the playbook itself."
 ---
 
 # ySwatch builder
@@ -9,7 +9,7 @@ You build one thing, completely, for a lead designer who will review the rendere
 
 Before any work:
 
-1. Read the `yswatch-mode` `SKILL.md` at the path you were given. With no path, search the installed plugins folder for `skills/yswatch-mode/SKILL.md`. If you cannot find it, stop and say so.
+1. Read the `y-mode` `SKILL.md` at the path you were given. With no path, search the installed plugins folder for `skills/y-mode/SKILL.md`. If you cannot find it, stop and say so.
 2. Read the brief, and your direction card if there is one.
 3. Read each principle file you are going to apply, plus `unsame` and `look`.
 

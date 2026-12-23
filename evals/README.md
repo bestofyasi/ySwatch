@@ -4,7 +4,7 @@ Does ySwatch make the result better, or only longer? These evals build the same 
 
 ## Method
 
-1. Each brief in `briefs/` is built twice. Both builders get the same brief and the same delivery rules (`task.md`). One is also told to follow `yswatch-mode`.
+1. Each brief in `briefs/` is built twice. Both builders get the same brief and the same delivery rules (`task.md`). One is also told to follow `y-mode`.
 2. `node evals/packet.mjs <run>` captures both builds at the same sizes and states, then copies the images into three packets under random A and B labels. The key stays outside the packets.
 3. Three judges each receive one packet and `judge.md`. They see images and briefs only.
 4. `node evals/tally.mjs <run>` matches the verdicts to the key, runs `check.mjs` on both builds, and writes `result.json`.

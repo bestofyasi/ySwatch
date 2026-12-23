@@ -1,6 +1,6 @@
 # ySwatch in Claude Code
 
-The skills are the same in both hosts. Only a few names differ. Read this once per session.
+Claude Code and Cursor share the same skills. Only a few names differ. Read this once per session.
 
 `<yswatch>` is the plugin folder, the one that holds `skills/`, `agents/` and `scripts/`.
 
@@ -10,7 +10,7 @@ Claude Code adds the plugin name as a prefix.
 
 | In the skills | In Claude Code |
 | --- | --- |
-| `/yswatch-mode` | `/yswatch:yswatch-mode` |
+| `/y-mode` | `/yswatch:y-mode` |
 | `/swatch`, `/look`, `/critique`, `/unsame`, `/tokens` | `/yswatch:swatch` and so on |
 | **yswatch-agent**, **yswatch-critic** | `yswatch:yswatch-agent`, `yswatch:yswatch-critic` |
 | Run the **name** skill | Read `<yswatch>/skills/<name>/SKILL.md` and follow it. These skills are started by a person, so the `Skill` tool may refuse them. |

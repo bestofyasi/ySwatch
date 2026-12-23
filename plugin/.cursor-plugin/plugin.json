@@ -8,7 +8,7 @@
   },
   "license": "MIT",
   "logo": "assets/logo.svg",
-  "keywords": ["design", "ui", "ux", "yswatch-mode", "design-system", "critique", "accessibility"],
+  "keywords": ["design", "ui", "ux", "y-mode", "design-system", "critique", "accessibility"],
   "category": "developer-tools",
   "tags": ["design", "workflow", "principles", "review"],
   "skills": "./skills/",

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "yswatch",
+  "version": "0.1.0",
+  "description": "Use y-mode to explore interface directions, design states and review screenshots."
+}

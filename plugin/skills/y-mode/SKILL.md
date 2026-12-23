@@ -1,6 +1,6 @@
 ---
-name: yswatch-mode
-description: "Design-first working mode for any interface. Writes a brief, commits to a point of view, builds with real content and every state, then looks at the rendered result before calling it done. Use for /yswatch-mode, or when a screen, page, component or design system needs to be designed, redesigned, reviewed or polished."
+name: y-mode
+description: "Design-first working mode for any interface. Writes a brief, commits to a point of view, builds with real content and every state, then looks at the rendered result before calling it done. Use for /y-mode, or when a screen, page, component or design system needs to be designed, redesigned, reviewed or polished."
 disable-model-invocation: true
 ---
 

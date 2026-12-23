@@ -47,6 +47,11 @@ for (const host of [".cursor-plugin", ".claude-plugin"]) {
     }
   }
 }
+const portable = json(join(root, "plugin/plugin.json"));
+const catalogPath = join(root, ".agents/plugins/marketplace.json");
+const listing = json(catalogPath).plugins?.find((entry) => entry.name === portable.name);
+if (listing?.source?.path !== "./plugin") fail(catalogPath, "missing local plugin entry");
+versions.add(portable.version);
 if (versions.size > 1) errors.push(`manifest versions differ: ${[...versions].join(", ")}`);
 
 const plugin = join(root, "plugin");
@@ -109,8 +114,10 @@ for (const path of markdown) {
   }
 }
 
-const mode = join(skillsDir, "yswatch-mode");
-if (existsSync(join(mode, "SKILL.md"))) {
+const mode = join(skillsDir, "y-mode");
+if (!existsSync(join(mode, "SKILL.md"))) {
+  fail(mode, "missing entry skill");
+} else {
   const text = readFileSync(join(mode, "SKILL.md"), "utf8");
   const lines = text.trimEnd().split("\n").length;
   if (lines >= 110) fail(join(mode, "SKILL.md"), `${lines} lines, the limit is under 110`);

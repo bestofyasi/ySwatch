@@ -1,6 +1,6 @@
 # ySwatch
 
-A design plugin for Cursor and Claude Code. Your agent picks a direction, designs every state, and looks at the result before it says done.
+A design plugin for ChatGPT, Codex, Cursor and Claude Code. Explore directions, design the states that matter and review the result.
 
 | Without ySwatch | With ySwatch |
 | --- | --- |
@@ -9,6 +9,17 @@ A design plugin for Cursor and Claude Code. Your agent picks a direction, design
 Same brief, same model: a ferry checkout, just after the card is declined.
 
 ## Install
+
+**ChatGPT on the web**. [Download the ySwatch ZIP](https://github.com/bestofyasi/yswatch/raw/refs/heads/main/site/public/yswatch.zip). In **Plugins → Add ZIP file**, select the unopened ZIP. [Availability depends on your workspace](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Select ySwatch with `@`, attach a screenshot and ask for a review. The chat package includes the six playbooks and design principles. Browser checks and repository edits require a coding environment.
+
+**Codex**, in your terminal:
+
+```sh
+codex plugin marketplace add bestofyasi/yswatch &&
+codex plugin add yswatch@yswatch-plugins
+```
+
+For a local checkout, replace `bestofyasi/yswatch` with the absolute path to this repository. Open a new Codex thread after installation.
 
 **Claude Code**, in your terminal:
 
@@ -32,10 +43,10 @@ The capture and check scripts need [Playwright](https://playwright.dev) and a br
 Say what you need, the way you'd say it:
 
 ```
-/yswatch-mode people can't find billing. fix the settings page
+/y-mode people can't find billing. fix the settings page
 ```
 
-In Claude Code the command is `/yswatch:yswatch-mode`.
+The example above is for Cursor. In Claude Code, use `/yswatch:y-mode`. In Codex, use `$yswatch:y-mode`. In ChatGPT, select `@yswatch` and try “Use y-mode to review this settings screenshot. Why might someone miss billing?”
 
 It picks one of six playbooks:
 
@@ -49,6 +60,8 @@ It picks one of six playbooks:
 | it's nearly right. finish it | `polish` | One pass each for space, type, colour, states, words, motion and edges |
 
 ## Use one piece
+
+In Codex, Cursor and Claude Code, you can also use individual skills.
 
 | Skill | What it does |
 | --- | --- |
@@ -73,6 +86,8 @@ Read that with care:
 Every brief, screen and verdict is in [`evals/`](evals/README.md).
 
 ## In this repository
+
+Run `python3 scripts/package-chatgpt.py` after changing shared guides or the ChatGPT instructions. The site serves the generated archive from `site/public/yswatch.zip`.
 
 ```
 plugin/   the plugin
