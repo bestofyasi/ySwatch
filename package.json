@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs && python3 scripts/package-chatgpt.py --check",
     "test": "node --test plugin/scripts/test/*.test.mjs"
   },
   "devDependencies": {

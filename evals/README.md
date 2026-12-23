@@ -23,3 +23,5 @@ ySwatch wins at least 2 of 3 briefs by majority, and its builds have no failures
 Three briefs and three judges are a smoke test, not a study. The plugin was revised after run 01 and tested on the same three briefs, so run 02 partly measures how well it learned them. New briefs are the fair next test. The judges' instructions also changed between runs, to include first-screen images.
 
 `check.mjs` counts raw colours and off-scale spacing as well as access faults. The plain builder was never told about tokens, so compare its totals with care. The judges run on the same model as the builders, so they may share its taste. A person looking at the images in `runs/` is worth more than the score.
+
+For product strategy and routing, use the separate [review cases](strategy.md).

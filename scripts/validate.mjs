@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Checks manifests, frontmatter, and every relative link or named skill in the plugin.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -112,6 +113,12 @@ for (const path of markdown) {
   for (const [, name] of text.matchAll(/\*\*((?:principle|yswatch)-[a-z-]+)\*\*/g)) {
     if (!known.has(name)) fail(path, `names "${name}", which does not exist`);
   }
+}
+
+const strategy = join(skillsDir, "beyond-the-happy-path", "SKILL.md");
+const pin = json(join(root, "scripts/yskill.json"));
+if (!existsSync(strategy) || createHash("sha256").update(readFileSync(strategy)).digest("hex") !== pin.skillSha256) {
+  fail(strategy, "restore the ySkills copy with python3 scripts/sync-yskill.py /path/to/ySkills");
 }
 
 const mode = join(skillsDir, "y-mode");

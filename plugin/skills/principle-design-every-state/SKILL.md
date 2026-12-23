@@ -15,6 +15,8 @@ First list which states can occur here. A fixed price list has no empty state.
 **Data states**
 - **Empty.** Say what will appear here and give the action that fills it. First use and "no results" are different states with different words.
 - **Loading.** Hold the final layout so nothing jumps. Under about 300 ms, show nothing. Over about 5 seconds, say what is happening.
+- **Pending.** The service accepted the request and is still processing it. Show the reference if available, what happens next and how to check progress. On return, fetch the current status of the original request.
+- **Unknown outcome.** A timeout after submission leaves the result uncertain. Say what is known. Offer a status check or a support path. Never infer success or failure from a lost response. Offer a new submission only after confirming the first attempt failed or that a retry cannot duplicate it.
 - **Error.** Say what happened, whether their work is safe, and what to do next, beside the thing that failed. Never clear their input.
 - **Partial or stale.** Show what you have, with its age. Old figures must look old at a glance, so change their form (outline, hatching, a struck label), not only their opacity. Actions that rely on them ask for a check first.
 - **Done.** The proof they need next, large enough to use: the reference, the ticket, what happens now.
@@ -28,7 +30,7 @@ First list which states can occur here. A fixed price list has no empty state.
 
 Make each state reachable for review, by a query parameter, a story or a fixture, so that it can be captured.
 
-**Test:** disconnect the network and use the screen. Would you trust this product with your money?
+**Test recovery in a safe fixture.** Drop the response after submission. Reopen the same link while pending, then again after success and separately after failure. Check that the status updates, the next action matches the outcome and returning never repeats the transaction. If status is unavailable, verify that the person can resolve the uncertainty without submitting again.
 
 **Test on a phone:** land on each state without scrolling. Is the answer to the user's first question on the screen, with the way forward beside it?
 

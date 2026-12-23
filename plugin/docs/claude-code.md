@@ -11,6 +11,7 @@ Claude Code adds the plugin name as a prefix.
 | In the skills | In Claude Code |
 | --- | --- |
 | `/y-mode` | `/yswatch:y-mode` |
+| `/beyond-the-happy-path` | `/yswatch:beyond-the-happy-path` |
 | `/swatch`, `/look`, `/critique`, `/unsame`, `/tokens` | `/yswatch:swatch` and so on |
 | **yswatch-agent**, **yswatch-critic** | `yswatch:yswatch-agent`, `yswatch:yswatch-critic` |
 | Run the **name** skill | Read `<yswatch>/skills/<name>/SKILL.md` and follow it. These skills are started by a person, so the `Skill` tool may refuse them. |

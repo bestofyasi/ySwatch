@@ -1,0 +1,16 @@
+:root {
+  --paper: #faf9f4;
+  --ink: #1b302b;
+  --accent: #145c46;
+  --line: #c5cdc3;
+  --gap: 1rem;
+  --measure: 38rem;
+}
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1.125rem/1.5 system-ui; }
+header, main { max-width: var(--measure); margin: auto; padding: var(--gap); }
+header { border-bottom: 1px solid var(--line); }
+header a { font-weight: 750; text-decoration: none; }
+a { color: var(--accent); text-underline-offset: .2em; }
+h1 { font: normal clamp(2.25rem, 6vw, 3rem)/1.1 Georgia, serif; }
+ul { list-style: none; padding: 0; }
+li { border-bottom: 1px solid var(--line); padding: var(--gap) 0; }

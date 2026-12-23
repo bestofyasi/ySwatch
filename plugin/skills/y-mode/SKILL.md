@@ -1,6 +1,6 @@
 ---
 name: y-mode
-description: "Design-first working mode for any interface. Writes a brief, commits to a point of view, builds with real content and every state, then looks at the rendered result before calling it done. Use for /y-mode, or when a screen, page, component or design system needs to be designed, redesigned, reviewed or polished."
+description: "Use /y-mode to decide whether to build a feature, review a journey for failure and recovery, critique a screen, or design, redesign and polish an interface."
 disable-model-invocation: true
 ---
 
@@ -12,6 +12,16 @@ Other skills live at `../<name>/SKILL.md` from this file. Scripts live at `../..
 
 ## Start here
 
+First check scope. For a small edit, use the relevant principle, make the edit, check it once and stop. Skip the playbooks and brief.
+
+Otherwise choose the requested outcome **before** writing files or asking for a screen. Read the matching playbook and follow its steps.
+
+- For a product decision or journey review, read [Beyond the Happy Path](../beyond-the-happy-path/SKILL.md) and use the relevant sections. Follow the playbook's response format and stop. A concept needs no screenshot, project brief, build or capture.
+- For a screen review, follow the critique playbook directly. Skip strategy for visual reviews, copy edits and polish unless explicitly requested.
+- For an explicit build or redesign, keep the requested deliverable. If an unresolved product assumption or failure at commitment could change the flow, consult **beyond-the-happy-path** only for that question. Carry the decision, recovery behaviour and how to verify it into the brief. Skip a separate strategy report.
+
+## For design work
+
 1. Read what exists: the screen, its tokens, its components, the product's real words. Never design over something you have not opened.
 2. Write the brief to `.yswatch/brief.md` in the project. Keep it to one page.
    - **User and moment.** Who opens this, where, and what just happened to them.
@@ -20,10 +30,9 @@ Other skills live at `../<name>/SKILL.md` from this file. Scripts live at `../..
    - **Constraints.** Stack, brand, existing tokens, devices, deadline.
    - **Ranking.** The content in order of how much it serves the job. This is the layout's argument.
    - **Point of view.** One sentence that a competitor's screen could not also claim.
-3. Match a playbook below and make its steps your todo list.
-4. If a brief line is missing, infer it, mark it `assumed`, and continue. Ask only when a wrong guess would waste the whole build.
+3. If a brief line is missing, infer it, mark it `assumed`, and continue. Ask only when a wrong guess would waste the whole build.
 
-## Non-negotiables
+## For implementation and visual exploration
 
 - **Direction is a human choice.** When the look is open, run **swatch** and let them pick from rendered screens. Never ask them to choose from descriptions. If nobody can answer, **swatch** says how to choose alone.
 - **Tokens before components.** Name colour, type, space, radius and motion roles with **tokens** before the first component. Reuse the project's tokens when they exist.
@@ -55,14 +64,14 @@ Pick one. If two fit, take the one whose output the person asked for.
 
 | Playbook | Use it for |
 | --- | --- |
+| [discovery](./playbooks/discovery.md) | Decide whether a feature solves the problem and what to test first. |
+| [journey-review](./playbooks/journey-review.md) | Find where a flow could fail across steps, including commitment and recovery. |
 | [new-surface](./playbooks/new-surface.md) | A screen, page or flow that does not exist yet. |
 | [redesign](./playbooks/redesign.md) | A screen that exists and is not good enough. |
-| [explore](./playbooks/explore.md) | A design question to settle before anyone builds. |
+| [explore](./playbooks/explore.md) | Compare rendered design or interaction options side by side. |
 | [critique](./playbooks/critique.md) | A judgement on a screen, with no changes made. |
 | [design-system](./playbooks/design-system.md) | Tokens and components, extracted or created. |
 | [polish](./playbooks/polish.md) | A good screen that needs its last ten percent. |
-
-Small requests stay small. "Make this button clearer" gets the relevant principle, the edit and one look, not a playbook.
 
 ## Autonomy
 
@@ -77,7 +86,7 @@ Use **yswatch-agent** to build independent directions or surfaces in parallel, a
 
 ## Reply
 
-This is the format for every playbook. A playbook only adds to it.
+Use this format for design work unless the playbook gives its own reply format.
 
 Lead with what the user of the interface can now do or see. Then:
 
