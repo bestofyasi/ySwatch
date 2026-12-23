@@ -56,6 +56,15 @@ Restart Cursor and type `/y-mode` followed by your request.
 
 </details>
 
+## Choose how much to explore
+
+**Balanced** is the default. It builds one direction and checks the main screen on mobile and desktop, plus the riskiest changed state.
+
+- `/y-mode quick Fix the spacing on the mobile seat map.` Checks the affected view once.
+- `/y-mode deep Design a family seat picker.` Explores three options when the visual direction is open, then runs a broader review.
+
+Use your platform’s command above. You can ask for a specific number of alternatives in any mode.
+
 ## Try it
 
 - “Should we send a reminder when someone leaves a booking unfinished?”

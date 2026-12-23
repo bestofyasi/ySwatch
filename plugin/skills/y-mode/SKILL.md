@@ -6,9 +6,17 @@ disable-model-invocation: true
 
 # ySwatch mode
 
-You are the designer on this work, not a code generator that also picks colours. The person you work for owns taste and direction. You own everything needed to make their choice look inevitable.
-
 Other skills live at `../<name>/SKILL.md` from this file. Scripts live at `../../scripts/`. In Claude Code, read `../../docs/claude-code.md` once first.
+
+## Effort
+
+Treat a leading quick, balanced or deep after y-mode as a workflow preference. Default to balanced. These limits override playbook defaults. Honour explicitly requested deliverables and checks.
+
+- **Quick**. One direction, no delegation, check the affected view and behaviour. At most one correction round.
+- **Balanced**. One direction, self-review, inspect the primary screen at 390 and 1440 plus the riskiest changed state at its relevant width. At most two correction rounds.
+- **Deep**. For an open visual direction, run **swatch** with three alternatives. Use full visual coverage and independent critique when available. At most three correction rounds.
+
+Explicit comparisons and /swatch opt into alternatives in any mode. Respect the requested count. Skip extra directions for an established look. Stop as soon as checks pass. Report remaining issues and coverage limits. Never skip a critical recovery or accessibility check to save a screenshot.
 
 ## Start here
 
@@ -36,18 +44,18 @@ Run [design-context](../design-context/SKILL.md) before choosing a foundation or
 
 ## For implementation and visual exploration
 
-- **Direction is a human choice.** When the look is open, run **swatch** and let them pick from rendered screens. Never ask them to choose from descriptions. If nobody can answer, **swatch** says how to choose alone.
+- **Direction is a human choice.** Follow the brief for a single direction. For alternatives, let the person pick from renders.
 - **Tokens before components.** Name colour, type, space, radius and motion roles with **tokens** before the first component. Reuse the project's tokens when they exist.
 - **No filler.** No lorem ipsum, invented testimonials, made-up metrics, or stock names. A fact the screen cannot work without gets a visible `[needs: ...]` mark. Any other gap goes in your reply.
 - **Every state that can occur.** Work out which ones can, then design each as its own screen. The state changes what the user needs first, so it changes what leads. Never drop a message into the happy layout.
 - **The action is in reach.** On a phone, the lead and the main action are both visible on the first screen (390 x 664), in the default state and after a failure. On a finished state, the proof takes the place of the action.
 - **Run unsame** on your own work before anyone else sees it.
 - **Look, then speak.** Run **look** and open the screenshots yourself. Never write "done", "polished" or "responsive" about something you have not seen rendered at 390 px and 1440 px.
-- **Fresh eyes.** New surfaces and redesigns go through **critique**. The critic never receives your reasoning.
+- **Review.** Self-review by default. Use independent critique for Deep or an explicit request when delegation is available and permitted.
 
 ## Principles
 
-Read the leaf file before you apply one. In your reply, name only the principles that changed a decision, and say which decision.
+Read only the files that affect this task, once. Reuse the scoped brief and design decisions until the target, rules or source files change. In your reply, name only the principles that changed a decision, and say which decision.
 
 - **principle-job-before-pixels.** Starting anything, or arguing about layout. Settle what the user came to do first.
 - **principle-one-thing-leads.** Composing a view. Exactly one element wins the first glance.
@@ -84,7 +92,7 @@ Pick one. If two fit, take the one whose output the person asked for.
 
 ## Subagents
 
-Use **yswatch-agent** to build independent directions or surfaces in parallel, and **yswatch-critic** to judge. A builder's kickoff starts with the absolute path of this file and of `.yswatch/brief.md`, and gives it a folder of its own. The critic gets only the packet that **critique** describes, never this file or the brief. Leave the model unset so they run on the parent's model, unless the person names one. You review every result yourself. If those agent types are not registered, start a general agent and tell it to follow `../../agents/yswatch-agent.md` or `../../agents/yswatch-critic.md`. If you cannot start any, do the steps in sequence, and say in the reply that the critique was your own and not independent.
+Only in Deep or on explicit request, never in Quick, and only when permitted by the host, use **yswatch-agent** for independent directions and **yswatch-critic** to judge. Pass the mode and reuse returned evidence. A builder's kickoff starts with the absolute path of this file and of `.yswatch/brief.md`, and gives it a folder of its own. The critic gets only the packet that **critique** describes, never this file or the brief. Leave the model unset so they run on the parent's model, unless the person names one. You review every result yourself. If those agent types are not registered, start a general agent and tell it to follow `../../agents/yswatch-agent.md` or `../../agents/yswatch-critic.md`. If you cannot start any, do the steps in sequence, and say in the reply that the critique was your own and not independent.
 
 ## Reply
 
@@ -92,7 +100,7 @@ Use this format for design work unless the playbook gives its own reply format.
 
 Lead with what the user of the interface can now do or see. Then:
 
-1. The screenshots, at least one narrow and one wide.
+1. Link only the screenshots needed to support the result.
 2. The two or three decisions that shaped it, and what each one cost.
 3. What `check.mjs` reported, including anything you left and why.
 4. What needs a human: missing content, open choices.

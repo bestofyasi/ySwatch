@@ -6,6 +6,7 @@ import { launch, loadSteps, openTargets, parseArgs, parseWidths, viewport, visit
 
 const USAGE = `Usage: node capture.mjs <url|file> [more...] [options]
 
+  --mode <name>      quick or balanced for light first screens, deep for full coverage (CLI default)
   --out <dir>        Where images go. Default .yswatch/shots
   --widths <list>    Default 390,768,1440
   --themes <list>    Default light,dark
@@ -18,6 +19,7 @@ lands, and -part-1.png onwards when a phone page is too tall to read in one imag
 Dark and reduced motion images are skipped when they match the light one.`;
 
 const options = parseArgs(process.argv.slice(2), {
+  mode: "string",
   out: "string",
   widths: "list",
   themes: "list",
@@ -34,8 +36,17 @@ if (options.help || !options.targets.length) {
 const PART_HEIGHT = 1300;
 const MAX_PARTS = 10;
 const out = resolve(options.out ?? ".yswatch/shots");
-const widths = parseWidths(options.widths, [390, 768, 1440]);
-const themes = options.themes ?? ["light", "dark"];
+const mode = options.mode ?? "deep";
+if (!["quick", "balanced", "deep"].includes(mode)) {
+  console.error("--mode expects quick, balanced or deep");
+  process.exit(2);
+}
+const widths = parseWidths(options.widths, mode === "quick" ? [390] : mode === "balanced" ? [390, 1440] : [390, 768, 1440]);
+const themes = options.themes ?? (mode === "deep" ? ["light", "dark"] : ["light"]);
+if (mode !== "deep") {
+  options.fold = true;
+  options["no-motion-shot"] = true;
+}
 const steps = await loadSteps(options.do);
 mkdirSync(out, { recursive: true });
 

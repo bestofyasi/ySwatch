@@ -11,7 +11,7 @@ The person who built a screen sees what they meant. A critic sees what is there.
 ## 1. Prepare the packet
 
 - `.yswatch/critic-brief.md`, a new file with only the user, moment, job, content and constraints. Never send `brief.md`, because it holds your ranking and your point of view.
-- Fresh captures from **look**: narrow, wide, and each state, with the first-screen images. Include what opens on a press: the form, the confirmation, the validation errors. Use `--do` to reach them.
+- Current captures from **look** (reuse unchanged views): narrow, wide, and each state, with the first-screen images. Include what opens on a press: the form, the confirmation, the validation errors. Use `--do` to reach them.
 - For a redesign, the "before" captures at the same sizes.
 
 Leave out the code, your intentions, known problems, and which parts you are proud of. If the critic needs an explanation, the user would have needed it too.

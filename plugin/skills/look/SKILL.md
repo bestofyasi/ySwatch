@@ -8,7 +8,13 @@ disable-model-invocation: true
 
 `<scripts>` is `../../scripts` from this file. Run from the project folder, so that its own Playwright is found.
 
-## 1. Capture
+## Scoped review
+
+For y-mode, run **Measure** first and fix confirmed issues before capturing. Use `capture.mjs <target> --mode balanced` for 390 and 1440 light first screens, or `--mode quick --widths 390` for a single affected view. Override width or theme as needed. Inspect below-fold changes directly or request a targeted full capture. Deep and standalone /look follow the full procedure below.
+
+Reuse current captures across reviews. After edits, recheck affected states and dependent layouts only. Run keyboard, pointer and failure checks without capturing every step. Open only relevant evidence. Stop at the mode's correction limit and report unresolved findings.
+
+## 1. Capture (full procedure)
 
 ```bash
 node <scripts>/capture.mjs <url or html file> --out .yswatch/shots
@@ -44,7 +50,7 @@ It checks contrast, horizontal overflow, colliding text, target size, visible fo
 
 ## 3. Open the images
 
-Start with the first screens. For each image, write one literal sentence about what is there before you judge it. Then check:
+Start with the first screens. For each image, identify what is visible before you judge it. Then check:
 
 - **First screen.** What does this user need right now, in this state? Is it here, and is the next action here too?
 - **Composition.** What did you see first? Was it meant to lead?

@@ -66,3 +66,22 @@ test("capture writes each view and skips images that match the light one", () =>
     rmSync(out, { recursive: true });
   }
 });
+
+test("capture modes bound first-screen output and allow targeted widths", () => {
+  const page = join(here, "good.html");
+  assert.equal(run("capture.mjs", page, "--mode", "typo").status, 2);
+  for (const [mode, extra, widths] of [
+    ["quick", [], [390]],
+    ["balanced", [], [390, 1440]],
+    ["quick", ["--widths", "768"], [768]],
+  ]) {
+    const out = mkdtempSync(join(tmpdir(), "yswatch-"));
+    try {
+      const result = run("capture.mjs", page, "--mode", mode, "--out", out, ...extra);
+      assert.equal(result.status, 0, result.stderr);
+      assert.deepEqual(readdirSync(out).sort(), widths.map(w => `good-${w}-light-fold.png`).sort());
+    } finally {
+      rmSync(out, { recursive: true });
+    }
+  }
+});

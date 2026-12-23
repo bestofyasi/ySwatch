@@ -1,12 +1,12 @@
 ---
 name: swatch
-description: "Render three design directions for the same screen that differ in layout, type, colour and density, then let a human pick from what they see. Use for /swatch, 'show me options', 'explore directions', or whenever the look of a screen is still open."
+description: "Render three design directions for the same screen that differ in layout, type, colour and density, then let a human pick from what they see. Use for /swatch, 'show me options', 'explore directions', or for an open direction in Deep mode."
 disable-model-invocation: true
 ---
 
 # Swatch
 
-Three real answers to one brief, rendered, so that a person can choose with their eyes.
+Default to three options unless the person requests another count. Apply that count throughout. Delegate only in Deep or on explicit request, never in Quick.
 
 ## 1. Find three sources
 
@@ -37,15 +37,15 @@ Set one bolder than you expect to be picked. The range tells the person where th
 - One self-contained HTML file each: `.yswatch/directions/a.html`, `b.html`, `c.html`. Plain HTML, CSS and light script. No framework.
 - Go deep on one screen instead of wide on five. It has to look finished at 390 px and 1440 px, because people cannot judge a sketch of a look.
 - Include the one interaction that matters most to the job.
-- With subagents, give each direction to its own **yswatch-agent** with its card, the brief and its file path. Do not show a builder the other cards.
+- When delegating, give each direction to its own **yswatch-agent** with its card, the brief and its file path. Do not show a builder the other cards.
 - Add `index.html`, which switches between them in one frame with keys 1, 2, 3 and visible labels.
 
 ## 4. Check, then show
 
-Run **look** on each. Open the images. Fix anything broken, because a layout bug should never decide a direction. Then run **unsame** across the three.
+Reuse each builder’s verified **look** results. Run missing checks only. Fix anything broken, because a layout bug should never decide a direction. Then run **unsame** across the three.
 
 Present each direction with its narrow and wide screenshots, its point of view, what it is best at, and its risk. Give your recommendation and the reason. Ask for the pick with the host's question tool, and allow "A with B's type" as an answer.
 
 ## 5. After the pick
 
-Write the choice and the reason to `.yswatch/brief.md` under **Direction**. If parts are combined, redesign them into one idea. Do not paste them together. Then run **tokens**. The direction files are throwaway, and the real build starts clean.
+Write the choice and the reason to `.yswatch/brief.md` under **Direction**. If parts are combined, redesign them into one idea. Do not paste them together. Then run **tokens**. For a requested build, reuse compatible, verified code from the chosen prototype. Replace mock logic and adapt to project conventions.

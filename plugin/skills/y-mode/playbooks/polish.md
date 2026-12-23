@@ -2,9 +2,9 @@
 
 **You own the last ten percent. The idea is settled, so do not reopen it.**
 
-1. Run **look** at all sizes and themes. Open each image at full size.
+1. Run **look** at the selected coverage.
 2. If the hierarchy or the idea is wrong, stop and say so. Polish on a wrong layout is wasted. Offer **redesign**.
-3. Make one pass per layer, in this order, capturing between passes.
+3. Make one pass per layer, in this order, batching changes before recapture.
    - **Space.** Gaps inside a group are smaller than gaps between groups. Edges line up. Optical centre beats measured centre for icons and capitals.
    - **Type.** Few sizes, clear steps. Line length 45 to 75 characters for reading. Tighter tracking on large text. Tabular figures in columns. No single word alone on a heading's last line.
    - **Colour.** One accent with one meaning. Greys share the palette's temperature. Contrast holds in both themes.

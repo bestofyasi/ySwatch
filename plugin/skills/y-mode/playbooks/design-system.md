@@ -11,7 +11,7 @@
 7. Migrate one real screen completely. Whatever does not fit is a fault in the system. Fix it there.
 8. Replace old values across the agreed scope and delete them in the same change.
 9. Add a guard so that drift is caught by a machine: a lint rule if the project has a linter, or `check.mjs --tokens <file>`.
-10. Run **look** on the specimen page and the migrated screen, then **critique** on the screen.
+10. Run **look** on the specimen page and the migrated screen, then review the screen per mode.
 
 11. For system creation, write the scoped DESIGN.md following **design-context**. Keep the existing structure. For an empty project, group resources under design-system/ by tokens (primitive, semantic and component), components, patterns, foundations, content, examples and validation. Create only populated sections.
 
