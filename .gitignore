@@ -4,3 +4,6 @@ dist/
 .DS_Store
 .yswatch/
 *.log
+
+# Local Sites deployment checkout
+/sites/yswatch/
