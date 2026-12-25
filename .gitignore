@@ -7,3 +7,9 @@ dist/
 
 # Local Sites deployment checkout
 /sites/yswatch/
+
+# Keep website source local and publish only the plugin download.
+/site/*
+!/site/public/
+/site/public/*
+!/site/public/yswatch.zip

@@ -8,7 +8,7 @@ Run `python3 scripts/package-chatgpt.py` after changing shared guides or the Cha
 
 ```
 plugin/   the plugin
-site/     the showcase page
+site/public/yswatch.zip   ChatGPT plugin download
 evals/    briefs, runs and verdicts
 ```
 
@@ -16,7 +16,4 @@ evals/    briefs, runs and verdicts
 pnpm install
 pnpm validate      # manifests, links, imported skill and ChatGPT ZIP (uses Python 3)
 pnpm test          # capture and check, against good and bad pages
-cd site && pnpm install && pnpm dev
 ```
-
-The public address is set in `site/src/config.js`.
