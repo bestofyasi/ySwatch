@@ -4,6 +4,8 @@
 
 **ySwatch is a design plugin for ChatGPT, Codex, Claude Code and Cursor.** Use it to question a feature idea, compare design directions or find where a user journey breaks.
 
+**[Explore the ySwatch website →](https://yswatch.bestofyasi.chatgpt.site/)** to see how it works, browse the eight design playbooks and find example prompts.
+
 > What if someone pays for a ferry ticket and loses connection before the confirmation appears?
 
 ySwatch traces what the passenger knows, what the booking system can confirm and how to recover without paying twice.
